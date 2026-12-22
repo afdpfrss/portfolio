@@ -262,3 +262,4 @@ h3{margin:0 0 6px;font-size:1.1rem}
  .wd-back{grid-column:1/-1;grid-row:1;justify-self:center}
 }
 @media(max-width:600px){.wd-hero{padding-top:90px}.bf-bar{height:24px}}
+.light-sec .wd-rec a,.light-sec .wd-notes a,.light-sec .wd-checks a{color:#0066cc}
