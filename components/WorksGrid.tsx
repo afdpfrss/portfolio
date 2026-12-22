@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { categories, type Category } from "@/lib/categories";
 import type { Work } from "@/lib/works";
 
@@ -7,6 +7,14 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export default function WorksGrid({ works }: { works: Work[] }) {
   const [cat, setCat] = useState<Category | "all">("all");
+  const grid = useRef<HTMLDivElement>(null);
+  const first = useRef(true);
+  // 絞り込みで className が描き直されると、スクロール表示の印(in)が消えて透明のままになる。
+  // 切り替えのたびに、見えている作品へ印を付け直す(初回はスクロール表示に任せる)。
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    grid.current?.querySelectorAll<HTMLElement>(".work").forEach((e) => e.classList.add("in"));
+  }, [cat]);
   useEffect(() => {
     const open = () => { if (window.location.hash.length > 1) setCat("all"); };
     open();
@@ -23,7 +31,7 @@ export default function WorksGrid({ works }: { works: Work[] }) {
           </button>
         ))}
       </div>
-      <div className="works">
+      <div className="works" ref={grid}>
         {works.map((w) => {
           const show = cat === "all" || w.cats.includes(cat);
           return (
