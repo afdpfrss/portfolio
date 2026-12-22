@@ -40,16 +40,15 @@ export default function WorksGrid({ works }: { works: Work[] }) {
                 <ul className="tags">{w.tech.map((t) => <li key={t}>{t}</li>)}</ul>
                 {w.build?.tests != null && <p className="meta">自動テスト {w.build.tests} 件</p>}
                 <div className="links">
-                  <a className="btn primary" href={href} aria-label={`詳しく見る(${w.title})`}>詳しく見る <span aria-hidden>→</span></a>
-                  {w.demo && <a className="btn" href={w.demo} target="_blank" rel="noopener noreferrer">デモを見る <span aria-hidden>↗</span></a>}
-                  <a className="btn" href={w.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <a className="btn sm blue" href={href} aria-label={`詳しく見る(${w.title})`}>詳しく見る <span aria-hidden>→</span></a>
+                  {w.demo && <a className="btn sm" href={w.demo} target="_blank" rel="noopener noreferrer">デモを見る <span aria-hidden>↗</span></a>}
+                  <a className="btn sm" href={w.github} target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
               </div>
             </article>
           );
         })}
       </div>
-      <p className="small muted" style={{ marginTop: 16 }}>テスト件数は各作品の README の記載です。</p>
-    </>
+          </>
   );
 }

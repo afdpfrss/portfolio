@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { contacts, site } from "@/lib/config";
 import { getWorks, type Work } from "@/lib/works";
-import { getDetail, type Shot } from "@/lib/details";
+import { getDetail } from "@/lib/details";
 import SiteNav from "@/components/SiteNav";
+import Frame from "@/components/Frame";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -44,29 +45,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-function Img({ shot, sizes, priority = false }: { shot: Shot; sizes: string; priority?: boolean }) {
-  const srcSet = shot.small ? `${base}/${shot.small.src} ${shot.small.w}w, ${base}/${shot.src} ${shot.w}w` : undefined;
+function Sec({ id, label, title, alt = false, dark = false, children }: { id: string; label: string; title: string; alt?: boolean; dark?: boolean; children: React.ReactNode }) {
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={`${base}/${shot.src}`}
-      srcSet={srcSet}
-      sizes={srcSet ? sizes : undefined}
-      width={shot.w}
-      height={shot.h}
-      alt={shot.alt}
-      loading={priority ? undefined : "lazy"}
-      fetchPriority={priority ? "high" : undefined}
-      decoding="async"
-    />
-  );
-}
-
-function Sec({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
-  return (
-    <section className="sec" aria-labelledby={id}>
+    <section className={`sec${alt ? " alt" : ""}${dark ? " dark" : ""}`} aria-labelledby={id}>
       <div className="wrap">
-        <div className="sec-head"><h2 id={id}>{title}</h2></div>
+        <div className="sec-head"><p className="label">{label}</p><h2 id={id}>{title}</h2></div>
         {children}
       </div>
     </section>
@@ -120,52 +103,46 @@ export default async function WorkPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
       <main id="top">
-        <section className="wd-head">
+        <section className="wd-hero">
           <div className="wrap">
-            <nav aria-label="パンくずリスト" className="crumbs">
+            <nav aria-label="パンくずリスト" className="crumbs in1">
               <ol>
                 <li><a href={`${base}/`}>ホーム</a></li>
                 <li><a href={`${base}/#works`}>作品</a></li>
                 <li aria-current="page">{work.title}</li>
               </ol>
             </nav>
-            <p className="cats">{work.cats.join(" / ")}</p>
-            <h1>{work.title}</h1>
-            <p className="lead">{work.summary}</p>
-            <div className="actions">
-              {work.demo && <a className="btn primary" href={work.demo} target="_blank" rel="noopener noreferrer">デモを見る <span aria-hidden>↗</span></a>}
-              <a className="btn" href={work.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden>↗</span></a>
+            <p className="label in1">{work.cats.join(" / ")}</p>
+            <h1 className="in2">{work.title}</h1>
+            <p className="lead in3">{work.summary}</p>
+            <div className="actions in3">
+              {work.demo && <a className="btn blue" href={work.demo} target="_blank" rel="noopener noreferrer">デモを見る <span aria-hidden>↗</span></a>}
+              <a className={work.demo ? "btn" : "btn primary"} href={work.github} target="_blank" rel="noopener noreferrer">GitHub でソースを見る <span aria-hidden>↗</span></a>
             </div>
-            <ul className="tags" aria-label="使っている技術">{work.tech.map((t) => <li key={t}>{t}</li>)}</ul>
+            <ul className="tags in3" aria-label="使っている技術">{work.tech.map((t) => <li key={t}>{t}</li>)}</ul>
             {main && (
-              <figure className="shot wd-main">
-                <div className="frame"><Img shot={main} sizes="(max-width: 1100px) 100vw, 1040px" priority /></div>
-                <figcaption>{main.alt}</figcaption>
-              </figure>
+              <div className="wd-stage in4">
+                <Frame shot={main} label={work.repo} sizes="(max-width: 1100px) 100vw, 980px" priority />
+              </div>
             )}
           </div>
         </section>
 
-        <Sec id="h-problem" title="どんな困りごとを解決するか">
-          <p>{d.lead}</p>
-          {d.problems.length > 0 && (
-            <>
-              <h3>こんなご依頼に</h3>
-              <ul className="plain">{d.problems.map((p) => <li key={p}>{p}</li>)}</ul>
-            </>
-          )}
-        </Sec>
-
-        <Sec id="h-features" title="主な機能">
-          <ul className="plain">{d.features.map((x) => <li key={x}>{x}</li>)}</ul>
+        <Sec id="h-problem" label="課題" title="どんな困りごとを解決するか" alt>
+          <div className="split">
+            <p className="lead2">{d.lead}</p>
+            {d.problems.length > 0 && <ul className="qlist">{d.problems.map((p) => <li key={p}>{p}</li>)}</ul>}
+          </div>
         </Sec>
 
         {rest.length > 0 && (
-          <Sec id="h-shots" title="画面">
+          <Sec id="h-shots" label="画面" title="実際の画面" dark>
             <div className="gallery">
               {rest.map((s) => (
-                <figure className="shot" key={s.src}>
-                  <div className="frame"><Img shot={s} sizes="(max-width: 820px) 100vw, 520px" /></div>
+                <figure key={s.src}>
+                  <div className={s.phone ? "pcell" : undefined}>
+                    <Frame shot={s} label={work.repo} sizes="(max-width: 900px) 100vw, 560px" />
+                  </div>
                   <figcaption>{s.alt}</figcaption>
                 </figure>
               ))}
@@ -173,7 +150,11 @@ export default async function WorkPage({ params }: Props) {
           </Sec>
         )}
 
-        <Sec id="h-tech" title="使っている技術とその理由">
+        <Sec id="h-features" label="機能" title="主な機能">
+          <ul className="feat">{d.features.map((x) => <li key={x}>{x}</li>)}</ul>
+        </Sec>
+
+        <Sec id="h-tech" label="技術" title="使っている技術とその理由" alt>
           <dl className="techs">
             {d.tech.map((t) => (
               <div key={t.name}>
@@ -184,37 +165,44 @@ export default async function WorkPage({ params }: Props) {
           </dl>
         </Sec>
 
-        <Sec id="h-quality" title="品質">
-          {d.quality.length > 0 && <ul className="checks">{d.quality.map((q) => <li key={q}>{q}</li>)}</ul>}
-          {d.notes.length > 0 && (
-            <>
-              <h3 style={{ marginTop: 20 }}>できていないこと・注意点</h3>
-              <ul className="notes">{d.notes.map((n) => <li key={n}>{n}</li>)}</ul>
-            </>
-          )}
-        </Sec>
-
-        <Sec id="h-record" title="制作の記録">
-          <ul className="plain">
-            <li>個人制作(作者: {site.name})。設計・実装に Claude Code(AI)を使っています。</li>
-            {work.build?.tests != null && <li>自動テスト {work.build.tests} 件</li>}
-            <li>ライセンス: MIT。ソースコードは <a href={work.github} target="_blank" rel="noopener noreferrer">GitHub</a> で公開しています。</li>
-            <li>このページの内容は、作品の README の記載に基づきます。サンプルデータはすべて架空です。</li>
-          </ul>
-        </Sec>
-
-        <Sec id="h-contact" title="似たものを作りたい方へ">
-          <div className="box">
-            <p>「{work.title}」のようなものを作りたい、自社向けに作り変えたい、などのご相談は、以下のサービス上の「Suno12」宛にメッセージをお送りください。</p>
-            <ul className="channels">
-              {contacts.map((c) => (
-                <li key={c.name}>
-                  {c.url ? <a className="btn primary" href={c.url} target="_blank" rel="noopener noreferrer">{c.name}</a> : <span className="btn disabled">{c.name}</span>}
-                </li>
-              ))}
-            </ul>
+        <Sec id="h-quality" label="品質" title="品質と制作の記録">
+          <div className="qgrid">
+            <div className="stat">
+              {work.build?.tests != null ? <><b>{work.build.tests}<small>件</small></b><span>自動テスト(README の記載)</span></> : <><b>MIT</b><span>ライセンス</span></>}
+            </div>
+            <div>
+              {d.quality.length > 0 && <ul className="checks">{d.quality.map((q) => <li key={q}>{q}</li>)}</ul>}
+              {d.notes.length > 0 && (
+                <>
+                  <h3 style={{ marginTop: 22 }}>できていないこと・注意点</h3>
+                  <ul className="notes">{d.notes.map((n) => <li key={n}>{n}</li>)}</ul>
+                </>
+              )}
+              <h3 style={{ marginTop: 22 }}>制作の記録</h3>
+              <ul className="rec muted">
+                <li>個人制作(作者: {site.name})。設計・実装に Claude Code(AI)を使っています。</li>
+                <li>ライセンス: MIT。ソースコードは <a href={work.github} target="_blank" rel="noopener noreferrer">GitHub</a> で公開しています。</li>
+                <li>このページの内容は、作品の README の記載に基づきます。サンプルデータはすべて架空です。</li>
+              </ul>
+            </div>
           </div>
         </Sec>
+
+        <section className="sec alt" aria-labelledby="h-contact">
+          <div className="wrap">
+            <div className="cta-box">
+              <h2 id="h-contact">似たものを作りたい方へ</h2>
+              <p>「{work.title}」のようなものを作りたい、自社向けに作り変えたい、などのご相談は、以下のサービス上の「Suno12」宛にメッセージをお送りください。</p>
+              <ul className="channels">
+                {contacts.map((c) => (
+                  <li key={c.name}>
+                    {c.url ? <a className="btn" href={c.url} target="_blank" rel="noopener noreferrer">{c.name} <span aria-hidden>↗</span></a> : <span className="btn disabled">{c.name}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
 
         <nav className="wrap pager" aria-label="ほかの作品">
           <a className="pv" href={`${base}/works/${prev.repo}/`}><span>← 前の作品</span><b>{prev.title}</b></a>

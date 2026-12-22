@@ -32,8 +32,10 @@ const catMap: Record<string, Category[]> = {
   "booking-saas": ["Web", "クラウド"],
   "scraping-dashboard": ["自動化", "Web"],
   "ai-chrome-extension": ["AI", "自動化"],
+  "document-agent": ["AI", "Web"],
+  "file-agent-mcp": ["AI", "自動化"],
 };
-const hues: Record<Category, number> = { AI: 262, Web: 212, 自動化: 160, クラウド: 28 };
+const hues: Record<Category, number> = { AI: 262, Web: 212, 自動化: 160, クラウド: 28, モバイル: 330 };
 
 type Raw = { repo: string; title: string; summary: string; tech: string[]; demo: string | null; kind?: string; cats?: Category[]; build?: { tests?: number; agentMinutes?: number } };
 

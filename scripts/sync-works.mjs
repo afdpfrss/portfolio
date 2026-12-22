@@ -12,8 +12,12 @@ const src = path.join(parent, "works.json");
 const dst = path.join(root, "data", "works.json");
 
 if (fs.existsSync(src)) {
-  fs.copyFileSync(src, dst);
-  console.log("works.json を同期しました");
+  // 紹介ページの文章(data/details.json)がまだ無い作品は、準備中として載せない
+  const ready = JSON.parse(fs.readFileSync(path.join(root, "data", "details.json"), "utf8"));
+  const all = JSON.parse(fs.readFileSync(src, "utf8"));
+  const pending = all.filter((w) => !ready[w.repo]).map((w) => w.repo);
+  fs.writeFileSync(dst, JSON.stringify(all.filter((w) => ready[w.repo]), null, 2) + "\n");
+  console.log("works.json を同期しました" + (pending.length ? `(紹介ページの文章が無いため載せない: ${pending.join(", ")})` : ""));
 }
 const works = JSON.parse(fs.readFileSync(dst, "utf8"));
 const out = path.join(root, "public", "works");
@@ -21,7 +25,7 @@ fs.mkdirSync(out, { recursive: true });
 
 let sharp = null;
 const W = 1000, H = 625;
-const prefer = { "booking-saas": "customer-home-pc.png", "python-office-automation": "terminal.png" };
+const prefer = { "booking-saas": "customer-home-pc.png", "python-office-automation": "terminal.png", "document-agent": "search.png", "file-agent-mcp": "search.png", "NAS-Video-Management": "library.png", "flutter-weather-app": "desktop.png" };
 const score = (f, repo) => {
   if (prefer[repo] === f) return -1;
   if (/^(hero|main|cover)/i.test(f)) return 0;
@@ -82,15 +86,24 @@ for (const [repo, d] of Object.entries(details)) {
   }
   for (const [i, s] of found.entries()) {
     const n = i + 1;
-    const big = await sharp(s.src).resize(1400, 1400, { fit: "inside", withoutEnlargement: true }).webp({ quality: 78 }).toFile(path.join(dir, `${n}.webp`));
+    // 縦に長い全画面のスクリーンショットは、上の部分だけを使う(ブラウザ枠・スマホ枠に入れて見せるため)。
+    const meta = await sharp(s.src).metadata();
+    const phone = /(mobile|[-_]sp\.|frame-)/i.test(s.file) || meta.width <= 500; // スマホ・縦型・細いパネル
+    const maxH = Math.round(meta.width * (phone ? 2.1 : 0.8));
+    const crop = () => {
+      const img = sharp(s.src);
+      return meta.height > maxH ? img.extract({ left: 0, top: 0, width: meta.width, height: maxH }) : img;
+    };
+    const box = phone ? [520, 1100] : [1400, 1120];
+    const big = await crop().resize(box[0], box[1], { fit: "inside", withoutEnlargement: true }).webp({ quality: 78 }).toFile(path.join(dir, `${n}.webp`));
     let small = null;
-    if (big.width > 700 || big.height > 700) {
-      const r = await sharp(s.src).resize(700, 700, { fit: "inside" }).webp({ quality: 76 }).toFile(path.join(dir, `${n}-700.webp`));
+    if (!phone && big.width > 700) {
+      const r = await crop().resize(700, 700, { fit: "inside" }).webp({ quality: 76 }).toFile(path.join(dir, `${n}-700.webp`));
       small = { src: `works/${repo}/${n}-700.webp`, w: r.width, h: r.height };
     }
-    list.push({ src: `works/${repo}/${n}.webp`, w: big.width, h: big.height, small, alt: s.alt });
+    list.push({ src: `works/${repo}/${n}.webp`, w: big.width, h: big.height, small, alt: s.alt, phone });
     if (i === 0) {
-      await sharp(s.src).resize(1200, 630, { fit: "cover", position: "top" }).jpeg({ quality: 80, mozjpeg: true }).toFile(path.join(dir, "og.jpg"));
+      await crop().resize(1200, 630, { fit: "cover", position: "top" }).jpeg({ quality: 80, mozjpeg: true }).toFile(path.join(dir, "og.jpg"));
       og = `works/${repo}/og.jpg`;
     }
   }

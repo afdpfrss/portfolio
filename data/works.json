@@ -236,5 +236,79 @@
       "agentMinutes": 11,
       "tests": 26
     }
+  },
+  {
+    "repo": "document-agent",
+    "title": "社内ドキュメント AI 検索(規程・マニュアル・議事録)",
+    "summary": "社内文書にふだんの言葉で質問すると、参照した条文つきで回答。ローカルの Ollama でも Gemini でも動き、文書の取り込み・編集の承認フロー・MCP 接続まで備えたチーム向け Web アプリ",
+    "tech": [
+      "Next.js",
+      "TypeScript",
+      "RAG",
+      "Ollama",
+      "MCP"
+    ],
+    "demo": null,
+    "kind": "portfolio",
+    "build": {
+      "tests": 92
+    }
+  },
+  {
+    "repo": "file-agent-mcp",
+    "title": "PC のフォルダを Claude から検索する MCP サーバー",
+    "summary": "Word・Excel・PDF・CSV などを手元で索引にして、Claude Desktop から日本語で検索。見出し・列名つきで該当箇所を返す個人向けの道具",
+    "tech": [
+      "MCP",
+      "TypeScript",
+      "SQLite FTS5",
+      "Claude"
+    ],
+    "demo": null,
+    "kind": "portfolio",
+    "build": {
+      "tests": 45
+    }
+  },
+  {
+    "repo": "NAS-Video-Management",
+    "title": "NAS 動画ライブラリ(話した内容で検索)",
+    "summary": "NAS・共有フォルダの動画を、タイトル・タグ・話した内容で検索して、その場面から再生",
+    "tech": [
+      "Python",
+      "Flask",
+      "SQLite FTS5",
+      "whisper.cpp",
+      "FFmpeg"
+    ],
+    "demo": null,
+    "kind": "portfolio",
+    "build": {
+      "tests": 22
+    },
+    "cats": [
+      "AI",
+      "Web"
+    ]
+  },
+  {
+    "repo": "flutter-weather-app",
+    "title": "Flutter 天気予報アプリ",
+    "summary": "地域検索・現在地・1時間ごと/週間予報・お気に入り。Material 3 で Web・iOS・Android に対応",
+    "tech": [
+      "Flutter",
+      "Dart",
+      "Material 3",
+      "REST API"
+    ],
+    "demo": "https://afdpfrss.github.io/flutter-weather-app/",
+    "kind": "portfolio",
+    "build": {
+      "tests": 28
+    },
+    "cats": [
+      "モバイル",
+      "Web"
+    ]
   }
 ]
