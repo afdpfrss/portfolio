@@ -7,19 +7,20 @@ Suno12 のポートフォリオサイト(Next.js App Router + TypeScript、静�
 ![スマホ表示](docs/images/mobile-top.png)
 ![紹介ページ(PC)](docs/images/pc-work-detail.jpg)
 
-## 見せ方(v4: 作品の画面が主役)
-- 最初の画面に、代表的な作品の実際の画面をブラウザ枠・スマホ枠に入れて重ねて表示。各枠は紹介ページへのリンク
-- 作品一覧は暗い背景のセクションに、画面を大きく見せるカード(角丸・柔らかい影・ホバーで少し浮く)。AI / Web / 自動化 / クラウド / モバイルで絞り込み
-- 作品と関係ないイメージ写真・売り込みのコピー・飾りの英字は使わない。説明は事実だけ
-- 動きは CSS だけ(読み込み時の軽いフェード、ホバー)。`prefers-reduced-motion` では止める
-- 絞り込みは React の状態だけで表示を決める(該当する作品だけを描画。DOM を外から書き換えない)
-- 作品ごとの紹介ページ `/works/<repo>/`: 解決する困りごと・実際の画面(ギャラリー)・主な機能・技術とその理由・品質と制作の記録・相談の窓口・前後の作品。内容は各作品の README の記載だけから書く
+## 見せ方
+- 黒を基調にした大きな見出し・背景写真・スクロールに合わせたフェードイン(写真は Unsplash の無料素材。`CREDITS.md` に記録)
+- 説明は事実だけ。売り込みのコピーや飾りの英字は使わない
+- 作品一覧は AI / Web / 自動化 / クラウド / モバイルで絞り込み。絞り込みは React の状態だけで表示を決める(該当する作品だけを描画。カードには `data-reveal` を付けず、DOM を外から書き換えない)。カードの出現は CSS の `@keyframes` だけ
+- カード全体が作品ごとの紹介ページ `/works/<repo>/` へのリンク。「デモを見る」「GitHub」は外部リンク
+- 紹介ページ: 解決する困りごと・実際の画面(ギャラリー)・主な機能・技術とその理由・品質と制作の記録・相談の窓口・前後の作品。内容は各作品の README の記載だけから書く
+- 画像はどこに出るものも 16:10 の横長。スマホの縦長の画面は、PC の画面と並べた横長の構図に合成する(`scripts/sync-works.mjs`)
+- `prefers-reduced-motion` では動きを止める
 - SEO: ページごとの title / description / canonical / OGP(作品のスクリーンショット)、構造化データ(CreativeWork・BreadcrumbList)、`sitemap.xml`
 
 ## 構成
-- `app/page.tsx` トップ / `app/works/[repo]/page.tsx` 紹介ページ / `app/sitemap.ts` / `components/WorksGrid.tsx` 作品一覧と絞り込み / `components/Frame.tsx` ブラウザ枠・スマホ枠
+- `app/page.tsx` トップ / `app/works/[repo]/page.tsx` 紹介ページ / `app/sitemap.ts` / `components/WorksGrid.tsx` 作品一覧と絞り込み / `components/Frame.tsx` 画面の枠
 - `data/works.json` 作品一覧、`data/details.json` 紹介ページの文章、`data/shots.json` 紹介ページの画像(自動生成)
-- `scripts/sync-works.mjs` `../works.json` と `../<repo>/docs/images/` の画像を取り込み、WebP に変換
+- `scripts/sync-works.mjs` `../works.json` と `../<repo>/docs/images/` の画像を取り込み、16:10 の WebP に変換
 - `.github/workflows/deploy.yml` GitHub Pages へのデプロイ
 
 ## 作品の増やし方
@@ -40,4 +41,6 @@ npm run dev
 basePath は `/portfolio`(`NEXT_PUBLIC_BASE_PATH` で変更可)。
 
 ## 制作について
-個人制作。設計・実装に Claude Code(AI)を使っています。ライセンス: MIT(Suno12)。
+個人制作。設計・実装に Claude Code(AI)を使っています。写真のクレジットは `CREDITS.md`。
+
+ライセンス: 閲覧のみ・無断利用禁止(`LICENSE` を参照)

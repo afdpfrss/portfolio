@@ -1,7 +1,16 @@
-# 画像について
+# 写真のクレジット
 
-このサイトでは、写真素材(ストック写真)は使っていません。
+サイトの背景・説明用の写真は Unsplash の写真です(Unsplash License: 商用利用可・クレジット不要。記録として掲載)。
+リサイズ・WebP 変換のみ行っています。
 
-- 作品の画像は、各作品のリポジトリ(`docs/images/`)にある、実際に動かして撮ったスクリーンショットです。
-- 一部の作品の画面に写っている写真は、その作品のリポジトリの `CREDITS.md` に出典を記録しています。
-- OGP 画像(`public/og.png`)は `scripts/og.html` から作ったものです。
+| 使用箇所 | 写真ページ | 撮影者 |
+|---|---|---|
+| トップの背景(夜景) | https://unsplash.com/photos/tfEAXoEJCYU | Matthias Cooper |
+| できること: Excel VBA 自動化 | https://unsplash.com/photos/TlRQin0iwjE | Max Andrey |
+| できること: Python 自動化 | https://unsplash.com/photos/RDolnHtjVCY | Pakata Goh |
+| できること: Web | https://unsplash.com/photos/WD7S-Lz12Es | Jakub Żerdzicki |
+| できること: AI 活用 | https://unsplash.com/photos/JycBD2jrOb8 | Pawel Czerwinski |
+| ご依頼の窓口の背景 | https://unsplash.com/photos/K6Y3xEjRuh0 | Daniil Komov |
+
+ライセンス: https://unsplash.com/license
+作品のサムネイルは、各作品リポジトリの `docs/images/` のスクリーンショットです(写真ではありません)。

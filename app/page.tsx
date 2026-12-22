@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { contacts, site } from "@/lib/config";
 import { getWorks } from "@/lib/works";
+import Motion from "@/components/Motion";
+import Services, { type Service } from "@/components/Services";
 import WorksGrid from "@/components/WorksGrid";
 import SiteNav from "@/components/SiteNav";
-import Frame from "@/components/Frame";
-import { getDetail } from "@/lib/details";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -28,19 +28,26 @@ const career = [
   { period: "2021/04 〜 2024/03", role: "テスター(ネットワーク機器・半導体工場システムなど)", tech: "テスト自動化補助 / VB.NET", note: "回帰テスト、負荷試験、手順書作成。2024年3月から開発職" },
 ];
 
-const services: { title: string; text: string; links: { repo: string; label: string }[] }[] = [
-  { title: "AI チャットボット・問い合わせ対応", text: "社内文書をもとに答えるチャットボットや、問い合わせを分類して返信案を作るツール。最終的な判断は人が行う形にします。", links: [{ repo: "rag-chatbot", label: "社内文書チャットボット" }, { repo: "ai-inquiry-agent", label: "問い合わせ対応 AI" }] },
-  { title: "業務の自動化(Python・Excel VBA)", text: "ファイルの整理、Excel / CSV の集計、帳票の作成、Web からのデータ収集など、繰り返しの作業をコマンドやボタンで行えるようにします。", links: [{ repo: "python-office-automation", label: "事務作業の自動化" }, { repo: "scraping-dashboard", label: "データ収集" }, { repo: "ai-short-video", label: "動画の自動生成" }] },
-  { title: "Web サイト・Web アプリ", text: "スマホ対応の会社サイト、料金の計算機、予約管理などの Web アプリ。", links: [{ repo: "corporate-site-template", label: "会社サイト" }, { repo: "price-simulator", label: "料金シミュレーター" }, { repo: "booking-saas", label: "予約管理" }] },
-  { title: "Claude Code の導入・MCP・AI ツール", text: "Claude Code の設定(CLAUDE.md・フックなど)、AI から社内データを使うための MCP サーバー、議事録などの AI ツール。", links: [{ repo: "claude-code-starter", label: "Claude Code 導入" }, { repo: "remote-mcp-server", label: "MCP サーバー" }, { repo: "ai-minutes", label: "AI 議事録" }] },
+const steps = [
+  { n: "1", t: "ご相談", d: "やりたいことと現状(使っているファイルや環境)を伺います。" },
+  { n: "2", t: "お見積もり", d: "成果物と金額・納期を明確にしてご提案します(固定報酬)。" },
+  { n: "3", t: "開発", d: "AI を使って設計・実装し、途中経過を共有しながら進めます。" },
+  { n: "4", t: "納品", d: "動作確認と使い方の説明つきで納品。修正にも対応します。" },
 ];
 
-// トップの最初の画面に重ねて見せる作品の画面(作品 / 何枚目)
-const collage = [
-  { cls: "c1", repo: "ai-inquiry-agent", n: 0, label: "AI 問い合わせ対応" },
-  { cls: "c2", repo: "rag-chatbot", n: 1, label: "社内文書チャットボット" },
-  { cls: "c3", repo: "scraping-dashboard", n: 0, label: "データ収集ダッシュボード" },
-  { cls: "c4", repo: "rag-chatbot", n: 3, label: "スマホ" },
+const services: Service[] = [
+  { pain: "問い合わせ・社内の質問が多くて手が回らない", title: "AI チャットボット・問い合わせ対応 AI", text: "社内文書に基づいて答えるチャットボットや、問い合わせを分類して返信案を作る AI。最終判断は人が行う形にします。", tags: ["生成 AI", "RAG", "AI エージェント", "TypeScript"], img: "svc-ai", w: 1200, h: 800, alt: "暗い背景に浮かぶワイヤーフレームの曲面", links: [{ repo: "rag-chatbot", label: "社内文書チャットボット" }, { repo: "document-agent", label: "社内ドキュメント検索" }, { repo: "ai-inquiry-agent", label: "問い合わせ対応 AI" }] },
+  { pain: "手作業(転記・集計・収集)が多くて時間がかかる", title: "業務の自動化(Python・Excel VBA・AI エージェント)", text: "転記・集計・CSV 取り込み・帳票作成・データ収集を、ボタン1つやコマンド1つの操作に。", tags: ["Python", "VBA", "Excel", "自動化"], img: "svc-python", w: 1200, h: 1200, alt: "コードが表示されたノート PC", links: [{ repo: "python-office-automation", label: "Python 事務自動化" }, { repo: "scraping-dashboard", label: "データ収集ダッシュボード" }, { repo: "ai-short-video", label: "動画の自動生成" }] },
+  { pain: "サイトが古い・予約や見積もりを Web で受けたい", title: "Web サイト・Web アプリ", text: "スマホ対応のサイト、見積もりの計算機、予約管理などの Web アプリ、Flutter のアプリ。", tags: ["React", "Next.js", "TypeScript", "Cloudflare"], img: "svc-web", w: 1200, h: 675, alt: "ネオンの光の中でコードを書く机", links: [{ repo: "corporate-site-template", label: "会社サイト" }, { repo: "price-simulator", label: "料金シミュレーター" }, { repo: "booking-saas", label: "予約管理" }, { repo: "flutter-weather-app", label: "Flutter アプリ" }] },
+  { pain: "AI を業務に取り入れたい", title: "Claude Code 導入・MCP・AI ツール", text: "Claude Code・MCP の導入支援や、議事録・ナレッジ検索など AI を使った業務ツールの開発。", tags: ["Claude Code", "MCP", "Agent SDK", "生成 AI"], img: "svc-vba", w: 1200, h: 1804, alt: "モニターとノート PC が置かれた机", links: [{ repo: "claude-code-starter", label: "Claude Code 導入" }, { repo: "remote-mcp-server", label: "MCP サーバー" }, { repo: "ai-minutes", label: "AI 議事録" }, { repo: "file-agent-mcp", label: "フォルダ検索 MCP" }] },
+];
+
+const flow = [
+  { t: "AI が設計・実装", d: "要件をもとに、AI が設計案とコードを書く" },
+  { t: "自動テスト", d: "テストを書いて自動で実行し、動作を確かめる" },
+  { t: "人が確認・承認", d: "出来上がりを人が見て、直す点を判断する" },
+  { t: "公開前の自動検査", d: "秘密情報・個人情報が混ざっていないかを機械で検査" },
+  { t: "納品", d: "動作確認と使い方の説明つきで納品" },
 ];
 
 export default function Home() {
@@ -49,74 +56,71 @@ export default function Home() {
   const tests = works.reduce((a, w) => a + (w.build?.tests ?? 0), 0);
   return (
     <>
+      <Motion />
       <SiteNav home />
+
       <main id="top">
         <section className="hero">
-          <div className="wrap">
-            <div className="hero-text">
-              <p className="pill in1"><b>公開作品 {works.length} 件</b>ソースコードはすべて GitHub で公開</p>
-              <h1 className="in2">Web アプリ・AI ツール・<br />業務自動化の開発</h1>
-              <p className="lead in3">Suno12 です。IT 業界 約5年8か月(うち開発 約2年9か月)。開発には Claude Code などの AI を使い、自動テストと人の確認を通してから納品します。下の作品はすべて個人で作ったもので、実際に動かした画面を載せています。</p>
-              <div className="actions in3">
-                <a className="btn primary" href="#works">作品を見る</a>
-                <a className="btn" href="#contact">ご依頼の窓口</a>
-              </div>
+          <div className="hero-bg" aria-hidden>
+            <div className="hero-photo" data-parallax="0.18">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`${base}/photos/hero.webp`} srcSet={`${base}/photos/hero-800.webp 800w, ${base}/photos/hero.webp 1600w`} sizes="100vw" width={1600} height={1068} alt="" fetchPriority="high" decoding="async" />
             </div>
+            <div className="blob b1" /><div className="blob b2" />
+            <div className="hero-shade" />
           </div>
-          <div className="wrap">
-            <div className="collage in4" aria-label="作品の画面の例">
-              {collage.map((c, i) => {
-                const shot = getDetail(c.repo).shots[c.n];
-                return (
-                  <a key={c.cls} className={c.cls} href={`${base}/works/${c.repo}/`} aria-label={`${c.label} の紹介ページ`}>
-                    <Frame shot={{ ...shot, alt: "" }} label={c.label} sizes={c.cls === "c1" ? "(max-width: 900px) 100vw, 900px" : "500px"} priority={i === 0} />
-                  </a>
-                );
-              })}
+          <div className="hero-in">
+            <p className="eyebrow">Suno12 のポートフォリオ</p>
+            <h1><span>Web アプリと AI ツール、</span><br /><span>業務の自動化を</span><span>開発しています。</span></h1>
+            <p className="lead">
+              Suno12 です。IT 業界 約5年8か月(開発 約2年9か月)。Claude Code などの AI を使って設計・実装し、自動テストと人の確認を通してから納品します。下の作品は個人で作ったもので、実際に動かした画面を載せています。
+            </p>
+            <div className="cta">
+              <a className="btn big primary" href="#works">作品を見る</a>
+              <a className="btn big ghost" href="#contact">ご依頼について</a>
             </div>
+            <ul className="facts" aria-label="実績の数">
+              <li><b>{works.length}</b><span>公開作品</span></li>
+              <li><b>{demos}</b><span>動くデモ</span></li>
+              <li><b>{tests}</b><span>自動テスト(合計)</span></li>
+            </ul>
           </div>
+          <a href="#services" className="scroll-cue" aria-label="下へスクロール"><span /></a>
         </section>
 
-        <section id="works" className="sec dark">
-          <div className="wrap">
-            <div className="sec-head">
-              <p className="label">作品</p>
-              <h2>作った作品</h2>
-              <p>業務の成果物は守秘義務のため公開できないので、同じ技術で個人的に作ったものです。サンプルデータはすべて架空です。カードを押すと、作品ごとの紹介ページ(解決する課題・機能・画面・技術・テスト)を開きます。動くデモ {demos} 件、自動テストは合計 {tests} 件(各 README の記載)。</p>
-            </div>
+        <section id="services" className="dark-sec">
+          <div className="head" data-reveal>
+            <p className="eyebrow">できること</p>
+            <h2>こんなお困りごとに</h2>
+          </div>
+          <Services items={services} />
+        </section>
+
+        <section id="works" className="light-sec">
+          <div className="head wide" data-reveal>
+            <p className="eyebrow dk">作品</p>
+            <h2>作品</h2>
+            <p className="note">
+              業務で作ったものは守秘義務のため公開できないため、同じ技術で作った個人制作の作品です。サンプルデータはすべて架空のものです。
+            </p>
+          </div>
+          <div className="wrapw">
             <WorksGrid works={works} />
           </div>
         </section>
 
-        <section id="services" className="sec">
+        <section id="stack" className="dark-sec pad">
           <div className="wrap">
-            <div className="sec-head">
-              <p className="label">できること</p>
-              <h2>お受けできる開発</h2>
-            </div>
-            <ul className="svc">
-              {services.map((s, i) => (
-                <li key={s.title}>
-                  <span className="num">{i + 1}</span>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                  <p className="rel">{s.links.map((l) => <a key={l.repo} href={`${base}/works/${l.repo}/`}>{l.label}</a>)}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section id="stack" className="sec alt">
-          <div className="wrap">
-            <div className="sec-head">
-              <p className="label">技術・資格</p>
-              <h2>使える技術</h2>
-              <p><span className="chip c-work">業務経験あり</span> 実際の業務で使用 / <span className="chip c-personal">個人開発・学習</span> 個人制作や学習で使用</p>
+            <div className="head" data-reveal>
+              <p className="eyebrow">技術</p>
+              <h2>技術スタック</h2>
+              <p className="note">
+                <span className="chip c-work">業務経験あり</span> 実際の業務で使用 / <span className="chip c-personal">個人開発・学習</span> 個人制作や学習での経験
+              </p>
             </div>
             <div className="stack">
               {stack.map((g) => (
-                <div className="stack-row" key={g.group}>
+                <div className="stack-row" key={g.group} data-reveal>
                   <h3>{g.group}</h3>
                   <ul className="tags">
                     {g.work.map((t) => <li className="c-work" key={t}>{t}</li>)}
@@ -125,24 +129,25 @@ export default function Home() {
                 </div>
               ))}
             </div>
-            <p className="small muted" style={{ marginTop: 18 }}>資格: AWS Certified Cloud Practitioner / Java プログラミング能力認定試験 2級 / C 言語プログラミング能力認定試験 2級 / IT パスポート ほか</p>
+            <p className="note small">資格: AWS Certified Cloud Practitioner / Java プログラミング能力認定試験 2級 / C 言語プログラミング能力認定試験 2級 / IT パスポート ほか</p>
           </div>
         </section>
 
-        <section id="career" className="sec">
+        <section id="career" className="light-sec pad">
           <div className="wrap">
-            <div className="sec-head">
-              <p className="label">経歴</p>
+            <div className="head" data-reveal>
+              <p className="eyebrow dk">経歴</p>
               <h2>職務経歴の要約</h2>
-              <p>顧客名・社名は守秘義務のため伏せています。</p>
+              <p className="note">顧客名・社名は守秘義務のため伏せています。業務の成果物は公開できません。</p>
             </div>
             <ol className="timeline">
               {career.map((c) => (
-                <li key={c.period + c.role}>
+                <li key={c.period + c.role} data-reveal>
                   <div className="period">{c.period}</div>
                   <div>
                     <h3>{c.role}</h3>
-                    <p>{c.tech} ・ {c.note}</p>
+                    <p className="tech">{c.tech}</p>
+                    <p>{c.note}</p>
                   </div>
                 </li>
               ))}
@@ -150,37 +155,61 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="contact" className="sec alt">
+        <section id="method" className="light-sec pad">
           <div className="wrap">
-            <div className="sec-head">
-              <p className="label">ご依頼</p>
+            <div className="head" data-reveal>
+              <p className="eyebrow dk">開発の進め方</p>
+              <h2>AI を使った開発の進め方</h2>
+              <p className="note">AI に任せきりにせず、テストと人の確認、公開前の検査を挟んで品質を保ちます。</p>
+            </div>
+            <ol className="flowchart">
+              {flow.map((f, i) => (
+                <li key={f.t} data-reveal style={{ transitionDelay: `${i * 90}ms` }}><span className="fn">{i + 1}</span><h3>{f.t}</h3><p>{f.d}</p></li>
+              ))}
+            </ol>
+            <p className="note small">AI の利用は隠さず、ご依頼者様のご希望に合わせます。AI を使ってよいか事前に確認し、AI 不可の場合は使わずに進めます。</p>
+          </div>
+        </section>
+
+        <section id="flow" className="dark-sec pad">
+          <div className="wrap">
+            <div className="head" data-reveal>
+              <p className="eyebrow">ご依頼の流れ</p>
               <h2>進め方</h2>
             </div>
             <ol className="steps">
-              <li><b>ご相談</b>やりたいことと、今の状況(使っているファイルや環境)を伺います。</li>
-              <li><b>お見積もり</b>作るものと金額・納期を決めてからご提案します(固定報酬)。</li>
-              <li><b>開発</b>途中経過を共有しながら進めます。</li>
-              <li><b>納品</b>動作確認と使い方の説明をつけて納品します。</li>
+              {steps.map((s, i) => (
+                <li key={s.n} data-reveal style={{ transitionDelay: `${i * 80}ms` }}><span className="num">{s.n}</span><h3>{s.t}</h3><p>{s.d}</p></li>
+              ))}
             </ol>
-            <div className="cta-box">
-              <h2>ご依頼の窓口</h2>
-              <p>以下のサービス上の「Suno12」宛にメッセージをお送りください。AI の利用は事前に確認し、ご希望に合わせます(AI を使わない指定にも対応します)。</p>
-              <ul className="channels">
-                {contacts.map((c) => (
-                  <li key={c.name}>
-                    {c.url ? <a className="btn" href={c.url} target="_blank" rel="noopener noreferrer">{c.name} <span aria-hidden>↗</span></a> : <span className="btn disabled">{c.name}</span>}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <p className="note small">AI の利用はご依頼者様のご希望に合わせます(使用してよいか事前にご確認します)。</p>
+          </div>
+        </section>
+
+        <section id="contact" className="contact">
+          <div className="contact-bg" aria-hidden>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${base}/photos/bg-contact.webp`} width={1600} height={1067} alt="" loading="lazy" decoding="async" />
+          </div>
+          <div className="wrap contact-in" data-reveal>
+            <p className="eyebrow">ご依頼</p>
+            <h2>ご依頼の窓口</h2>
+            <p>ご依頼は、以下のサービス上の「Suno12」宛にメッセージをお送りください。</p>
+            <ul className="channels">
+              {contacts.map((c) => (
+                <li key={c.name}>
+                  {c.url ? <a className="btn big primary" href={c.url} target="_blank" rel="noopener noreferrer">{c.name}</a> : <span className="btn big disabled">{c.name}</span>}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       </main>
 
       <footer className="foot">
         <div className="wrap">
-          <p>© {new Date().getFullYear()} {site.name} / 個人制作。設計・実装に Claude Code(AI)を使っています。</p>
-          <p><a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a></p>
+          <p>© {new Date().getFullYear()} {site.name} / 個人制作。設計・実装に Claude Code(AI)を活用しています。</p>
+          <p><a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a> ・ 写真: Unsplash(クレジットは CREDITS.md)</p>
         </div>
       </footer>
     </>

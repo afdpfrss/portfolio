@@ -5,35 +5,35 @@
       {
         "src": "works/python-office-automation/1.webp",
         "w": 1400,
-        "h": 808,
+        "h": 875,
         "small": {
           "src": "works/python-office-automation/1-700.webp",
           "w": 700,
-          "h": 404
+          "h": 438
         },
         "alt": "ターミナルでの実行結果",
         "phone": false
       },
       {
         "src": "works/python-office-automation/2.webp",
-        "w": 880,
-        "h": 400,
+        "w": 1400,
+        "h": 875,
         "small": {
           "src": "works/python-office-automation/2-700.webp",
           "w": 700,
-          "h": 318
+          "h": 438
         },
         "alt": "集計結果の Excel(書式・合計行・グラフ付き)",
         "phone": false
       },
       {
         "src": "works/python-office-automation/3.webp",
-        "w": 910,
-        "h": 728,
+        "w": 1400,
+        "h": 875,
         "small": {
           "src": "works/python-office-automation/3-700.webp",
           "w": 700,
-          "h": 560
+          "h": 438
         },
         "alt": "PDF 帳票(1ページ目)",
         "phone": false
@@ -45,12 +45,12 @@
     "shots": [
       {
         "src": "works/claude-code-starter/1.webp",
-        "w": 960,
-        "h": 700,
+        "w": 1400,
+        "h": 875,
         "small": {
           "src": "works/claude-code-starter/1-700.webp",
           "w": 700,
-          "h": 510
+          "h": 438
         },
         "alt": "フックの動作確認とテスト結果",
         "phone": false
@@ -62,32 +62,36 @@
     "shots": [
       {
         "src": "works/price-simulator/1.webp",
-        "w": 1280,
-        "h": 1024,
+        "w": 1400,
+        "h": 875,
         "small": {
           "src": "works/price-simulator/1-700.webp",
           "w": 700,
-          "h": 560
+          "h": 438
         },
         "alt": "PC 表示(右に固定の結果カード)",
         "phone": false
       },
       {
         "src": "works/price-simulator/2.webp",
-        "w": 390,
-        "h": 819,
-        "small": null,
+        "w": 1400,
+        "h": 875,
+        "small": {
+          "src": "works/price-simulator/2-700.webp",
+          "w": 700,
+          "h": 438
+        },
         "alt": "スマホ表示(下に固定の見積もりバー)",
         "phone": true
       },
       {
         "src": "works/price-simulator/3.webp",
-        "w": 900,
-        "h": 720,
+        "w": 1400,
+        "h": 875,
         "small": {
           "src": "works/price-simulator/3-700.webp",
           "w": 700,
-          "h": 560
+          "h": 438
         },
         "alt": "埋め込み表示の例",
         "phone": false
@@ -99,40 +103,48 @@
     "shots": [
       {
         "src": "works/corporate-site-template/1.webp",
-        "w": 1280,
-        "h": 1024,
+        "w": 1400,
+        "h": 875,
         "small": {
           "src": "works/corporate-site-template/1-700.webp",
           "w": 700,
-          "h": 560
+          "h": 438
         },
         "alt": "トップ(PC)",
         "phone": false
       },
       {
         "src": "works/corporate-site-template/2.webp",
-        "w": 520,
-        "h": 1092,
-        "small": null,
+        "w": 1400,
+        "h": 875,
+        "small": {
+          "src": "works/corporate-site-template/2-700.webp",
+          "w": 700,
+          "h": 438
+        },
         "alt": "トップ(スマホ)",
         "phone": true
       },
       {
         "src": "works/corporate-site-template/3.webp",
-        "w": 520,
-        "h": 1066,
-        "small": null,
+        "w": 1400,
+        "h": 875,
+        "small": {
+          "src": "works/corporate-site-template/3-700.webp",
+          "w": 700,
+          "h": 438
+        },
         "alt": "刷新前(古いサイト風・スマホ)",
         "phone": true
       },
       {
         "src": "works/corporate-site-template/4.webp",
-        "w": 1280,
-        "h": 1024,
+        "w": 1400,
+        "h": 875,
         "small": {
           "src": "works/corporate-site-template/4-700.webp",
           "w": 700,
-          "h": 560
+          "h": 438
         },
         "alt": "施工事例(PC)",
         "phone": false
@@ -144,8 +156,8 @@
     "shots": [
       {
         "src": "works/remote-mcp-server/1.webp",
-        "w": 1200,
-        "h": 750,
+        "w": 1400,
+        "h": 875,
         "small": {
           "src": "works/remote-mcp-server/1-700.webp",
           "w": 700,
@@ -156,8 +168,8 @@
       },
       {
         "src": "works/remote-mcp-server/2.webp",
-        "w": 1200,
-        "h": 750,
+        "w": 1400,
+        "h": 875,
         "small": {
           "src": "works/remote-mcp-server/2-700.webp",
           "w": 700,
@@ -169,11 +181,11 @@
       {
         "src": "works/remote-mcp-server/3.webp",
         "w": 1400,
-        "h": 900,
+        "h": 875,
         "small": {
           "src": "works/remote-mcp-server/3-700.webp",
           "w": 700,
-          "h": 450
+          "h": 438
         },
         "alt": "MCP Inspector から接続してツール一覧を表示",
         "phone": false
@@ -181,11 +193,11 @@
       {
         "src": "works/remote-mcp-server/4.webp",
         "w": 1400,
-        "h": 900,
+        "h": 875,
         "small": {
           "src": "works/remote-mcp-server/4-700.webp",
           "w": 700,
-          "h": 450
+          "h": 438
         },
         "alt": "search_faq を呼んで FAQ が返ってくる",
         "phone": false
@@ -197,33 +209,49 @@
     "shots": [
       {
         "src": "works/ai-short-video/1.webp",
-        "w": 520,
-        "h": 924,
-        "small": null,
+        "w": 1400,
+        "h": 875,
+        "small": {
+          "src": "works/ai-short-video/1-700.webp",
+          "w": 700,
+          "h": 438
+        },
         "alt": "音声ありの動画(導入)",
         "phone": true
       },
       {
         "src": "works/ai-short-video/2.webp",
-        "w": 520,
-        "h": 924,
-        "small": null,
+        "w": 1400,
+        "h": 875,
+        "small": {
+          "src": "works/ai-short-video/2-700.webp",
+          "w": 700,
+          "h": 438
+        },
         "alt": "音声ありの動画(場面2)",
         "phone": true
       },
       {
         "src": "works/ai-short-video/3.webp",
-        "w": 520,
-        "h": 924,
-        "small": null,
+        "w": 1400,
+        "h": 875,
+        "small": {
+          "src": "works/ai-short-video/3-700.webp",
+          "w": 700,
+          "h": 438
+        },
         "alt": "音声ありの動画(場面4)",
         "phone": true
       },
       {
         "src": "works/ai-short-video/4.webp",
-        "w": 520,
-        "h": 924,
-        "small": null,
+        "w": 1400,
+        "h": 875,
+        "small": {
+          "src": "works/ai-short-video/4-700.webp",
+          "w": 700,
+          "h": 438
+        },
         "alt": "字幕のみモード",
         "phone": true
       }
@@ -234,8 +262,8 @@
     "shots": [
       {
         "src": "works/rag-chatbot/1.webp",
-        "w": 1280,
-        "h": 800,
+        "w": 1400,
+        "h": 875,
         "small": {
           "src": "works/rag-chatbot/1-700.webp",
           "w": 700,
@@ -246,8 +274,8 @@
       },
       {
         "src": "works/rag-chatbot/2.webp",
-        "w": 1280,
-        "h": 800,
+        "w": 1400,
+        "h": 875,
         "small": {
           "src": "works/rag-chatbot/2-700.webp",
           "w": 700,
@@ -258,8 +286,8 @@
       },
       {
         "src": "works/rag-chatbot/3.webp",
-        "w": 1280,
-        "h": 800,
+        "w": 1400,
+        "h": 875,
         "small": {
           "src": "works/rag-chatbot/3-700.webp",
           "w": 700,
@@ -270,9 +298,13 @@
       },
       {
         "src": "works/rag-chatbot/4.webp",
-        "w": 390,
-        "h": 800,
-        "small": null,
+        "w": 1400,
+        "h": 875,
+        "small": {
+          "src": "works/rag-chatbot/4-700.webp",
+          "w": 700,
+          "h": 438
+        },
         "alt": "スマホ幅のチャット",
         "phone": true
       }
@@ -331,9 +363,13 @@
       },
       {
         "src": "works/ai-minutes/5.webp",
-        "w": 520,
-        "h": 1092,
-        "small": null,
+        "w": 1400,
+        "h": 875,
+        "small": {
+          "src": "works/ai-minutes/5-700.webp",
+          "w": 700,
+          "h": 438
+        },
         "alt": "スマホ表示",
         "phone": true
       }
@@ -410,11 +446,11 @@
       {
         "src": "works/obsidian-ai-assistant/1.webp",
         "w": 1400,
-        "h": 840,
+        "h": 875,
         "small": {
           "src": "works/obsidian-ai-assistant/1-700.webp",
           "w": 700,
-          "h": 420
+          "h": 438
         },
         "alt": "ノートの要約",
         "phone": false
@@ -422,11 +458,11 @@
       {
         "src": "works/obsidian-ai-assistant/2.webp",
         "w": 1400,
-        "h": 1035,
+        "h": 875,
         "small": {
           "src": "works/obsidian-ai-assistant/2-700.webp",
           "w": 700,
-          "h": 518
+          "h": 438
         },
         "alt": "タグ・リンクの提案",
         "phone": false
@@ -434,11 +470,11 @@
       {
         "src": "works/obsidian-ai-assistant/3.webp",
         "w": 1400,
-        "h": 1120,
+        "h": 875,
         "small": {
           "src": "works/obsidian-ai-assistant/3-700.webp",
           "w": 700,
-          "h": 560
+          "h": 438
         },
         "alt": "週次ふりかえりノート",
         "phone": false
@@ -446,11 +482,11 @@
       {
         "src": "works/obsidian-ai-assistant/4.webp",
         "w": 1400,
-        "h": 1035,
+        "h": 875,
         "small": {
           "src": "works/obsidian-ai-assistant/4-700.webp",
           "w": 700,
-          "h": 518
+          "h": 438
         },
         "alt": "保管庫への質問(出典のノートつき)",
         "phone": false
@@ -458,11 +494,11 @@
       {
         "src": "works/obsidian-ai-assistant/5.webp",
         "w": 1400,
-        "h": 1120,
+        "h": 875,
         "small": {
           "src": "works/obsidian-ai-assistant/5-700.webp",
           "w": 700,
-          "h": 560
+          "h": 438
         },
         "alt": "MCP サーバーの呼び出し結果",
         "phone": false
@@ -474,8 +510,8 @@
     "shots": [
       {
         "src": "works/ai-image-studio/1.webp",
-        "w": 1280,
-        "h": 800,
+        "w": 1400,
+        "h": 875,
         "small": {
           "src": "works/ai-image-studio/1-700.webp",
           "w": 700,
@@ -486,8 +522,8 @@
       },
       {
         "src": "works/ai-image-studio/2.webp",
-        "w": 1280,
-        "h": 800,
+        "w": 1400,
+        "h": 875,
         "small": {
           "src": "works/ai-image-studio/2-700.webp",
           "w": 700,
@@ -498,8 +534,8 @@
       },
       {
         "src": "works/ai-image-studio/3.webp",
-        "w": 1280,
-        "h": 800,
+        "w": 1400,
+        "h": 875,
         "small": {
           "src": "works/ai-image-studio/3-700.webp",
           "w": 700,
@@ -510,8 +546,8 @@
       },
       {
         "src": "works/ai-image-studio/4.webp",
-        "w": 1280,
-        "h": 800,
+        "w": 1400,
+        "h": 875,
         "small": {
           "src": "works/ai-image-studio/4-700.webp",
           "w": 700,
@@ -527,45 +563,49 @@
     "shots": [
       {
         "src": "works/booking-saas/1.webp",
-        "w": 1100,
-        "h": 805,
+        "w": 1400,
+        "h": 875,
         "small": {
           "src": "works/booking-saas/1-700.webp",
           "w": 700,
-          "h": 512
+          "h": 438
         },
         "alt": "管理画面の予約一覧(週)",
         "phone": false
       },
       {
         "src": "works/booking-saas/2.webp",
-        "w": 1100,
-        "h": 880,
+        "w": 1400,
+        "h": 875,
         "small": {
           "src": "works/booking-saas/2-700.webp",
           "w": 700,
-          "h": 560
+          "h": 438
         },
         "alt": "管理画面の売上",
         "phone": false
       },
       {
         "src": "works/booking-saas/3.webp",
-        "w": 1100,
-        "h": 880,
+        "w": 1400,
+        "h": 875,
         "small": {
           "src": "works/booking-saas/3-700.webp",
           "w": 700,
-          "h": 560
+          "h": 438
         },
         "alt": "お客様側の予約画面(PC)",
         "phone": false
       },
       {
         "src": "works/booking-saas/4.webp",
-        "w": 520,
-        "h": 1092,
-        "small": null,
+        "w": 1400,
+        "h": 875,
+        "small": {
+          "src": "works/booking-saas/4-700.webp",
+          "w": 700,
+          "h": 438
+        },
         "alt": "お客様側の予約画面(スマホ)",
         "phone": true
       }
@@ -576,8 +616,8 @@
     "shots": [
       {
         "src": "works/scraping-dashboard/1.webp",
-        "w": 1200,
-        "h": 750,
+        "w": 1400,
+        "h": 875,
         "small": {
           "src": "works/scraping-dashboard/1-700.webp",
           "w": 700,
@@ -588,8 +628,8 @@
       },
       {
         "src": "works/scraping-dashboard/2.webp",
-        "w": 1200,
-        "h": 750,
+        "w": 1400,
+        "h": 875,
         "small": {
           "src": "works/scraping-dashboard/2-700.webp",
           "w": 700,
@@ -600,8 +640,8 @@
       },
       {
         "src": "works/scraping-dashboard/3.webp",
-        "w": 1200,
-        "h": 750,
+        "w": 1400,
+        "h": 875,
         "small": {
           "src": "works/scraping-dashboard/3-700.webp",
           "w": 700,
@@ -612,9 +652,13 @@
       },
       {
         "src": "works/scraping-dashboard/4.webp",
-        "w": 390,
-        "h": 819,
-        "small": null,
+        "w": 1400,
+        "h": 875,
+        "small": {
+          "src": "works/scraping-dashboard/4-700.webp",
+          "w": 700,
+          "h": 438
+        },
         "alt": "スマホ幅の表示",
         "phone": true
       }
@@ -625,40 +669,48 @@
     "shots": [
       {
         "src": "works/ai-chrome-extension/1.webp",
-        "w": 420,
-        "h": 760,
-        "small": null,
+        "w": 1400,
+        "h": 875,
+        "small": {
+          "src": "works/ai-chrome-extension/1-700.webp",
+          "w": 700,
+          "h": 438
+        },
         "alt": "ページの要約(サイドパネル)",
         "phone": true
       },
       {
         "src": "works/ai-chrome-extension/2.webp",
-        "w": 1100,
-        "h": 760,
+        "w": 1400,
+        "h": 875,
         "small": {
           "src": "works/ai-chrome-extension/2-700.webp",
           "w": 700,
-          "h": 484
+          "h": 438
         },
         "alt": "右クリックで敬語に",
         "phone": false
       },
       {
         "src": "works/ai-chrome-extension/3.webp",
-        "w": 420,
-        "h": 882,
-        "small": null,
+        "w": 1400,
+        "h": 875,
+        "small": {
+          "src": "works/ai-chrome-extension/3-700.webp",
+          "w": 700,
+          "h": 438
+        },
         "alt": "フォームの下書き",
         "phone": true
       },
       {
         "src": "works/ai-chrome-extension/4.webp",
-        "w": 1100,
-        "h": 760,
+        "w": 1400,
+        "h": 875,
         "small": {
           "src": "works/ai-chrome-extension/4-700.webp",
           "w": 700,
-          "h": 484
+          "h": 438
         },
         "alt": "下書きを欄に入れた状態(送信はしない)",
         "phone": false
@@ -671,11 +723,11 @@
       {
         "src": "works/document-agent/1.webp",
         "w": 1400,
-        "h": 1094,
+        "h": 875,
         "small": {
           "src": "works/document-agent/1-700.webp",
           "w": 700,
-          "h": 547
+          "h": 438
         },
         "alt": "質問への回答と参照元",
         "phone": false
@@ -683,11 +735,11 @@
       {
         "src": "works/document-agent/2.webp",
         "w": 1400,
-        "h": 941,
+        "h": 875,
         "small": {
           "src": "works/document-agent/2-700.webp",
           "w": 700,
-          "h": 470
+          "h": 438
         },
         "alt": "文書の表示",
         "phone": false
@@ -695,20 +747,24 @@
       {
         "src": "works/document-agent/3.webp",
         "w": 1400,
-        "h": 941,
+        "h": 875,
         "small": {
           "src": "works/document-agent/3-700.webp",
           "w": 700,
-          "h": 470
+          "h": 438
         },
         "alt": "文書一覧",
         "phone": false
       },
       {
         "src": "works/document-agent/4.webp",
-        "w": 520,
-        "h": 1092,
-        "small": null,
+        "w": 1400,
+        "h": 875,
+        "small": {
+          "src": "works/document-agent/4-700.webp",
+          "w": 700,
+          "h": 438
+        },
         "alt": "スマホ表示",
         "phone": true
       }
@@ -720,11 +776,11 @@
       {
         "src": "works/file-agent-mcp/1.webp",
         "w": 1400,
-        "h": 1120,
+        "h": 875,
         "small": {
           "src": "works/file-agent-mcp/1-700.webp",
           "w": 700,
-          "h": 560
+          "h": 438
         },
         "alt": "キーワード検索。Excel の行は列名つきで返る",
         "phone": false
@@ -732,11 +788,11 @@
       {
         "src": "works/file-agent-mcp/2.webp",
         "w": 1400,
-        "h": 690,
+        "h": 875,
         "small": {
           "src": "works/file-agent-mcp/2-700.webp",
           "w": 700,
-          "h": 345
+          "h": 438
         },
         "alt": "PDF の議事録から該当ページを見つける",
         "phone": false
@@ -744,11 +800,11 @@
       {
         "src": "works/file-agent-mcp/3.webp",
         "w": 1400,
-        "h": 820,
+        "h": 875,
         "small": {
           "src": "works/file-agent-mcp/3-700.webp",
           "w": 700,
-          "h": 410
+          "h": 438
         },
         "alt": "索引の状態",
         "phone": false
@@ -796,9 +852,13 @@
       },
       {
         "src": "works/NAS-Video-Management/4.webp",
-        "w": 520,
-        "h": 1092,
-        "small": null,
+        "w": 1400,
+        "h": 875,
+        "small": {
+          "src": "works/NAS-Video-Management/4-700.webp",
+          "w": 700,
+          "h": 438
+        },
         "alt": "スマホの再生画面",
         "phone": true
       },
@@ -833,20 +893,24 @@
       },
       {
         "src": "works/flutter-weather-app/2.webp",
-        "w": 520,
-        "h": 1092,
-        "small": null,
+        "w": 1400,
+        "h": 875,
+        "small": {
+          "src": "works/flutter-weather-app/2-700.webp",
+          "w": 700,
+          "h": 438
+        },
         "alt": "スマホの画面",
         "phone": true
       },
       {
         "src": "works/flutter-weather-app/3.webp",
-        "w": 780,
-        "h": 624,
+        "w": 1400,
+        "h": 875,
         "small": {
           "src": "works/flutter-weather-app/3-700.webp",
           "w": 700,
-          "h": 560
+          "h": 438
         },
         "alt": "地域の検索",
         "phone": false

@@ -1,7 +1,11 @@
-// 作品データの同期。../works.json(あれば)を data/works.json にコピーし、
-// 各作品フォルダ ../<repo>/docs/images/ のスクリーンショットを 1 枚選び、
-// public/works/<repo>.webp(16:10・幅 1000px)に変換する。
-// ../works.json が無い環境(GitHub Actions)では data/works.json と public/works/ をそのまま使う。
+// 作品データと画像の同期。
+// 1. ../works.json(あれば)を data/works.json にコピーする。紹介ページの文章(data/details.json)が無い作品は載せない。
+// 2. data/details.json の shots を ../<repo>/docs/images/ から読み、どの画像も 16:10 の横長にそろえて書き出す。
+//    - PC の画面: 上を基準に 16:10 に切り出す
+//    - スマホ・縦長の画面: 背景の上に、その作品の PC 画面と並べた横長の構図にする(PC 画面が無ければスマホだけを中央に)
+//    出力: public/works/<repo>/<n>.webp(1400x875)と <n>-700.webp、OGP 用の og.jpg(1200x630)、
+//          一覧カード用の public/works/<repo>.webp(1000x625。1枚目と同じ構図)。記録は data/shots.json。
+// 元の画像が無い環境(GitHub Actions)では、コミット済みの data/ と public/works/ をそのまま使う。
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,105 +14,85 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const parent = path.resolve(root, "..");
 const src = path.join(parent, "works.json");
 const dst = path.join(root, "data", "works.json");
+const details = JSON.parse(fs.readFileSync(path.join(root, "data", "details.json"), "utf8"));
 
 if (fs.existsSync(src)) {
-  // 紹介ページの文章(data/details.json)がまだ無い作品は、準備中として載せない
-  const ready = JSON.parse(fs.readFileSync(path.join(root, "data", "details.json"), "utf8"));
   const all = JSON.parse(fs.readFileSync(src, "utf8"));
-  const pending = all.filter((w) => !ready[w.repo]).map((w) => w.repo);
-  fs.writeFileSync(dst, JSON.stringify(all.filter((w) => ready[w.repo]), null, 2) + "\n");
+  const pending = all.filter((w) => !details[w.repo]).map((w) => w.repo);
+  fs.writeFileSync(dst, JSON.stringify(all.filter((w) => details[w.repo]), null, 2) + "\n");
   console.log("works.json を同期しました" + (pending.length ? `(紹介ページの文章が無いため載せない: ${pending.join(", ")})` : ""));
 }
 const works = JSON.parse(fs.readFileSync(dst, "utf8"));
 const out = path.join(root, "public", "works");
 fs.mkdirSync(out, { recursive: true });
 
+const W = 1400, H = 875; // 16:10
+const isPhone = (file, meta) => /(mobile|[-_]sp\.|frame-)/i.test(file) || meta.width <= 500;
+
 let sharp = null;
-const W = 1000, H = 625;
-const prefer = { "booking-saas": "customer-home-pc.png", "python-office-automation": "terminal.png", "document-agent": "search.png", "file-agent-mcp": "search.png", "NAS-Video-Management": "library.png", "flutter-weather-app": "desktop.png" };
-const score = (f, repo) => {
-  if (prefer[repo] === f) return -1;
-  if (/^(hero|main|cover)/i.test(f)) return 0;
-  if (/(pc|desktop|dashboard|live)/i.test(f) && !/(mobile|sp)/i.test(f)) return 1;
-  if (/(mobile|sp\b|sp\.)/i.test(f)) return 9;
-  return 5;
-};
-for (const w of works) {
-  // 作品フォルダの docs/images/ を優先。無ければ assets/works/<repo>.png(各 GitHub リポジトリの README 画像)
-  let dir = path.join(parent, w.repo, "docs", "images");
-  let pick = null;
-  if (fs.existsSync(dir)) {
-    const files = fs.readdirSync(dir).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).sort();
-    pick = [...files].sort((a, b) => score(a, w.repo) - score(b, w.repo))[0] ?? null;
+const rounded = (w, h, r) => Buffer.from(`<svg width="${w}" height="${h}"><rect width="${w}" height="${h}" rx="${r}" ry="${r}"/></svg>`);
+const bg = () => Buffer.from(`<svg width="${W}" height="${H}"><defs>
+  <radialGradient id="a" cx="20%" cy="0%" r="90%"><stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#0a0f1e" stop-opacity="0"/></radialGradient>
+  <radialGradient id="b" cx="100%" cy="100%" r="80%"><stop offset="0" stop-color="#0e7490" stop-opacity=".55"/><stop offset="1" stop-color="#0a0f1e" stop-opacity="0"/></radialGradient>
+  </defs><rect width="100%" height="100%" fill="#0a0f1e"/><rect width="100%" height="100%" fill="url(#a)"/><rect width="100%" height="100%" fill="url(#b)"/></svg>`);
+
+// 角を丸めた PNG を作る
+async function roundImg(buf, w, h, r) {
+  return sharp(buf).resize(w, h, { fit: "cover", position: "top" }).composite([{ input: rounded(w, h, r), blend: "dest-in" }]).png().toBuffer();
+}
+// PC 画面: 上を基準に 16:10
+async function pcFrame(file) {
+  return sharp(file).resize(W, H, { fit: "cover", position: "top" }).png().toBuffer();
+}
+// スマホ画面: 背景 + (あれば PC 画面) + スマホ枠
+async function phoneFrame(file, pcFile) {
+  const layers = [];
+  const ph = 760, pw = Math.round(ph * 0.47);
+  const screen = await roundImg(fs.readFileSync(file), pw, ph, 34);
+  const bezel = await sharp({ create: { width: pw + 16, height: ph + 16, channels: 4, background: "#111827" } })
+    .composite([{ input: rounded(pw + 16, ph + 16, 42), blend: "dest-in" }]).png().toBuffer();
+  let px = Math.round((W - pw) / 2);
+  if (pcFile) {
+    const cw = 960, ch = 600;
+    layers.push({ input: await roundImg(fs.readFileSync(pcFile), cw, ch, 18), left: 70, top: Math.round((H - ch) / 2) });
+    px = W - pw - 110;
   }
-  if (!pick) {
-    dir = path.join(root, "assets", "works");
-    if (fs.existsSync(path.join(dir, `${w.repo}.png`))) pick = `${w.repo}.png`;
-  }
-  if (!pick) continue;
-  sharp ??= (await import("sharp")).default;
-  const img = sharp(path.join(dir, pick));
-  const meta = await img.metadata();
-  const dest = path.join(out, `${w.repo}.webp`);
-  if (meta.width / meta.height >= 1.35) {
-    await img.resize(W, H, { fit: "cover", position: "top" }).webp({ quality: 78 }).toFile(dest);
-  } else {
-    // 縦長の画像は、暗い背景の中央に収める
-    const inner = await img.resize({ height: H - 40, fit: "inside" }).png().toBuffer();
-    await sharp({ create: { width: W, height: H, channels: 3, background: "#0d1526" } })
-      .composite([{ input: inner, gravity: "centre" }]).webp({ quality: 78 }).toFile(dest);
-  }
-  console.log(`画像を同期: ${w.repo}/${pick}`);
+  const py = Math.round((H - ph) / 2);
+  layers.push({ input: bezel, left: px - 8, top: py - 8 }, { input: screen, left: px, top: py });
+  return sharp(bg()).composite(layers).png().toBuffer();
 }
 
-// 紹介ページ(app/works/[repo])用のスクリーンショット。
-// data/details.json の shots を、../<repo>/docs/images/ か assets/works/<repo>/ から探し、
-// public/works/<repo>/<n>.webp(長辺 1400px)と <n>-700.webp、OGP 用の og.jpg(1200x630)に書き出す。
-// 書き出した結果は data/shots.json に記録する。元の画像が無い環境(GitHub Actions)では、前回の記録をそのまま使う。
-const details = JSON.parse(fs.readFileSync(path.join(root, "data", "details.json"), "utf8"));
 const manifestPath = path.join(root, "data", "shots.json");
 const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, "utf8")) : {};
 let changed = false;
-for (const [repo, d] of Object.entries(details)) {
-  const shots = d.shots ?? [];
-  const dirs = [path.join(parent, repo, "docs", "images"), path.join(root, "assets", "works", repo)];
-  const found = shots.map((s) => ({ ...s, src: dirs.map((x) => path.join(x, s.file)).find((f) => fs.existsSync(f)) }));
-  const missing = found.filter((f) => !f.src);
-  if (shots.length && missing.length === shots.length) continue; // 元の画像が無い環境
-  if (missing.length) throw new Error(`${repo}: 画像が見つかりません: ${missing.map((m) => m.file).join(", ")}`);
-  const dir = path.join(out, repo);
-  fs.rmSync(dir, { recursive: true, force: true });
+for (const w of works) {
+  const shots = details[w.repo]?.shots ?? [];
+  const dir = path.join(parent, w.repo, "docs", "images");
+  const found = shots.map((s) => ({ ...s, src: path.join(dir, s.file) })).filter((s) => fs.existsSync(s.src));
+  if (!shots.length || !found.length) continue; // 元の画像が無い環境
+  if (found.length !== shots.length) throw new Error(`${w.repo}: 画像が見つかりません: ${shots.filter((s) => !fs.existsSync(path.join(dir, s.file))).map((s) => s.file).join(", ")}`);
+  sharp ??= (await import("sharp")).default;
+  const metas = await Promise.all(found.map((s) => sharp(s.src).metadata()));
+  const pcFile = found.find((s, i) => !isPhone(s.file, metas[i]))?.src ?? null;
+  const wdir = path.join(out, w.repo);
+  fs.rmSync(wdir, { recursive: true, force: true });
+  fs.mkdirSync(wdir, { recursive: true });
   const list = [];
-  let og = null;
-  if (found.length) {
-    fs.mkdirSync(dir, { recursive: true });
-    sharp ??= (await import("sharp")).default;
-  }
   for (const [i, s] of found.entries()) {
     const n = i + 1;
-    // 縦に長い全画面のスクリーンショットは、上の部分だけを使う(ブラウザ枠・スマホ枠に入れて見せるため)。
-    const meta = await sharp(s.src).metadata();
-    const phone = /(mobile|[-_]sp\.|frame-)/i.test(s.file) || meta.width <= 500; // スマホ・縦型・細いパネル
-    const maxH = Math.round(meta.width * (phone ? 2.1 : 0.8));
-    const crop = () => {
-      const img = sharp(s.src);
-      return meta.height > maxH ? img.extract({ left: 0, top: 0, width: meta.width, height: maxH }) : img;
-    };
-    const box = phone ? [520, 1100] : [1400, 1120];
-    const big = await crop().resize(box[0], box[1], { fit: "inside", withoutEnlargement: true }).webp({ quality: 78 }).toFile(path.join(dir, `${n}.webp`));
-    let small = null;
-    if (!phone && big.width > 700) {
-      const r = await crop().resize(700, 700, { fit: "inside" }).webp({ quality: 76 }).toFile(path.join(dir, `${n}-700.webp`));
-      small = { src: `works/${repo}/${n}-700.webp`, w: r.width, h: r.height };
-    }
-    list.push({ src: `works/${repo}/${n}.webp`, w: big.width, h: big.height, small, alt: s.alt, phone });
+    const phone = isPhone(s.file, metas[i]);
+    const buf = phone ? await phoneFrame(s.src, pcFile) : await pcFrame(s.src);
+    await sharp(buf).webp({ quality: 78 }).toFile(path.join(wdir, `${n}.webp`));
+    await sharp(buf).resize(700, 438).webp({ quality: 76 }).toFile(path.join(wdir, `${n}-700.webp`));
+    list.push({ src: `works/${w.repo}/${n}.webp`, w: W, h: H, small: { src: `works/${w.repo}/${n}-700.webp`, w: 700, h: 438 }, alt: s.alt, phone });
     if (i === 0) {
-      await crop().resize(1200, 630, { fit: "cover", position: "top" }).jpeg({ quality: 80, mozjpeg: true }).toFile(path.join(dir, "og.jpg"));
-      og = `works/${repo}/og.jpg`;
+      await sharp(buf).resize(1200, 630, { fit: "cover", position: "top" }).jpeg({ quality: 80, mozjpeg: true }).toFile(path.join(wdir, "og.jpg"));
+      await sharp(buf).resize(1000, 625).webp({ quality: 78 }).toFile(path.join(out, `${w.repo}.webp`));
     }
   }
-  manifest[repo] = { og, shots: list };
+  manifest[w.repo] = { og: `works/${w.repo}/og.jpg`, shots: list };
   changed = true;
-  console.log(`紹介ページの画像: ${repo} ${list.length} 枚`);
+  console.log(`画像: ${w.repo} ${list.length} 枚(先頭: ${found[0].file})`);
 }
+for (const repo of Object.keys(manifest)) if (!works.some((w) => w.repo === repo)) { delete manifest[repo]; changed = true; }
 if (changed) fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
