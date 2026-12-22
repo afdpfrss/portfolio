@@ -1,0 +1,7 @@
+[
+  {"repo":"excel-vba-automation","title":"Excel VBA 業務自動化ツール","summary":"複数ファイルからの転記・集計、CSV 取り込みと整形、帳票の作成をボタン1つで","tech":["Excel VBA","Excel マクロ","帳票作成"],"demo":null},
+  {"repo":"python-office-automation","title":"Python 事務作業の自動化ツール","summary":"フォルダ整理・Excel/CSV の集計・PDF 帳票の作成をコマンド1つで","tech":["Python","pandas","openpyxl","CLI"],"demo":null},
+  {"repo":"claude-code-starter","title":"Claude Code 導入テンプレート","summary":"CLAUDE.md・サブエージェント・フック・スキルの設定例と導入手順","tech":["Claude Code","AI エージェント","CLAUDE.md","Hooks"],"demo":null},
+  {"repo":"price-simulator","title":"料金シミュレーター(React / Next.js)","summary":"条件をタップで切り替えて料金・特典を比較する計算機。WordPress への埋め込みにも対応","tech":["React","Next.js","TypeScript"],"demo":"https://afdpfrss.github.io/price-simulator/"},
+  {"repo":"corporate-site-template","title":"中小企業向けコーポレートサイト","summary":"スマホ対応・表示が速い・更新しやすい会社サイトのひな形(古いサイトの刷新を想定)","tech":["HTML","CSS","JavaScript","レスポンシブ"],"demo":"https://afdpfrss.github.io/corporate-site-template/"}
+]
