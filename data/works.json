@@ -1,7 +1,265 @@
 [
-  {"repo":"excel-vba-automation","title":"Excel VBA 業務自動化ツール","summary":"複数ファイルからの転記・集計、CSV 取り込みと整形、帳票の作成をボタン1つで","tech":["Excel VBA","Excel マクロ","帳票作成"],"demo":null},
-  {"repo":"python-office-automation","title":"Python 事務作業の自動化ツール","summary":"フォルダ整理・Excel/CSV の集計・PDF 帳票の作成をコマンド1つで","tech":["Python","pandas","openpyxl","CLI"],"demo":null},
-  {"repo":"claude-code-starter","title":"Claude Code 導入テンプレート","summary":"CLAUDE.md・サブエージェント・フック・スキルの設定例と導入手順","tech":["Claude Code","AI エージェント","CLAUDE.md","Hooks"],"demo":null},
-  {"repo":"price-simulator","title":"料金シミュレーター(React / Next.js)","summary":"条件をタップで切り替えて料金・特典を比較する計算機。WordPress への埋め込みにも対応","tech":["React","Next.js","TypeScript"],"demo":"https://afdpfrss.github.io/price-simulator/"},
-  {"repo":"corporate-site-template","title":"中小企業向けコーポレートサイト","summary":"スマホ対応・表示が速い・更新しやすい会社サイトのひな形(古いサイトの刷新を想定)","tech":["HTML","CSS","JavaScript","レスポンシブ"],"demo":"https://afdpfrss.github.io/corporate-site-template/"}
+  {
+    "repo": "python-office-automation",
+    "title": "Python 事務作業の自動化ツール",
+    "summary": "フォルダ整理・Excel/CSV の集計・PDF 帳票の作成をコマンド1つで",
+    "tech": [
+      "Python",
+      "pandas",
+      "openpyxl",
+      "CLI"
+    ],
+    "demo": null,
+    "kind": "portfolio"
+  },
+  {
+    "repo": "claude-code-starter",
+    "title": "Claude Code 導入テンプレート",
+    "summary": "CLAUDE.md・サブエージェント・フック・スキルの設定例と導入手順",
+    "tech": [
+      "Claude Code",
+      "AI エージェント",
+      "CLAUDE.md",
+      "Hooks"
+    ],
+    "demo": null,
+    "kind": "portfolio"
+  },
+  {
+    "repo": "price-simulator",
+    "title": "料金シミュレーター(React / Next.js)",
+    "summary": "条件をタップで切り替えて料金・特典を比較する計算機。WordPress への埋め込みにも対応",
+    "tech": [
+      "React",
+      "Next.js",
+      "TypeScript"
+    ],
+    "demo": "https://afdpfrss.github.io/price-simulator/",
+    "kind": "portfolio"
+  },
+  {
+    "repo": "corporate-site-template",
+    "title": "中小企業向けコーポレートサイト",
+    "summary": "スマホ対応・表示が速い・更新しやすい会社サイトのひな形(古いサイトの刷新を想定)",
+    "tech": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "レスポンシブ"
+    ],
+    "demo": "https://afdpfrss.github.io/corporate-site-template/",
+    "kind": "portfolio"
+  },
+  {
+    "repo": "idea-mcp",
+    "title": "アイデア管理 MCP サーバー(クラウド)",
+    "summary": "Claude から自然言語でアイデアを登録・更新・評価。チーム全員が同じクラウドのデータベースを共有",
+    "tech": [
+      "MCP",
+      "Cloudflare Workers",
+      "Cloudflare D1",
+      "TypeScript"
+    ],
+    "demo": null,
+    "kind": "既存の個人開発"
+  },
+  {
+    "repo": "file-agent-mcp",
+    "title": "ファイル全文検索 MCP サーバー",
+    "summary": "フォルダ内の Markdown・Word・Excel・PDF を AI から全文検索(SQLite FTS5)",
+    "tech": [
+      "MCP",
+      "TypeScript",
+      "SQLite FTS5"
+    ],
+    "demo": null,
+    "kind": "既存の個人開発"
+  },
+  {
+    "repo": "document-agent-mcp",
+    "title": "Markdown 検索・編集 MCP サーバー",
+    "summary": "ローカル・NAS・クラウド同期フォルダの Markdown を AI から検索・編集",
+    "tech": [
+      "MCP",
+      "TypeScript"
+    ],
+    "demo": null,
+    "kind": "既存の個人開発"
+  },
+  {
+    "repo": "document-agent",
+    "title": "ドキュメント AI エージェント",
+    "summary": "文書を AI で検索・整理するエージェントアプリ",
+    "tech": [
+      "TypeScript",
+      "生成 AI"
+    ],
+    "demo": null,
+    "kind": "既存の個人開発"
+  },
+  {
+    "repo": "NAS-Video-Management",
+    "title": "NAS 動画の検索・再生アプリ",
+    "summary": "NAS に保存した動画を検索してブラウザでストリーミング再生",
+    "tech": [
+      "Python",
+      "Flask",
+      "JavaScript"
+    ],
+    "demo": null,
+    "kind": "既存の個人開発"
+  },
+  {
+    "repo": "flutter-weather-app",
+    "title": "天気予報アプリ(Flutter)",
+    "summary": "Flutter で作ったクロスプラットフォームの天気予報アプリ",
+    "tech": [
+      "Flutter",
+      "Dart"
+    ],
+    "demo": null,
+    "kind": "既存の個人開発"
+  },
+  {
+    "repo": "sample-todo-webapp",
+    "title": "ToDo 管理 Web アプリ",
+    "summary": "タスクの登録・一覧・編集ができる Web アプリ",
+    "tech": [
+      "Node.js",
+      "EJS"
+    ],
+    "demo": null,
+    "kind": "既存の個人開発"
+  },
+  {
+    "repo": "remote-mcp-server",
+    "title": "クラウド MCP サーバー(認証つき)",
+    "summary": "社内の情報を Claude などの AI から安全に使えるようにする、認証つきのリモート MCP サーバー",
+    "tech": [
+      "MCP",
+      "Cloudflare Workers",
+      "OAuth",
+      "TypeScript"
+    ],
+    "demo": "https://remote-mcp-server.suno12.workers.dev/mcp",
+    "kind": "portfolio"
+  },
+  {
+    "repo": "ai-short-video",
+    "title": "AI ショート動画の自動生成",
+    "summary": "台本から音声・字幕・画像を組み合わせて縦型ショート動画を自動で作るパイプライン",
+    "tech": [
+      "Python",
+      "FFmpeg",
+      "音声合成",
+      "自動化"
+    ],
+    "demo": null,
+    "kind": "portfolio"
+  },
+  {
+    "repo": "rag-chatbot",
+    "title": "社内文書の AI チャットボット(RAG)",
+    "summary": "社内の規則・FAQ・マニュアルを取り込み、出典つきで答える生成 AI チャットボット。ChatGPT・Claude・Gemini・ローカル LLM に対応",
+    "tech": [
+      "生成AI",
+      "RAG",
+      "TypeScript",
+      "Hono",
+      "LLM"
+    ],
+    "demo": "https://rag-chatbot.suno12.workers.dev/",
+    "kind": "portfolio"
+  },
+  {
+    "repo": "ai-minutes",
+    "title": "AI 議事録作成(音声の文字起こし・要約)",
+    "summary": "会議の音声から文字起こし・要約・決定事項・ToDo を自動で作り、Word/PDF で出力",
+    "tech": [
+      "音声認識",
+      "Whisper",
+      "生成AI",
+      "Python"
+    ],
+    "demo": null,
+    "kind": "portfolio"
+  },
+  {
+    "repo": "ai-inquiry-agent",
+    "title": "問い合わせ対応の AI エージェント",
+    "summary": "問い合わせを AI が分類し、注文・FAQ を調べて返信を下書き。人が承認してから送る業務自動化",
+    "tech": [
+      "AIエージェント",
+      "Function Calling",
+      "TypeScript",
+      "業務自動化"
+    ],
+    "demo": null,
+    "kind": "portfolio"
+  },
+  {
+    "repo": "obsidian-ai-assistant",
+    "title": "Obsidian × AI ナレッジアシスタント",
+    "summary": "Obsidian のノートを AI で要約・リンク提案・週次ふりかえり・質問応答。Claude から保管庫を使える MCP サーバーつき",
+    "tech": [
+      "Obsidian プラグイン",
+      "生成AI",
+      "MCP",
+      "TypeScript"
+    ],
+    "demo": null,
+    "kind": "portfolio"
+  },
+  {
+    "repo": "ai-image-studio",
+    "title": "AI 画像生成スタジオ(商品画像・SNS バナー)",
+    "summary": "日本語で内容を入れるだけで、AI が商品画像やバナーを生成し、キャッチコピーを重ねて書き出す",
+    "tech": [
+      "画像生成AI",
+      "生成AI",
+      "Cloudflare Workers AI",
+      "TypeScript"
+    ],
+    "demo": "https://ai-image-studio.suno12.workers.dev/",
+    "kind": "portfolio"
+  },
+  {
+    "repo": "booking-saas",
+    "title": "予約管理 SaaS(小さな店向け)",
+    "summary": "空き枠の表示・予約・キャンセルと、店側の管理画面・売上グラフ。複数の店を1つのシステムで運用",
+    "tech": [
+      "SaaS",
+      "React",
+      "TypeScript",
+      "Cloudflare D1"
+    ],
+    "demo": "https://booking-saas.suno12.workers.dev",
+    "kind": "portfolio"
+  },
+  {
+    "repo": "scraping-dashboard",
+    "title": "Web データ収集と分析ダッシュボード",
+    "summary": "規約に配慮したスクレイピングでデータを集め、変化を検出してダッシュボードで可視化",
+    "tech": [
+      "Python",
+      "スクレイピング",
+      "データ分析",
+      "GitHub Actions"
+    ],
+    "demo": "https://afdpfrss.github.io/scraping-dashboard/",
+    "kind": "portfolio"
+  },
+  {
+    "repo": "ai-chrome-extension",
+    "title": "AI 業務アシスタント(Chrome 拡張機能)",
+    "summary": "ページの要約・文章の言い換えや翻訳・フォーム入力の下書きをブラウザ上で AI が手伝う",
+    "tech": [
+      "Chrome 拡張",
+      "生成AI",
+      "TypeScript",
+      "Manifest V3"
+    ],
+    "demo": null,
+    "kind": "portfolio"
+  }
 ]

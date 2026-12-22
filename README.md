@@ -4,16 +4,32 @@ Suno12 のポートフォリオサイト(Next.js App Router + TypeScript、静�
 公開先: https://afdpfrss.github.io/portfolio/
 
 ![PC 表示](docs/images/pc-top.png)
+![スマホ表示](docs/images/mobile-top.png)
+
+## 見せ方(v2)
+- 夜景の写真を背景にした大きな見出しのヒーロー(ゆっくり動く背景・スクロール連動の視差)
+- 「ご依頼いただける内容」はスクロールに合わせて右の写真が切り替わる固定表示(sticky。スマホは縦に並べる)
+- 作品は大きな画像のカード(各作品のスクリーンショット)。ホバーで拡大、AI / Web / 自動化 / クラウドで絞り込み。デモのある作品は「デモを見る」を強調、既存の個人開発には「個人開発」の印
+- `prefers-reduced-motion` のときは動きを止める
+- 写真は Unsplash(`CREDITS.md`)。WebP 変換・リサイズ済み
+
+## Lighthouse(ローカル配信、2026-12-22)
+| | Performance | Accessibility | Best Practices | SEO |
+|---|---|---|---|---|
+| モバイル | 100 | 100 | 100 | 100 |
+| デスクトップ | 100 | 100 | 100 | 100 |
+
+![PC 全体](docs/images/pc-full.png)
 
 ## 構成
-- `app/` ページ・レイアウト・CSS / `components/` サムネイル(SVG) / `lib/config.ts` 設定 / `lib/works.ts` 作品データ読み込み
+- `app/` ページ・レイアウト・CSS / `components/` 動き・sticky・作品一覧(絞り込み) / `lib/config.ts` 設定 / `lib/works.ts` 作品データ読み込み
 - `data/works.json` 作品一覧(ビルドに使うデータ)
 - `scripts/sync-works.mjs` 親フォルダの `../works.json` と `../<repo>/docs/images/` の画像を取り込む
 - `.github/workflows/deploy.yml` GitHub Pages へのデプロイ(`actions/deploy-pages`)
 
 ## 作品の増やし方・更新方法
 1. `works.json`(または `data/works.json`)に `{"repo","title","summary","tech":[],"demo":null}` を追加。GitHub リンクは `https://github.com/afdpfrss/<repo>` を自動生成します。
-2. `npm run build`(先頭で `sync` が走り、`../works.json` を `data/works.json` にコピー。`../<repo>/docs/images/` に画像があれば `public/works/<repo>.png` にコピーして、無ければ技術に合わせた SVG サムネイルを表示)。
+2. `npm run build`(先頭で `sync` が走り、`../works.json` を `data/works.json` にコピー。`../<repo>/docs/images/` に画像があれば `public/works/<repo>.webp`(16:10)に変換、無ければ色付きのグラデーションのサムネイルを表示。変換に sharp を使用)。
 3. GitHub Actions 上では `data/works.json` と `public/works/` をコミットしておく必要があります。更新後はそれらもコミットして main に push してください。
 
 ## 社長が入れる値
