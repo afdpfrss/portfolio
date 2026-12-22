@@ -17,16 +17,6 @@
   "duration": 39.8,
   "audio": true
  },
- "loop": {
-  "title": "ショーリール(ループ用)",
-  "webm": "/videos/showreel-loop/showreel-loop-720.webm",
-  "mp4": "/videos/showreel-loop/showreel-loop-720.mp4",
-  "poster": "/videos/showreel-loop/showreel-loop-poster.webp",
-  "w": 1280,
-  "h": 720,
-  "duration": 15.2,
-  "audio": false
- },
  "works": {
   "rag-chatbot": {
    "title": "社内文書の AI チャットボット",
@@ -156,6 +146,16 @@
    "w": 1280,
    "h": 720,
    "duration": 29.4,
+   "audio": true
+  },
+  "obsidian-ai-assistant": {
+   "title": "Obsidian × AI ナレッジアシスタント",
+   "webm": "/videos/obsidian-ai-assistant/obsidian-ai-assistant-720.webm",
+   "mp4": "/videos/obsidian-ai-assistant/obsidian-ai-assistant-720.mp4",
+   "poster": "/videos/obsidian-ai-assistant/obsidian-ai-assistant-poster.webp",
+   "w": 1280,
+   "h": 720,
+   "duration": 39.37,
    "audio": true
   }
  }

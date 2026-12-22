@@ -5,8 +5,7 @@ import Motion from "@/components/Motion";
 import Services, { type Service } from "@/components/Services";
 import WorksGrid from "@/components/WorksGrid";
 import VideoPlayer from "@/components/VideoPlayer";
-import HeroLoop from "@/components/HeroLoop";
-import { loopReel, showreel } from "@/lib/videos";
+import { showreel } from "@/lib/videos";
 import SiteNav from "@/components/SiteNav";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -68,7 +67,6 @@ export default function Home() {
             <div className="hero-photo" data-parallax="0.18">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`${base}/photos/hero.webp`} srcSet={`${base}/photos/hero-800.webp 800w, ${base}/photos/hero.webp 1600w`} sizes="100vw" width={1600} height={1068} alt="" fetchPriority="high" decoding="async" />
-              {loopReel && <HeroLoop video={loopReel} />}
             </div>
             <div className="blob b1" /><div className="blob b2" />
             <div className="hero-shade" />

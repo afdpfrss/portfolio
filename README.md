@@ -15,7 +15,6 @@ Suno12 のポートフォリオサイト(Next.js App Router + TypeScript、静�
 - 紹介ページ: 解決する困りごと・実際の画面(ギャラリー)・主な機能・技術とその理由・品質と制作の記録・相談の窓口・前後の作品。内容は各作品の README の記載だけから書く
 - 画像はどこに出るものも 16:10 の横長。スマホの縦長の画面は、PC の画面と並べた横長の構図に合成する(`scripts/sync-works.mjs`)
 - 紹介動画(声なし・字幕・BGM): トップに全作品をまとめた動画、動画のある作品は紹介ページのギャラリーの上に置く。自動再生しない(`preload="none"`、WebM → MP4 の順)。音ありの動画の近くとフッター・`CREDITS.md` に BGM のクレジット
-- トップの背景には音声なしのループ動画を薄く重ねる。表示の速さを落とさないよう、読み込みが終わってから、幅 900px 以上・動きを減らす設定なし・データ節約なしのときだけ読み込む
 - `prefers-reduced-motion` では動きを止める
 - SEO: ページごとの title / description / canonical / OGP(作品のスクリーンショット)、構造化データ(CreativeWork・BreadcrumbList)、`sitemap.xml`
 

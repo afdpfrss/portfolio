@@ -29,7 +29,6 @@ https://creativecommons.org/licenses/by/4.0/
 
 - 出典: https://incompetech.com/ ライセンス: Creative Commons: By Attribution 4.0(CC BY 4.0)
 - 長さに合わせて切り、音量を下げ(-9 dB)、最初と最後にフェードを入れています。
-- トップの背景のループ動画は音声なしです(BGM を含みません)。
 
 ## 動画のフォントと画面
 

@@ -29,10 +29,12 @@ function copy(dir, file, key) {
   return `/videos/${key}/${file}`;
 }
 
-const out = { bgm: list.bgm, showreel: null, loop: null, works: {} };
+const out = { bgm: list.bgm, showreel: null, works: {} };
 const keep = new Set();
 for (const v of list.videos) {
   const dir = v.kind === "work" ? v.repo : "showreel";
+  // ループ版(ヒーロー背景用)は使わない(見出しの後ろが、にぎやかになりすぎるため)
+  if (v.kind === "showreel-loop") continue;
   if (v.kind === "work" && !details[v.repo]) {
     console.log(`sync-videos: ${v.repo} は紹介ページが無いので載せません`);
     continue;
@@ -50,7 +52,6 @@ for (const v of list.videos) {
     audio: !!v.audio,
   };
   if (v.kind === "showreel") out.showreel = entry;
-  else if (v.kind === "showreel-loop") out.loop = entry;
   else out.works[v.repo] = entry;
 }
 
@@ -60,4 +61,4 @@ if (fs.existsSync(outDir)) {
 }
 
 fs.writeFileSync(manifest, JSON.stringify(out, null, 1) + "\n");
-console.log(`sync-videos: 作品 ${Object.keys(out.works).length} 本、ショーリール ${out.showreel ? "あり" : "なし"}、ループ版 ${out.loop ? "あり" : "なし"}`);
+console.log(`sync-videos: 作品 ${Object.keys(out.works).length} 本、ショーリール ${out.showreel ? "あり" : "なし"}`);
