@@ -16,17 +16,14 @@ export const metadata: Metadata = {
     images: [{ url: "og.png", width: 1200, height: 630, alt: "Suno12 ポートフォリオ" }],
   },
   twitter: { card: "summary_large_image", title: site.title, description: site.description, images: ["og.png"] },
-  icons: { icon: "icon.svg" },
+  icons: { icon: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/icon.svg` },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#000000" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ja">
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-      </head>
       <body>{children}</body>
     </html>
   );

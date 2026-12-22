@@ -5,37 +5,30 @@ Suno12 のポートフォリオサイト(Next.js App Router + TypeScript、静�
 
 ![PC 表示](docs/images/pc-top.png)
 ![スマホ表示](docs/images/mobile-top.png)
+![紹介ページ(PC)](docs/images/pc-work-detail.jpg)
 
-## 見せ方(v2)
-- 夜景の写真を背景にした大きな見出しのヒーロー(ゆっくり動く背景・スクロール連動の視差)
-- 「ご依頼いただける内容」はスクロールに合わせて右の写真が切り替わる固定表示(sticky。スマホは縦に並べる)
-- 作品は大きな画像のカード(各作品のスクリーンショット)。ホバーで拡大、AI / Web / 自動化 / クラウドで絞り込み。デモのある作品は「デモを見る」を強調、既存の個人開発には「個人開発」の印
-- 軸は「AI を使って、速く・手頃に・品質を落とさず作る」。「頼めること」は依頼者のお困りごとから入り、関連作品へリンク。「AI 駆動開発の進め方」を図で説明
-- 作品カードに「制作の記録」(自動テスト件数・初版の AI 作業時間。作業時間は初版を作った AI エージェントの実行時間で、バージョンアップや人の確認の時間は含まない)。`works.json` の `build` で指定
-- `prefers-reduced-motion` のときは動きを止める
-- 写真は Unsplash(`CREDITS.md`)。WebP 変換・リサイズ済み
-
-## Lighthouse(ローカル配信、2026-12-22)
-| | Performance | Accessibility | Best Practices | SEO |
-|---|---|---|---|---|
-| モバイル | 100 | 100 | 100 | 100 |
-| デスクトップ | 100 | 100 | 100 | 100 |
-
-![PC 全体](docs/images/pc-full.jpg)
+## 見せ方(v3: 落ち着いたデザイン)
+- 白と薄い灰色の背景、普通の大きさの見出し。全面写真・視差・フェードインなどの演出は使わない
+- 画像は各作品の実際のスクリーンショットだけ(ストック写真は使わない。`CREDITS.md`)
+- トップ: 自己紹介 / 作品(AI・Web・自動化・クラウドで絞り込み)/ できること / 技術・資格 / 経歴 / ご依頼の窓口
+- 作品ごとの紹介ページ `/works/<repo>/`: 解決する困りごと・主な機能・画面・技術とその理由・品質・制作の記録・相談の窓口・前後の作品。内容は各作品の README の記載だけから書く
+- 絞り込みは React の状態だけで表示を決める(該当する作品だけを描画。DOM を外から書き換えない)
+- SEO: ページごとの title / description / canonical / OGP(作品のスクリーンショット)、構造化データ(CreativeWork・BreadcrumbList)、`sitemap.xml`
 
 ## 構成
-- `app/` ページ・レイアウト・CSS / `components/` 動き・sticky・作品一覧(絞り込み) / `lib/config.ts` 設定 / `lib/works.ts` 作品データ読み込み
-- `data/works.json` 作品一覧(ビルドに使うデータ)
-- `scripts/sync-works.mjs` 親フォルダの `../works.json` と `../<repo>/docs/images/` の画像を取り込む
-- `.github/workflows/deploy.yml` GitHub Pages へのデプロイ(`actions/deploy-pages`)
+- `app/page.tsx` トップ / `app/works/[repo]/page.tsx` 紹介ページ / `app/sitemap.ts` / `components/WorksGrid.tsx` 作品一覧と絞り込み
+- `data/works.json` 作品一覧、`data/details.json` 紹介ページの文章、`data/shots.json` 紹介ページの画像(自動生成)
+- `scripts/sync-works.mjs` `../works.json` と `../<repo>/docs/images/` の画像を取り込み、WebP に変換
+- `.github/workflows/deploy.yml` GitHub Pages へのデプロイ
 
-## 作品の増やし方・更新方法
-1. `works.json`(または `data/works.json`)に `{"repo","title","summary","tech":[],"demo":null}` を追加。GitHub リンクは `https://github.com/afdpfrss/<repo>` を自動生成します。
-2. `npm run build`(先頭で `sync` が走り、`../works.json` を `data/works.json` にコピー。`../<repo>/docs/images/` に画像があれば `public/works/<repo>.webp`(16:10)に変換、無ければ色付きのグラデーションのサムネイルを表示。変換に sharp を使用)。
-3. GitHub Actions 上では `data/works.json` と `public/works/` をコミットしておく必要があります。更新後はそれらもコミットして main に push してください。
+## 作品の増やし方
+1. `works.json`(または `data/works.json`)に `{"repo","title","summary","tech":[],"demo":null,"cats":["AI"],"build":{"tests":10}}` を追加(`cats` は AI / Web / 自動化 / クラウド)。
+2. `data/details.json` に同じ `repo` で `lead / problems / features / tech[{name,why}] / quality / notes / shots[{file,alt}]` を追加。内容はその作品の README に書いてあることだけにする。`shots` の `file` は `../<repo>/docs/images/` のファイル名。
+3. `npm run build`。カードの画像(`public/works/<repo>.webp`)と紹介ページの画像(`public/works/<repo>/`)、`data/shots.json` が作られ、紹介ページが1枚増えます。`details.json` に無い作品があるとビルドが止まります。
+4. GitHub Actions には作品フォルダが無いので、`data/` と `public/works/` の生成物もコミットして push します。
 
-## 社長が入れる値
-`lib/config.ts` の `contacts` の `url`(クラウドワークス・ランサーズ・ココナラ。空欄にすると名前だけ表示)。`assets/works/<repo>.png` は、ローカルに作品フォルダが無い作品(GitHub の README の画像)のサムネイル元です。
+## 設定する値
+`lib/config.ts` の `contacts` の `url`(クラウドワークス・ランサーズ・ココナラ。空欄にすると名前だけ表示)。
 
 ## 開発
 ```
@@ -46,4 +39,4 @@ npm run dev
 basePath は `/portfolio`(`NEXT_PUBLIC_BASE_PATH` で変更可)。
 
 ## 制作について
-個人制作。設計・実装に Claude Code(AI)を活用。ライセンス: MIT(Suno12)。
+個人制作。設計・実装に Claude Code(AI)を使っています。ライセンス: MIT(Suno12)。

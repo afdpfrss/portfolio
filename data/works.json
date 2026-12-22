@@ -62,89 +62,9 @@
     "demo": "https://afdpfrss.github.io/corporate-site-template/",
     "kind": "portfolio",
     "build": {
-      "agentMinutes": 5
+      "agentMinutes": 5,
+      "tests": 43
     }
-  },
-  {
-    "repo": "idea-mcp",
-    "title": "アイデア管理 MCP サーバー(クラウド)",
-    "summary": "Claude から自然言語でアイデアを登録・更新・評価。チーム全員が同じクラウドのデータベースを共有",
-    "tech": [
-      "MCP",
-      "Cloudflare Workers",
-      "Cloudflare D1",
-      "TypeScript"
-    ],
-    "demo": null,
-    "kind": "既存の個人開発"
-  },
-  {
-    "repo": "file-agent-mcp",
-    "title": "ファイル全文検索 MCP サーバー",
-    "summary": "フォルダ内の Markdown・Word・Excel・PDF を AI から全文検索(SQLite FTS5)",
-    "tech": [
-      "MCP",
-      "TypeScript",
-      "SQLite FTS5"
-    ],
-    "demo": null,
-    "kind": "既存の個人開発"
-  },
-  {
-    "repo": "document-agent-mcp",
-    "title": "Markdown 検索・編集 MCP サーバー",
-    "summary": "ローカル・NAS・クラウド同期フォルダの Markdown を AI から検索・編集",
-    "tech": [
-      "MCP",
-      "TypeScript"
-    ],
-    "demo": null,
-    "kind": "既存の個人開発"
-  },
-  {
-    "repo": "document-agent",
-    "title": "ドキュメント AI エージェント",
-    "summary": "文書を AI で検索・整理するエージェントアプリ",
-    "tech": [
-      "TypeScript",
-      "生成 AI"
-    ],
-    "demo": null,
-    "kind": "既存の個人開発"
-  },
-  {
-    "repo": "NAS-Video-Management",
-    "title": "NAS 動画の検索・再生アプリ",
-    "summary": "NAS に保存した動画を検索してブラウザでストリーミング再生",
-    "tech": [
-      "Python",
-      "Flask",
-      "JavaScript"
-    ],
-    "demo": null,
-    "kind": "既存の個人開発"
-  },
-  {
-    "repo": "flutter-weather-app",
-    "title": "天気予報アプリ(Flutter)",
-    "summary": "Flutter で作ったクロスプラットフォームの天気予報アプリ",
-    "tech": [
-      "Flutter",
-      "Dart"
-    ],
-    "demo": null,
-    "kind": "既存の個人開発"
-  },
-  {
-    "repo": "sample-todo-webapp",
-    "title": "ToDo 管理 Web アプリ",
-    "summary": "タスクの登録・一覧・編集ができる Web アプリ",
-    "tech": [
-      "Node.js",
-      "EJS"
-    ],
-    "demo": null,
-    "kind": "既存の個人開発"
   },
   {
     "repo": "remote-mcp-server",
@@ -160,7 +80,7 @@
     "kind": "portfolio",
     "build": {
       "agentMinutes": 12,
-      "tests": 16
+      "tests": 22
     }
   },
   {
@@ -177,7 +97,7 @@
     "kind": "portfolio",
     "build": {
       "agentMinutes": 7,
-      "tests": 32
+      "tests": 47
     }
   },
   {
@@ -229,7 +149,7 @@
     "kind": "portfolio",
     "build": {
       "agentMinutes": 27,
-      "tests": 42
+      "tests": 44
     }
   },
   {
@@ -297,7 +217,7 @@
     "kind": "portfolio",
     "build": {
       "agentMinutes": 6,
-      "tests": 25
+      "tests": 32
     }
   },
   {

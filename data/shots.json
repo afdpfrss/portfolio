@@ -1,0 +1,666 @@
+{
+  "python-office-automation": {
+    "og": "works/python-office-automation/og.jpg",
+    "shots": [
+      {
+        "src": "works/python-office-automation/1.webp",
+        "w": 1400,
+        "h": 808,
+        "small": {
+          "src": "works/python-office-automation/1-700.webp",
+          "w": 700,
+          "h": 404
+        },
+        "alt": "ターミナルでの実行結果"
+      },
+      {
+        "src": "works/python-office-automation/2.webp",
+        "w": 880,
+        "h": 400,
+        "small": {
+          "src": "works/python-office-automation/2-700.webp",
+          "w": 700,
+          "h": 318
+        },
+        "alt": "集計結果の Excel(書式・合計行・グラフ付き)"
+      },
+      {
+        "src": "works/python-office-automation/3.webp",
+        "w": 910,
+        "h": 1287,
+        "small": {
+          "src": "works/python-office-automation/3-700.webp",
+          "w": 495,
+          "h": 700
+        },
+        "alt": "PDF 帳票(1ページ目)"
+      }
+    ]
+  },
+  "claude-code-starter": {
+    "og": "works/claude-code-starter/og.jpg",
+    "shots": [
+      {
+        "src": "works/claude-code-starter/1.webp",
+        "w": 960,
+        "h": 700,
+        "small": {
+          "src": "works/claude-code-starter/1-700.webp",
+          "w": 700,
+          "h": 510
+        },
+        "alt": "フックの動作確認とテスト結果"
+      }
+    ]
+  },
+  "price-simulator": {
+    "og": "works/price-simulator/og.jpg",
+    "shots": [
+      {
+        "src": "works/price-simulator/1.webp",
+        "w": 646,
+        "h": 1400,
+        "small": {
+          "src": "works/price-simulator/1-700.webp",
+          "w": 323,
+          "h": 700
+        },
+        "alt": "PC 表示(右に固定の結果カード)"
+      },
+      {
+        "src": "works/price-simulator/2.webp",
+        "w": 390,
+        "h": 844,
+        "small": {
+          "src": "works/price-simulator/2-700.webp",
+          "w": 323,
+          "h": 700
+        },
+        "alt": "スマホ表示(下に固定の見積もりバー)"
+      },
+      {
+        "src": "works/price-simulator/3.webp",
+        "w": 900,
+        "h": 900,
+        "small": {
+          "src": "works/price-simulator/3-700.webp",
+          "w": 700,
+          "h": 700
+        },
+        "alt": "埋め込み表示の例"
+      }
+    ]
+  },
+  "corporate-site-template": {
+    "og": "works/corporate-site-template/og.jpg",
+    "shots": [
+      {
+        "src": "works/corporate-site-template/1.webp",
+        "w": 263,
+        "h": 1400,
+        "small": {
+          "src": "works/corporate-site-template/1-700.webp",
+          "w": 131,
+          "h": 700
+        },
+        "alt": "トップ(PC)"
+      },
+      {
+        "src": "works/corporate-site-template/2.webp",
+        "w": 62,
+        "h": 1400,
+        "small": {
+          "src": "works/corporate-site-template/2-700.webp",
+          "w": 31,
+          "h": 700
+        },
+        "alt": "トップ(スマホ)"
+      },
+      {
+        "src": "works/corporate-site-template/3.webp",
+        "w": 683,
+        "h": 1400,
+        "small": {
+          "src": "works/corporate-site-template/3-700.webp",
+          "w": 341,
+          "h": 700
+        },
+        "alt": "刷新前(古いサイト風・スマホ)"
+      },
+      {
+        "src": "works/corporate-site-template/4.webp",
+        "w": 777,
+        "h": 1400,
+        "small": {
+          "src": "works/corporate-site-template/4-700.webp",
+          "w": 389,
+          "h": 700
+        },
+        "alt": "施工事例(PC)"
+      }
+    ]
+  },
+  "remote-mcp-server": {
+    "og": "works/remote-mcp-server/og.jpg",
+    "shots": [
+      {
+        "src": "works/remote-mcp-server/1.webp",
+        "w": 1200,
+        "h": 750,
+        "small": {
+          "src": "works/remote-mcp-server/1-700.webp",
+          "w": 700,
+          "h": 438
+        },
+        "alt": "紹介ページ(トップ)"
+      },
+      {
+        "src": "works/remote-mcp-server/2.webp",
+        "w": 1200,
+        "h": 750,
+        "small": {
+          "src": "works/remote-mcp-server/2-700.webp",
+          "w": 700,
+          "h": 438
+        },
+        "alt": "紹介ページ(仕組み)"
+      },
+      {
+        "src": "works/remote-mcp-server/3.webp",
+        "w": 1400,
+        "h": 900,
+        "small": {
+          "src": "works/remote-mcp-server/3-700.webp",
+          "w": 700,
+          "h": 450
+        },
+        "alt": "MCP Inspector から接続してツール一覧を表示"
+      },
+      {
+        "src": "works/remote-mcp-server/4.webp",
+        "w": 1400,
+        "h": 900,
+        "small": {
+          "src": "works/remote-mcp-server/4-700.webp",
+          "w": 700,
+          "h": 450
+        },
+        "alt": "search_faq を呼んで FAQ が返ってくる"
+      }
+    ]
+  },
+  "ai-short-video": {
+    "og": "works/ai-short-video/og.jpg",
+    "shots": [
+      {
+        "src": "works/ai-short-video/1.webp",
+        "w": 540,
+        "h": 960,
+        "small": {
+          "src": "works/ai-short-video/1-700.webp",
+          "w": 394,
+          "h": 700
+        },
+        "alt": "音声ありの動画(導入)"
+      },
+      {
+        "src": "works/ai-short-video/2.webp",
+        "w": 540,
+        "h": 960,
+        "small": {
+          "src": "works/ai-short-video/2-700.webp",
+          "w": 394,
+          "h": 700
+        },
+        "alt": "音声ありの動画(場面2)"
+      },
+      {
+        "src": "works/ai-short-video/3.webp",
+        "w": 540,
+        "h": 960,
+        "small": {
+          "src": "works/ai-short-video/3-700.webp",
+          "w": 394,
+          "h": 700
+        },
+        "alt": "音声ありの動画(場面4)"
+      },
+      {
+        "src": "works/ai-short-video/4.webp",
+        "w": 540,
+        "h": 960,
+        "small": {
+          "src": "works/ai-short-video/4-700.webp",
+          "w": 394,
+          "h": 700
+        },
+        "alt": "字幕のみモード"
+      }
+    ]
+  },
+  "rag-chatbot": {
+    "og": "works/rag-chatbot/og.jpg",
+    "shots": [
+      {
+        "src": "works/rag-chatbot/1.webp",
+        "w": 1280,
+        "h": 800,
+        "small": {
+          "src": "works/rag-chatbot/1-700.webp",
+          "w": 700,
+          "h": 438
+        },
+        "alt": "トップ(ヒーロー)"
+      },
+      {
+        "src": "works/rag-chatbot/2.webp",
+        "w": 1280,
+        "h": 800,
+        "small": {
+          "src": "works/rag-chatbot/2-700.webp",
+          "w": 700,
+          "h": 438
+        },
+        "alt": "回答と出典カード"
+      },
+      {
+        "src": "works/rag-chatbot/3.webp",
+        "w": 1280,
+        "h": 800,
+        "small": {
+          "src": "works/rag-chatbot/3-700.webp",
+          "w": 700,
+          "h": 438
+        },
+        "alt": "よくある質問"
+      },
+      {
+        "src": "works/rag-chatbot/4.webp",
+        "w": 390,
+        "h": 800,
+        "small": {
+          "src": "works/rag-chatbot/4-700.webp",
+          "w": 341,
+          "h": 700
+        },
+        "alt": "スマホ幅のチャット"
+      }
+    ]
+  },
+  "ai-minutes": {
+    "og": "works/ai-minutes/og.jpg",
+    "shots": [
+      {
+        "src": "works/ai-minutes/1.webp",
+        "w": 1400,
+        "h": 875,
+        "small": {
+          "src": "works/ai-minutes/1-700.webp",
+          "w": 700,
+          "h": 438
+        },
+        "alt": "トップ"
+      },
+      {
+        "src": "works/ai-minutes/2.webp",
+        "w": 1400,
+        "h": 875,
+        "small": {
+          "src": "works/ai-minutes/2-700.webp",
+          "w": 700,
+          "h": 438
+        },
+        "alt": "進み具合(文字起こし → 要約 → ToDo)"
+      },
+      {
+        "src": "works/ai-minutes/3.webp",
+        "w": 1400,
+        "h": 875,
+        "small": {
+          "src": "works/ai-minutes/3-700.webp",
+          "w": 700,
+          "h": 438
+        },
+        "alt": "結果(要約・決定事項・ToDo のカード)"
+      },
+      {
+        "src": "works/ai-minutes/4.webp",
+        "w": 1400,
+        "h": 875,
+        "small": {
+          "src": "works/ai-minutes/4-700.webp",
+          "w": 700,
+          "h": 438
+        },
+        "alt": "再生位置と連動する文字起こし"
+      },
+      {
+        "src": "works/ai-minutes/5.webp",
+        "w": 647,
+        "h": 1400,
+        "small": {
+          "src": "works/ai-minutes/5-700.webp",
+          "w": 323,
+          "h": 700
+        },
+        "alt": "スマホ表示"
+      }
+    ]
+  },
+  "ai-inquiry-agent": {
+    "og": "works/ai-inquiry-agent/og.jpg",
+    "shots": [
+      {
+        "src": "works/ai-inquiry-agent/1.webp",
+        "w": 1400,
+        "h": 875,
+        "small": {
+          "src": "works/ai-inquiry-agent/1-700.webp",
+          "w": 700,
+          "h": 438
+        },
+        "alt": "3 列の画面(一覧・本文・AI の処理と下書き)"
+      },
+      {
+        "src": "works/ai-inquiry-agent/2.webp",
+        "w": 1400,
+        "h": 875,
+        "small": {
+          "src": "works/ai-inquiry-agent/2-700.webp",
+          "w": 700,
+          "h": 438
+        },
+        "alt": "処理の過程のタイムライン"
+      },
+      {
+        "src": "works/ai-inquiry-agent/3.webp",
+        "w": 1400,
+        "h": 875,
+        "small": {
+          "src": "works/ai-inquiry-agent/3-700.webp",
+          "w": 700,
+          "h": 438
+        },
+        "alt": "承認すると「承認済み」の印が押される"
+      },
+      {
+        "src": "works/ai-inquiry-agent/4.webp",
+        "w": 1400,
+        "h": 875,
+        "small": {
+          "src": "works/ai-inquiry-agent/4-700.webp",
+          "w": 700,
+          "h": 438
+        },
+        "alt": "ダッシュボード"
+      },
+      {
+        "src": "works/ai-inquiry-agent/5.webp",
+        "w": 1400,
+        "h": 875,
+        "small": {
+          "src": "works/ai-inquiry-agent/5-700.webp",
+          "w": 700,
+          "h": 438
+        },
+        "alt": "指示の書き換え(プロンプトインジェクション)への対応"
+      }
+    ]
+  },
+  "obsidian-ai-assistant": {
+    "og": "works/obsidian-ai-assistant/og.jpg",
+    "shots": [
+      {
+        "src": "works/obsidian-ai-assistant/1.webp",
+        "w": 1400,
+        "h": 840,
+        "small": {
+          "src": "works/obsidian-ai-assistant/1-700.webp",
+          "w": 700,
+          "h": 420
+        },
+        "alt": "ノートの要約"
+      },
+      {
+        "src": "works/obsidian-ai-assistant/2.webp",
+        "w": 1400,
+        "h": 1035,
+        "small": {
+          "src": "works/obsidian-ai-assistant/2-700.webp",
+          "w": 700,
+          "h": 518
+        },
+        "alt": "タグ・リンクの提案"
+      },
+      {
+        "src": "works/obsidian-ai-assistant/3.webp",
+        "w": 953,
+        "h": 1400,
+        "small": {
+          "src": "works/obsidian-ai-assistant/3-700.webp",
+          "w": 476,
+          "h": 700
+        },
+        "alt": "週次ふりかえりノート"
+      },
+      {
+        "src": "works/obsidian-ai-assistant/4.webp",
+        "w": 1400,
+        "h": 1035,
+        "small": {
+          "src": "works/obsidian-ai-assistant/4-700.webp",
+          "w": 700,
+          "h": 518
+        },
+        "alt": "保管庫への質問(出典のノートつき)"
+      },
+      {
+        "src": "works/obsidian-ai-assistant/5.webp",
+        "w": 1400,
+        "h": 1365,
+        "small": {
+          "src": "works/obsidian-ai-assistant/5-700.webp",
+          "w": 700,
+          "h": 683
+        },
+        "alt": "MCP サーバーの呼び出し結果"
+      }
+    ]
+  },
+  "ai-image-studio": {
+    "og": "works/ai-image-studio/og.jpg",
+    "shots": [
+      {
+        "src": "works/ai-image-studio/1.webp",
+        "w": 1280,
+        "h": 800,
+        "small": {
+          "src": "works/ai-image-studio/1-700.webp",
+          "w": 700,
+          "h": 438
+        },
+        "alt": "トップ"
+      },
+      {
+        "src": "works/ai-image-studio/2.webp",
+        "w": 1280,
+        "h": 800,
+        "small": {
+          "src": "works/ai-image-studio/2-700.webp",
+          "w": 700,
+          "h": 438
+        },
+        "alt": "用途を選ぶテンプレートのカード"
+      },
+      {
+        "src": "works/ai-image-studio/3.webp",
+        "w": 1280,
+        "h": 800,
+        "small": {
+          "src": "works/ai-image-studio/3-700.webp",
+          "w": 700,
+          "h": 438
+        },
+        "alt": "文字の位置・色・大きさの調整"
+      },
+      {
+        "src": "works/ai-image-studio/4.webp",
+        "w": 1280,
+        "h": 800,
+        "small": {
+          "src": "works/ai-image-studio/4-700.webp",
+          "w": 700,
+          "h": 438
+        },
+        "alt": "履歴ギャラリー"
+      }
+    ]
+  },
+  "booking-saas": {
+    "og": "works/booking-saas/og.jpg",
+    "shots": [
+      {
+        "src": "works/booking-saas/1.webp",
+        "w": 800,
+        "h": 1400,
+        "small": {
+          "src": "works/booking-saas/1-700.webp",
+          "w": 400,
+          "h": 700
+        },
+        "alt": "お客様側の予約画面(PC)"
+      },
+      {
+        "src": "works/booking-saas/2.webp",
+        "w": 1100,
+        "h": 1129,
+        "small": {
+          "src": "works/booking-saas/2-700.webp",
+          "w": 682,
+          "h": 700
+        },
+        "alt": "管理画面の売上"
+      },
+      {
+        "src": "works/booking-saas/3.webp",
+        "w": 238,
+        "h": 1400,
+        "small": {
+          "src": "works/booking-saas/3-700.webp",
+          "w": 119,
+          "h": 700
+        },
+        "alt": "お客様側の予約画面(スマホ)"
+      },
+      {
+        "src": "works/booking-saas/4.webp",
+        "w": 1100,
+        "h": 805,
+        "small": {
+          "src": "works/booking-saas/4-700.webp",
+          "w": 700,
+          "h": 512
+        },
+        "alt": "管理画面の予約一覧(週)"
+      }
+    ]
+  },
+  "scraping-dashboard": {
+    "og": "works/scraping-dashboard/og.jpg",
+    "shots": [
+      {
+        "src": "works/scraping-dashboard/1.webp",
+        "w": 1200,
+        "h": 750,
+        "small": {
+          "src": "works/scraping-dashboard/1-700.webp",
+          "w": 700,
+          "h": 438
+        },
+        "alt": "ダッシュボード(ダーク)"
+      },
+      {
+        "src": "works/scraping-dashboard/2.webp",
+        "w": 1200,
+        "h": 750,
+        "small": {
+          "src": "works/scraping-dashboard/2-700.webp",
+          "w": 700,
+          "h": 438
+        },
+        "alt": "グラフ"
+      },
+      {
+        "src": "works/scraping-dashboard/3.webp",
+        "w": 1200,
+        "h": 750,
+        "small": {
+          "src": "works/scraping-dashboard/3-700.webp",
+          "w": 700,
+          "h": 438
+        },
+        "alt": "変化の一覧"
+      },
+      {
+        "src": "works/scraping-dashboard/4.webp",
+        "w": 390,
+        "h": 844,
+        "small": {
+          "src": "works/scraping-dashboard/4-700.webp",
+          "w": 323,
+          "h": 700
+        },
+        "alt": "スマホ幅の表示"
+      }
+    ]
+  },
+  "ai-chrome-extension": {
+    "og": "works/ai-chrome-extension/og.jpg",
+    "shots": [
+      {
+        "src": "works/ai-chrome-extension/1.webp",
+        "w": 420,
+        "h": 760,
+        "small": {
+          "src": "works/ai-chrome-extension/1-700.webp",
+          "w": 387,
+          "h": 700
+        },
+        "alt": "ページの要約(サイドパネル)"
+      },
+      {
+        "src": "works/ai-chrome-extension/2.webp",
+        "w": 1100,
+        "h": 760,
+        "small": {
+          "src": "works/ai-chrome-extension/2-700.webp",
+          "w": 700,
+          "h": 484
+        },
+        "alt": "右クリックで敬語に"
+      },
+      {
+        "src": "works/ai-chrome-extension/3.webp",
+        "w": 420,
+        "h": 900,
+        "small": {
+          "src": "works/ai-chrome-extension/3-700.webp",
+          "w": 327,
+          "h": 700
+        },
+        "alt": "フォームの下書き"
+      },
+      {
+        "src": "works/ai-chrome-extension/4.webp",
+        "w": 1100,
+        "h": 760,
+        "small": {
+          "src": "works/ai-chrome-extension/4-700.webp",
+          "w": 700,
+          "h": 484
+        },
+        "alt": "下書きを欄に入れた状態(送信はしない)"
+      }
+    ]
+  }
+}

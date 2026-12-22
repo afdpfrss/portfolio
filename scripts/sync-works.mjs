@@ -56,3 +56,46 @@ for (const w of works) {
   }
   console.log(`画像を同期: ${w.repo}/${pick}`);
 }
+
+// 紹介ページ(app/works/[repo])用のスクリーンショット。
+// data/details.json の shots を、../<repo>/docs/images/ か assets/works/<repo>/ から探し、
+// public/works/<repo>/<n>.webp(長辺 1400px)と <n>-700.webp、OGP 用の og.jpg(1200x630)に書き出す。
+// 書き出した結果は data/shots.json に記録する。元の画像が無い環境(GitHub Actions)では、前回の記録をそのまま使う。
+const details = JSON.parse(fs.readFileSync(path.join(root, "data", "details.json"), "utf8"));
+const manifestPath = path.join(root, "data", "shots.json");
+const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, "utf8")) : {};
+let changed = false;
+for (const [repo, d] of Object.entries(details)) {
+  const shots = d.shots ?? [];
+  const dirs = [path.join(parent, repo, "docs", "images"), path.join(root, "assets", "works", repo)];
+  const found = shots.map((s) => ({ ...s, src: dirs.map((x) => path.join(x, s.file)).find((f) => fs.existsSync(f)) }));
+  const missing = found.filter((f) => !f.src);
+  if (shots.length && missing.length === shots.length) continue; // 元の画像が無い環境
+  if (missing.length) throw new Error(`${repo}: 画像が見つかりません: ${missing.map((m) => m.file).join(", ")}`);
+  const dir = path.join(out, repo);
+  fs.rmSync(dir, { recursive: true, force: true });
+  const list = [];
+  let og = null;
+  if (found.length) {
+    fs.mkdirSync(dir, { recursive: true });
+    sharp ??= (await import("sharp")).default;
+  }
+  for (const [i, s] of found.entries()) {
+    const n = i + 1;
+    const big = await sharp(s.src).resize(1400, 1400, { fit: "inside", withoutEnlargement: true }).webp({ quality: 78 }).toFile(path.join(dir, `${n}.webp`));
+    let small = null;
+    if (big.width > 700 || big.height > 700) {
+      const r = await sharp(s.src).resize(700, 700, { fit: "inside" }).webp({ quality: 76 }).toFile(path.join(dir, `${n}-700.webp`));
+      small = { src: `works/${repo}/${n}-700.webp`, w: r.width, h: r.height };
+    }
+    list.push({ src: `works/${repo}/${n}.webp`, w: big.width, h: big.height, small, alt: s.alt });
+    if (i === 0) {
+      await sharp(s.src).resize(1200, 630, { fit: "cover", position: "top" }).jpeg({ quality: 80, mozjpeg: true }).toFile(path.join(dir, "og.jpg"));
+      og = `works/${repo}/og.jpg`;
+    }
+  }
+  manifest[repo] = { og, shots: list };
+  changed = true;
+  console.log(`紹介ページの画像: ${repo} ${list.length} 枚`);
+}
+if (changed) fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");

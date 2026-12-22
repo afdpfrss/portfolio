@@ -1,26 +1,16 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { categories, type Category } from "@/lib/categories";
 import type { Work } from "@/lib/works";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
+// 作品カードの一覧と絞り込み。
+// 表示は React の状態(cat)だけで決める。カードには data-reveal(Motion.tsx が classList を直接書き換える仕組み)を使わない。
+// 絞り込みでは、該当する作品だけを描画する(隠す・透明にする処理はしない)。key に絞り込みの値を含め、切り替えのたびに作り直す。
 export default function WorksGrid({ works }: { works: Work[] }) {
   const [cat, setCat] = useState<Category | "all">("all");
-  const grid = useRef<HTMLDivElement>(null);
-  const first = useRef(true);
-  // 絞り込みで className が描き直されると、スクロール表示の印(in)が消えて透明のままになる。
-  // 切り替えのたびに、見えている作品へ印を付け直す(初回はスクロール表示に任せる)。
-  useEffect(() => {
-    if (first.current) { first.current = false; return; }
-    grid.current?.querySelectorAll<HTMLElement>(".work").forEach((e) => e.classList.add("in"));
-  }, [cat]);
-  useEffect(() => {
-    const open = () => { if (window.location.hash.length > 1) setCat("all"); };
-    open();
-    window.addEventListener("hashchange", open);
-    return () => window.removeEventListener("hashchange", open);
-  }, []);
+  const shown = cat === "all" ? works : works.filter((w) => w.cats.includes(cat));
   const count = (c: Category | "all") => (c === "all" ? works.length : works.filter((w) => w.cats.includes(c)).length);
   return (
     <>
@@ -31,46 +21,35 @@ export default function WorksGrid({ works }: { works: Work[] }) {
           </button>
         ))}
       </div>
-      <div className="works" ref={grid}>
-        {works.map((w) => {
-          const show = cat === "all" || w.cats.includes(cat);
+      <p className="sr-only" aria-live="polite">{shown.length} 件の作品を表示しています</p>
+      <div className="works">
+        {shown.map((w) => {
+          const href = `${base}/works/${w.repo}/`;
           return (
-            <article className={`work${show ? "" : " off"}`} key={w.repo} id={w.repo} hidden={!show} data-reveal>
+            <article className="work" key={`${cat}:${w.repo}`} id={w.repo}>
               <div className="work-media">
-                {w.image ? (
+                {w.image && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={`${base}/${w.image}`} width={1000} height={625} alt={`${w.title} のスクリーンショット`} loading="lazy" decoding="async" />
-                ) : (
-                  <div className="ph" style={{ ["--h" as string]: w.hue }} role="img" aria-label={`${w.title} のイメージ`}>
-                    <span>{w.tech[0]}</span>
-                  </div>
+                  <img src={`${base}/${w.image}`} width={1000} height={625} alt="" loading="lazy" decoding="async" />
                 )}
-                <div className="badges">
-                  {w.personal && <span className="badge solo">個人開発</span>}
-                  {w.cats.map((c) => <span className="badge" key={c}>{c}</span>)}
-                </div>
               </div>
               <div className="work-body">
-                <h3>{w.title}</h3>
+                <p className="cats">{w.cats.join(" / ")}</p>
+                <h3><a className="work-link" href={href}>{w.title}</a></h3>
                 <p>{w.summary}</p>
-                <ul className="tags dark">{w.tech.map((t) => <li key={t}>{t}</li>)}</ul>
-                {w.build && (
-                  <p className="rec">
-                    <b>制作の記録</b>
-                    {w.build.tests != null && <span>自動テスト {w.build.tests} 件</span>}
-                    {w.build.agentMinutes != null && <span>初版の AI 作業時間 約{w.build.agentMinutes}分<sup>※</sup></span>}
-                  </p>
-                )}
+                <ul className="tags">{w.tech.map((t) => <li key={t}>{t}</li>)}</ul>
+                {w.build?.tests != null && <p className="meta">自動テスト {w.build.tests} 件</p>}
                 <div className="links">
-                  {w.demo && <a className="btn demo" href={w.demo} target="_blank" rel="noopener noreferrer">デモを見る <span aria-hidden>→</span></a>}
-                  <a className={`btn ghost${w.demo ? "" : " lone"}`} href={w.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <a className="btn primary" href={href} aria-label={`詳しく見る(${w.title})`}>詳しく見る <span aria-hidden>→</span></a>
+                  {w.demo && <a className="btn" href={w.demo} target="_blank" rel="noopener noreferrer">デモを見る <span aria-hidden>↗</span></a>}
+                  <a className="btn" href={w.github} target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
               </div>
             </article>
           );
         })}
       </div>
-      <p className="note small">※ 作業時間は、初版を作った AI エージェントの実行時間です。その後のバージョンアップや、人による確認・修正の時間は含みません。テスト件数は各作品の README の記載です。</p>
+      <p className="small muted" style={{ marginTop: 16 }}>テスト件数は各作品の README の記載です。</p>
     </>
   );
 }

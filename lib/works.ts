@@ -12,7 +12,6 @@ export type Work = {
   demo: string | null;
   github: string;
   image: string | null;
-  personal: boolean; // 「既存の個人開発」
   cats: Category[];
   build: { tests?: number; agentMinutes?: number } | null;
   hue: number; // 画像が無い作品のサムネイル色
@@ -23,13 +22,6 @@ const catMap: Record<string, Category[]> = {
   "claude-code-starter": ["AI"],
   "price-simulator": ["Web"],
   "corporate-site-template": ["Web"],
-  "idea-mcp": ["AI", "クラウド"],
-  "file-agent-mcp": ["AI"],
-  "document-agent-mcp": ["AI"],
-  "document-agent": ["AI"],
-  "NAS-Video-Management": ["Web"],
-  "flutter-weather-app": ["Web"],
-  "sample-todo-webapp": ["Web"],
   "remote-mcp-server": ["AI", "クラウド"],
   "ai-short-video": ["AI", "自動化"],
   "rag-chatbot": ["AI", "Web"],
@@ -43,12 +35,12 @@ const catMap: Record<string, Category[]> = {
 };
 const hues: Record<Category, number> = { AI: 262, Web: 212, 自動化: 160, クラウド: 28 };
 
-type Raw = { repo: string; title: string; summary: string; tech: string[]; demo: string | null; kind?: string; build?: { tests?: number; agentMinutes?: number } };
+type Raw = { repo: string; title: string; summary: string; tech: string[]; demo: string | null; kind?: string; cats?: Category[]; build?: { tests?: number; agentMinutes?: number } };
 
 export function getWorks(): Work[] {
   return (raw as Raw[]).map((w) => {
     const hasImage = fs.existsSync(path.join(process.cwd(), "public", "works", `${w.repo}.webp`));
-    const cats = catMap[w.repo] ?? ["Web"];
+    const cats = w.cats ?? catMap[w.repo] ?? ["Web"]; // works.json に cats があればそれを使う
     return {
       repo: w.repo,
       title: w.title,
@@ -57,7 +49,6 @@ export function getWorks(): Work[] {
       demo: w.demo,
       github: `https://github.com/afdpfrss/${w.repo}`,
       image: hasImage ? `works/${w.repo}.webp` : null,
-      personal: w.kind === "既存の個人開発",
       cats,
       build: w.build ?? null,
       hue: hues[cats[0]],

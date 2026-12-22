@@ -1,9 +1,9 @@
 // 社長が値を入れる設定ファイル。URL を空のままにするとリンクではなく名前だけ表示する。
 export const site = {
   name: "Suno12",
-  title: "Suno12 | 業務自動化・Web 開発のポートフォリオ",
+  title: "Suno12 | Web・AI・業務自動化の開発 ポートフォリオ",
   description:
-    "Excel VBA・Python の業務自動化、Web サイト・Web アプリ開発、Claude Code を使った AI 活用開発を請け負うフリーランス Suno12 のポートフォリオ。",
+    "Web アプリ、AI を使った業務ツール、Python・Excel VBA による業務の自動化を開発している Suno12 のポートフォリオ。個人で作った作品の紹介とソースコード。",
   url: "https://afdpfrss.github.io/portfolio/",
   github: "https://github.com/afdpfrss",
 };
