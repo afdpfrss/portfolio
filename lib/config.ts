@@ -9,7 +9,7 @@ export const site = {
 };
 
 export const contacts: { name: string; url: string }[] = [
-  { name: "クラウドワークス", url: "" },
-  { name: "ランサーズ", url: "" },
-  { name: "ココナラ", url: "" },
+  { name: "クラウドワークス", url: "https://crowdworks.jp/public/employees/6183103" },
+  { name: "ランサーズ", url: "https://www.lancers.jp/profile/Suno12" },
+  { name: "ココナラ", url: "https://coconala.com/users/3927576" },
 ];

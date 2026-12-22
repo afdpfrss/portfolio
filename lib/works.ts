@@ -14,6 +14,7 @@ export type Work = {
   image: string | null;
   personal: boolean; // 「既存の個人開発」
   cats: Category[];
+  build: { tests?: number; agentMinutes?: number } | null;
   hue: number; // 画像が無い作品のサムネイル色
 };
 
@@ -42,7 +43,7 @@ const catMap: Record<string, Category[]> = {
 };
 const hues: Record<Category, number> = { AI: 262, Web: 212, 自動化: 160, クラウド: 28 };
 
-type Raw = { repo: string; title: string; summary: string; tech: string[]; demo: string | null; kind?: string };
+type Raw = { repo: string; title: string; summary: string; tech: string[]; demo: string | null; kind?: string; build?: { tests?: number; agentMinutes?: number } };
 
 export function getWorks(): Work[] {
   return (raw as Raw[]).map((w) => {
@@ -58,6 +59,7 @@ export function getWorks(): Work[] {
       image: hasImage ? `works/${w.repo}.webp` : null,
       personal: w.kind === "既存の個人開発",
       cats,
+      build: w.build ?? null,
       hue: hues[cats[0]],
     };
   });

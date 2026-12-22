@@ -10,7 +10,11 @@
       "CLI"
     ],
     "demo": null,
-    "kind": "portfolio"
+    "kind": "portfolio",
+    "build": {
+      "agentMinutes": 4,
+      "tests": 17
+    }
   },
   {
     "repo": "claude-code-starter",
@@ -23,7 +27,11 @@
       "Hooks"
     ],
     "demo": null,
-    "kind": "portfolio"
+    "kind": "portfolio",
+    "build": {
+      "agentMinutes": 4,
+      "tests": 11
+    }
   },
   {
     "repo": "price-simulator",
@@ -35,7 +43,11 @@
       "TypeScript"
     ],
     "demo": "https://afdpfrss.github.io/price-simulator/",
-    "kind": "portfolio"
+    "kind": "portfolio",
+    "build": {
+      "agentMinutes": 3,
+      "tests": 14
+    }
   },
   {
     "repo": "corporate-site-template",
@@ -48,7 +60,10 @@
       "レスポンシブ"
     ],
     "demo": "https://afdpfrss.github.io/corporate-site-template/",
-    "kind": "portfolio"
+    "kind": "portfolio",
+    "build": {
+      "agentMinutes": 5
+    }
   },
   {
     "repo": "idea-mcp",
@@ -142,7 +157,11 @@
       "TypeScript"
     ],
     "demo": "https://remote-mcp-server.suno12.workers.dev/mcp",
-    "kind": "portfolio"
+    "kind": "portfolio",
+    "build": {
+      "agentMinutes": 12,
+      "tests": 16
+    }
   },
   {
     "repo": "ai-short-video",
@@ -155,7 +174,11 @@
       "自動化"
     ],
     "demo": null,
-    "kind": "portfolio"
+    "kind": "portfolio",
+    "build": {
+      "agentMinutes": 7,
+      "tests": 32
+    }
   },
   {
     "repo": "rag-chatbot",
@@ -169,7 +192,11 @@
       "LLM"
     ],
     "demo": "https://rag-chatbot.suno12.workers.dev/",
-    "kind": "portfolio"
+    "kind": "portfolio",
+    "build": {
+      "agentMinutes": 7,
+      "tests": 47
+    }
   },
   {
     "repo": "ai-minutes",
@@ -182,7 +209,11 @@
       "Python"
     ],
     "demo": null,
-    "kind": "portfolio"
+    "kind": "portfolio",
+    "build": {
+      "agentMinutes": 24,
+      "tests": 30
+    }
   },
   {
     "repo": "ai-inquiry-agent",
@@ -195,7 +226,11 @@
       "業務自動化"
     ],
     "demo": null,
-    "kind": "portfolio"
+    "kind": "portfolio",
+    "build": {
+      "agentMinutes": 27,
+      "tests": 42
+    }
   },
   {
     "repo": "obsidian-ai-assistant",
@@ -208,7 +243,11 @@
       "TypeScript"
     ],
     "demo": null,
-    "kind": "portfolio"
+    "kind": "portfolio",
+    "build": {
+      "agentMinutes": 9,
+      "tests": 30
+    }
   },
   {
     "repo": "ai-image-studio",
@@ -221,7 +260,11 @@
       "TypeScript"
     ],
     "demo": "https://ai-image-studio.suno12.workers.dev/",
-    "kind": "portfolio"
+    "kind": "portfolio",
+    "build": {
+      "agentMinutes": 7,
+      "tests": 13
+    }
   },
   {
     "repo": "booking-saas",
@@ -234,7 +277,11 @@
       "Cloudflare D1"
     ],
     "demo": "https://booking-saas.suno12.workers.dev",
-    "kind": "portfolio"
+    "kind": "portfolio",
+    "build": {
+      "agentMinutes": 14,
+      "tests": 39
+    }
   },
   {
     "repo": "scraping-dashboard",
@@ -247,7 +294,11 @@
       "GitHub Actions"
     ],
     "demo": "https://afdpfrss.github.io/scraping-dashboard/",
-    "kind": "portfolio"
+    "kind": "portfolio",
+    "build": {
+      "agentMinutes": 6,
+      "tests": 25
+    }
   },
   {
     "repo": "ai-chrome-extension",
@@ -260,6 +311,10 @@
       "Manifest V3"
     ],
     "demo": null,
-    "kind": "portfolio"
+    "kind": "portfolio",
+    "build": {
+      "agentMinutes": 11,
+      "tests": 26
+    }
   }
 ]

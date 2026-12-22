@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-export type Service = { title: string; text: string; tags: string[]; img: string; w: number; h: number; alt: string };
+export type Service = { pain: string; title: string; text: string; tags: string[]; img: string; w: number; h: number; alt: string; links: { repo: string; label: string }[] };
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -23,9 +23,11 @@ export default function Services({ items }: { items: Service[] }) {
         {items.map((s, i) => (
           <article key={s.title} data-i={i} ref={(el) => { refs.current[i] = el; }} className={`svc-step${active === i ? " on" : ""}`}>
             <p className="svc-no">0{i + 1}</p>
-            <h3>{s.title}</h3>
+            <h3>{s.pain}</h3>
+            <p className="svc-sol">→ {s.title}</p>
             <p className="svc-text">{s.text}</p>
             <ul className="tags dark">{s.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+            <p className="svc-links"><span>関連する作品</span>{s.links.map((l) => <a key={l.repo} href={`#${l.repo}`}>{l.label}</a>)}</p>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="svc-inline" src={`${base}/photos/${s.img}.webp`} width={s.w} height={s.h} alt={s.alt} loading="lazy" decoding="async" />
           </article>

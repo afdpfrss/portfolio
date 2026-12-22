@@ -30,10 +30,17 @@ const score = (f, repo) => {
   return 5;
 };
 for (const w of works) {
-  const dir = path.join(parent, w.repo, "docs", "images");
-  if (!fs.existsSync(dir)) continue;
-  const files = fs.readdirSync(dir).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).sort();
-  const pick = [...files].sort((a, b) => score(a, w.repo) - score(b, w.repo))[0];
+  // 作品フォルダの docs/images/ を優先。無ければ assets/works/<repo>.png(各 GitHub リポジトリの README 画像)
+  let dir = path.join(parent, w.repo, "docs", "images");
+  let pick = null;
+  if (fs.existsSync(dir)) {
+    const files = fs.readdirSync(dir).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).sort();
+    pick = [...files].sort((a, b) => score(a, w.repo) - score(b, w.repo))[0] ?? null;
+  }
+  if (!pick) {
+    dir = path.join(root, "assets", "works");
+    if (fs.existsSync(path.join(dir, `${w.repo}.png`))) pick = `${w.repo}.png`;
+  }
   if (!pick) continue;
   sharp ??= (await import("sharp")).default;
   const img = sharp(path.join(dir, pick));

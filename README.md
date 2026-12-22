@@ -10,6 +10,8 @@ Suno12 のポートフォリオサイト(Next.js App Router + TypeScript、静�
 - 夜景の写真を背景にした大きな見出しのヒーロー(ゆっくり動く背景・スクロール連動の視差)
 - 「ご依頼いただける内容」はスクロールに合わせて右の写真が切り替わる固定表示(sticky。スマホは縦に並べる)
 - 作品は大きな画像のカード(各作品のスクリーンショット)。ホバーで拡大、AI / Web / 自動化 / クラウドで絞り込み。デモのある作品は「デモを見る」を強調、既存の個人開発には「個人開発」の印
+- 軸は「AI を使って、速く・手頃に・品質を落とさず作る」。「頼めること」は依頼者のお困りごとから入り、関連作品へリンク。「AI 駆動開発の進め方」を図で説明
+- 作品カードに「制作の記録」(自動テスト件数・初版の AI 作業時間。作業時間は初版を作った AI エージェントの実行時間で、バージョンアップや人の確認の時間は含まない)。`works.json` の `build` で指定
 - `prefers-reduced-motion` のときは動きを止める
 - 写真は Unsplash(`CREDITS.md`)。WebP 変換・リサイズ済み
 
@@ -19,7 +21,7 @@ Suno12 のポートフォリオサイト(Next.js App Router + TypeScript、静�
 | モバイル | 100 | 100 | 100 | 100 |
 | デスクトップ | 100 | 100 | 100 | 100 |
 
-![PC 全体](docs/images/pc-full.png)
+![PC 全体](docs/images/pc-full.jpg)
 
 ## 構成
 - `app/` ページ・レイアウト・CSS / `components/` 動き・sticky・作品一覧(絞り込み) / `lib/config.ts` 設定 / `lib/works.ts` 作品データ読み込み
@@ -33,7 +35,7 @@ Suno12 のポートフォリオサイト(Next.js App Router + TypeScript、静�
 3. GitHub Actions 上では `data/works.json` と `public/works/` をコミットしておく必要があります。更新後はそれらもコミットして main に push してください。
 
 ## 社長が入れる値
-`lib/config.ts` の `contacts` の `url`(クラウドワークス・ランサーズ・ココナラ)。空欄の間は名前だけ表示されます。
+`lib/config.ts` の `contacts` の `url`(クラウドワークス・ランサーズ・ココナラ。空欄にすると名前だけ表示)。`assets/works/<repo>.png` は、ローカルに作品フォルダが無い作品(GitHub の README の画像)のサムネイル元です。
 
 ## 開発
 ```

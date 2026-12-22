@@ -32,10 +32,18 @@ const steps = [
 ];
 
 const services: Service[] = [
-  { title: "Excel VBA 自動化", text: "転記・集計・CSV 取り込み・帳票作成を、ボタン1つの操作に。", tags: ["VBA", "Excel", "Access"], img: "svc-vba", w: 1200, h: 1804, alt: "モニターとノート PC が置かれた机" },
-  { title: "Python 自動化", text: "フォルダ整理・Excel/CSV の集計・PDF 作成などの事務作業をコマンド1つで。", tags: ["Python", "pandas", "openpyxl"], img: "svc-python", w: 1200, h: 1200, alt: "コードが表示されたノート PC" },
-  { title: "Web サイト・Web アプリ", text: "スマホ対応のサイト、計算機・管理画面などの Web アプリ、業務システム。", tags: ["React", "Next.js", "TypeScript"], img: "svc-web", w: 1200, h: 675, alt: "ネオンの光の中でコードを書く机" },
-  { title: "Claude Code・AI 活用", text: "AI を使った開発の高速化、CLAUDE.md・フック・MCP などの導入支援。", tags: ["Claude Code", "MCP", "Agent SDK"], img: "svc-ai", w: 1200, h: 800, alt: "暗い背景に浮かぶワイヤーフレームの曲面" },
+  { pain: "問い合わせ・社内の質問が多くて手が回らない", title: "AI チャットボット・問い合わせ対応 AI", text: "社内文書に基づいて答えるチャットボットや、問い合わせを分類して返信案を作る AI。最終判断は人が行う形にします。", tags: ["生成 AI", "RAG", "AI エージェント", "TypeScript"], img: "svc-ai", w: 1200, h: 800, alt: "暗い背景に浮かぶワイヤーフレームの曲面", links: [{ repo: "rag-chatbot", label: "社内文書チャットボット" }, { repo: "ai-inquiry-agent", label: "問い合わせ対応 AI" }] },
+  { pain: "手作業(転記・集計・収集)が多くて時間がかかる", title: "業務の自動化(Python・Excel VBA・AI エージェント)", text: "転記・集計・CSV 取り込み・帳票作成・データ収集を、ボタン1つやコマンド1つの操作に。", tags: ["Python", "VBA", "Excel", "自動化"], img: "svc-python", w: 1200, h: 1200, alt: "コードが表示されたノート PC", links: [{ repo: "python-office-automation", label: "Python 事務自動化" }, { repo: "scraping-dashboard", label: "データ収集ダッシュボード" }, { repo: "ai-short-video", label: "動画の自動生成" }] },
+  { pain: "サイトが古い・予約や見積もりを Web で受けたい", title: "Web サイト・Web アプリ", text: "スマホ対応のサイト、見積もりの計算機、予約管理などの Web アプリ、業務システム。", tags: ["React", "Next.js", "TypeScript", "Cloudflare"], img: "svc-web", w: 1200, h: 675, alt: "ネオンの光の中でコードを書く机", links: [{ repo: "corporate-site-template", label: "会社サイト" }, { repo: "price-simulator", label: "料金シミュレーター" }, { repo: "booking-saas", label: "予約管理" }] },
+  { pain: "AI を業務に取り入れたい", title: "Claude Code 導入・MCP・AI ツール", text: "Claude Code・MCP の導入支援や、議事録・ナレッジ検索など AI を使った業務ツールの開発。", tags: ["Claude Code", "MCP", "Agent SDK", "生成 AI"], img: "svc-vba", w: 1200, h: 1804, alt: "モニターとノート PC が置かれた机", links: [{ repo: "claude-code-starter", label: "Claude Code 導入" }, { repo: "remote-mcp-server", label: "MCP サーバー" }, { repo: "ai-minutes", label: "AI 議事録" }, { repo: "obsidian-ai-assistant", label: "Obsidian × AI" }] },
+];
+
+const flow = [
+  { t: "AI が設計・実装", d: "要件をもとに、AI が設計案とコードを書く" },
+  { t: "自動テスト", d: "テストを書いて自動で実行し、動作を確かめる" },
+  { t: "人が確認・承認", d: "出来上がりを人が見て、直す点を判断する" },
+  { t: "公開前の自動検査", d: "秘密情報・個人情報が混ざっていないかを機械で検査" },
+  { t: "納品", d: "動作確認と使い方の説明つきで納品" },
 ];
 
 export default function Home() {
@@ -69,9 +77,9 @@ export default function Home() {
           </div>
           <div className="hero-in">
             <p className="eyebrow">Freelance Developer</p>
-            <h1><span>業務の手作業を、</span><br /><span>仕組みに変える</span><span>開発者。</span></h1>
+            <h1><span>AI 駆動開発で、</span><br /><span>業務のツールと</span><span>Web を</span><span>短納期で。</span></h1>
             <p className="lead">
-              Suno12 です。IT 業界 約5年8か月(開発 約2年9か月)。Excel VBA・Python の自動化から Web アプリ開発まで、Claude Code を活用して速く・丁寧にお作りします。
+              Suno12 です。IT 業界 約5年8か月(開発 約2年9か月)。Claude Code などの AI を使い、速く・手頃に、品質を落とさず作ります。Excel VBA・Python の自動化から Web アプリ開発まで。
             </p>
             <div className="cta">
               <a className="btn big primary" href="#works">作品を見る</a>
@@ -89,7 +97,7 @@ export default function Home() {
         <section id="services" className="dark-sec">
           <div className="head" data-reveal>
             <p className="eyebrow">What I do</p>
-            <h2>ご依頼いただける内容</h2>
+            <h2>こんなお困りごとに</h2>
           </div>
           <Services items={services} />
         </section>
@@ -150,6 +158,22 @@ export default function Home() {
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+
+        <section id="method" className="light-sec pad">
+          <div className="wrap">
+            <div className="head" data-reveal>
+              <p className="eyebrow dk">Method</p>
+              <h2>AI 駆動開発の進め方</h2>
+              <p className="note">AI に任せきりにせず、テストと人の確認、公開前の検査を挟んで品質を保ちます。</p>
+            </div>
+            <ol className="flowchart">
+              {flow.map((f, i) => (
+                <li key={f.t} data-reveal style={{ transitionDelay: `${i * 90}ms` }}><span className="fn">{i + 1}</span><h3>{f.t}</h3><p>{f.d}</p></li>
+              ))}
+            </ol>
+            <p className="note small">AI の利用は隠さず、ご依頼者様のご希望に合わせます。AI を使ってよいか事前に確認し、AI 不可の場合は使わずに進めます。</p>
           </div>
         </section>
 
