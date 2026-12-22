@@ -6,6 +6,7 @@ Suno12 のポートフォリオサイト(Next.js App Router + TypeScript、静�
 ![PC 表示](docs/images/pc-top.png)
 ![スマホ表示](docs/images/mobile-top.png)
 ![紹介ページ(PC)](docs/images/pc-work-detail.jpg)
+![紹介ページの動画(PC)](docs/images/pc-work-video.jpg)
 
 ## 見せ方
 - 黒を基調にした大きな見出し・背景写真・スクロールに合わせたフェードイン(写真は Unsplash の無料素材。`CREDITS.md` に記録)
@@ -14,7 +15,7 @@ Suno12 のポートフォリオサイト(Next.js App Router + TypeScript、静�
 - カード全体が作品ごとの紹介ページ `/works/<repo>/` へのリンク。「デモを見る」「GitHub」は外部リンク
 - 紹介ページ: 解決する困りごと・実際の画面(ギャラリー)・主な機能・技術とその理由・品質と制作の記録・相談の窓口・前後の作品。内容は各作品の README の記載だけから書く
 - 画像はどこに出るものも 16:10 の横長。スマホの縦長の画面は、PC の画面と並べた横長の構図に合成する(`scripts/sync-works.mjs`)
-- 紹介動画(声なし・字幕・BGM): トップに全作品をまとめた動画、動画のある作品は紹介ページのギャラリーの上に置く。自動再生しない(`preload="none"`、WebM → MP4 の順)。音ありの動画の近くとフッター・`CREDITS.md` に BGM のクレジット
+- 紹介動画(声なし・字幕・BGM): トップに全作品をまとめた動画、各作品の紹介ページのギャラリーの上に置く。自動再生しない(`preload="none"`、WebM → MP4 の順)。音ありの動画の近くとフッター・`CREDITS.md` に BGM のクレジット
 - `prefers-reduced-motion` では動きを止める
 - SEO: ページごとの title / description / canonical / OGP(作品のスクリーンショット)、構造化データ(CreativeWork・BreadcrumbList)、`sitemap.xml`
 

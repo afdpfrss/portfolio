@@ -157,6 +157,46 @@
    "h": 720,
    "duration": 39.37,
    "audio": true
+  },
+  "ai-chrome-extension": {
+   "title": "AI 業務アシスタント(Chrome 拡張機能)",
+   "webm": "/videos/ai-chrome-extension/ai-chrome-extension-720.webm",
+   "mp4": "/videos/ai-chrome-extension/ai-chrome-extension-720.mp4",
+   "poster": "/videos/ai-chrome-extension/ai-chrome-extension-poster.webp",
+   "w": 1280,
+   "h": 720,
+   "duration": 39.2,
+   "audio": true
+  },
+  "file-agent-mcp": {
+   "title": "PC のフォルダを Claude から検索する MCP サーバー",
+   "webm": "/videos/file-agent-mcp/file-agent-mcp-720.webm",
+   "mp4": "/videos/file-agent-mcp/file-agent-mcp-720.mp4",
+   "poster": "/videos/file-agent-mcp/file-agent-mcp-poster.webp",
+   "w": 1280,
+   "h": 720,
+   "duration": 36.57,
+   "audio": true
+  },
+  "python-office-automation": {
+   "title": "Python 事務作業の自動化ツール",
+   "webm": "/videos/python-office-automation/python-office-automation-720.webm",
+   "mp4": "/videos/python-office-automation/python-office-automation-720.mp4",
+   "poster": "/videos/python-office-automation/python-office-automation-poster.webp",
+   "w": 1280,
+   "h": 720,
+   "duration": 35,
+   "audio": true
+  },
+  "claude-code-starter": {
+   "title": "Claude Code 導入テンプレート",
+   "webm": "/videos/claude-code-starter/claude-code-starter-720.webm",
+   "mp4": "/videos/claude-code-starter/claude-code-starter-720.mp4",
+   "poster": "/videos/claude-code-starter/claude-code-starter-poster.webp",
+   "w": 1280,
+   "h": 720,
+   "duration": 38,
+   "audio": true
   }
  }
 }
