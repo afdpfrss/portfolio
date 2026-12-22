@@ -263,3 +263,17 @@ h3{margin:0 0 6px;font-size:1.1rem}
 }
 @media(max-width:600px){.wd-hero{padding-top:90px}.bf-bar{height:24px}}
 .light-sec .wd-rec a,.light-sec .wd-notes a,.light-sec .wd-checks a{color:#0066cc}
+/* 動画 */
+.vp{margin:0}
+.vp-box{position:relative;width:100%;border-radius:18px;overflow:hidden;background:#0a0f1e;box-shadow:0 30px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08)}
+.vp-box video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;background:#0a0f1e}
+.vp-credit{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:12px;font-size:.78rem;line-height:1.6;color:var(--sub)}
+.vp-credit a{color:#9ec5ff;text-underline-offset:2px}
+.light-sec .vp-credit{color:var(--dark-sub)}
+.light-sec .vp-credit a{color:#0066cc}
+.reel{max-width:1040px}
+.wd-video{margin:0 auto 56px;max-width:1000px}
+.wd-video-note{margin:0 0 14px;font-size:.92rem;color:var(--sub)}
+.hero-loop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.hero-loop.on{opacity:.28}
+@media (prefers-reduced-motion: reduce){.hero-loop{display:none}}

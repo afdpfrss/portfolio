@@ -4,9 +4,9 @@
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
-    "sync": "node scripts/sync-works.mjs",
+    "sync": "node scripts/sync-works.mjs && node scripts/sync-videos.mjs",
     "dev": "next dev",
-    "build": "node scripts/sync-works.mjs && next build",
+    "build": "node scripts/sync-works.mjs && node scripts/sync-videos.mjs && next build",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

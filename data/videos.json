@@ -1,0 +1,162 @@
+{
+ "bgm": {
+  "title": "Inspired",
+  "artist": "Kevin MacLeod",
+  "source": "https://incompetech.com/",
+  "license": "Creative Commons: By Attribution 4.0 (CC BY 4.0)",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "\"Inspired\" Kevin MacLeod (incompetech.com) / Licensed under Creative Commons: By Attribution 4.0 / https://creativecommons.org/licenses/by/4.0/"
+ },
+ "showreel": {
+  "title": "ショーリール",
+  "webm": "/videos/showreel/showreel-720.webm",
+  "mp4": "/videos/showreel/showreel-720.mp4",
+  "poster": "/videos/showreel/showreel-poster.webp",
+  "w": 1280,
+  "h": 720,
+  "duration": 39.8,
+  "audio": true
+ },
+ "loop": {
+  "title": "ショーリール(ループ用)",
+  "webm": "/videos/showreel-loop/showreel-loop-720.webm",
+  "mp4": "/videos/showreel-loop/showreel-loop-720.mp4",
+  "poster": "/videos/showreel-loop/showreel-loop-poster.webp",
+  "w": 1280,
+  "h": 720,
+  "duration": 15.2,
+  "audio": false
+ },
+ "works": {
+  "rag-chatbot": {
+   "title": "社内文書の AI チャットボット",
+   "webm": "/videos/rag-chatbot/rag-chatbot-720.webm",
+   "mp4": "/videos/rag-chatbot/rag-chatbot-720.mp4",
+   "poster": "/videos/rag-chatbot/rag-chatbot-poster.webp",
+   "w": 1280,
+   "h": 720,
+   "duration": 36.4,
+   "audio": true
+  },
+  "booking-saas": {
+   "title": "予約管理 SaaS(小さな店向け)",
+   "webm": "/videos/booking-saas/booking-saas-720.webm",
+   "mp4": "/videos/booking-saas/booking-saas-720.mp4",
+   "poster": "/videos/booking-saas/booking-saas-poster.webp",
+   "w": 1280,
+   "h": 720,
+   "duration": 38.73,
+   "audio": true
+  },
+  "ai-image-studio": {
+   "title": "AI 画像生成スタジオ",
+   "webm": "/videos/ai-image-studio/ai-image-studio-720.webm",
+   "mp4": "/videos/ai-image-studio/ai-image-studio-720.mp4",
+   "poster": "/videos/ai-image-studio/ai-image-studio-poster.webp",
+   "w": 1280,
+   "h": 720,
+   "duration": 34.77,
+   "audio": true
+  },
+  "ai-inquiry-agent": {
+   "title": "問い合わせ対応の AI エージェント",
+   "webm": "/videos/ai-inquiry-agent/ai-inquiry-agent-720.webm",
+   "mp4": "/videos/ai-inquiry-agent/ai-inquiry-agent-720.mp4",
+   "poster": "/videos/ai-inquiry-agent/ai-inquiry-agent-poster.webp",
+   "w": 1280,
+   "h": 720,
+   "duration": 40.77,
+   "audio": true
+  },
+  "ai-minutes": {
+   "title": "AI 議事録作成",
+   "webm": "/videos/ai-minutes/ai-minutes-720.webm",
+   "mp4": "/videos/ai-minutes/ai-minutes-720.mp4",
+   "poster": "/videos/ai-minutes/ai-minutes-poster.webp",
+   "w": 1280,
+   "h": 720,
+   "duration": 31.77,
+   "audio": true
+  },
+  "NAS-Video-Management": {
+   "title": "NAS 動画ライブラリ",
+   "webm": "/videos/NAS-Video-Management/NAS-Video-Management-720.webm",
+   "mp4": "/videos/NAS-Video-Management/NAS-Video-Management-720.mp4",
+   "poster": "/videos/NAS-Video-Management/NAS-Video-Management-poster.webp",
+   "w": 1280,
+   "h": 720,
+   "duration": 31.5,
+   "audio": true
+  },
+  "document-agent": {
+   "title": "社内ドキュメント AI 検索",
+   "webm": "/videos/document-agent/document-agent-720.webm",
+   "mp4": "/videos/document-agent/document-agent-720.mp4",
+   "poster": "/videos/document-agent/document-agent-poster.webp",
+   "w": 1280,
+   "h": 720,
+   "duration": 36.9,
+   "audio": true
+  },
+  "remote-mcp-server": {
+   "title": "クラウド MCP サーバー(認証つき)",
+   "webm": "/videos/remote-mcp-server/remote-mcp-server-720.webm",
+   "mp4": "/videos/remote-mcp-server/remote-mcp-server-720.mp4",
+   "poster": "/videos/remote-mcp-server/remote-mcp-server-poster.webp",
+   "w": 1280,
+   "h": 720,
+   "duration": 36.07,
+   "audio": true
+  },
+  "ai-short-video": {
+   "title": "AI ショート動画の自動生成",
+   "webm": "/videos/ai-short-video/ai-short-video-720.webm",
+   "mp4": "/videos/ai-short-video/ai-short-video-720.mp4",
+   "poster": "/videos/ai-short-video/ai-short-video-poster.webp",
+   "w": 1280,
+   "h": 720,
+   "duration": 33.17,
+   "audio": true
+  },
+  "scraping-dashboard": {
+   "title": "Web データ収集と分析ダッシュボード",
+   "webm": "/videos/scraping-dashboard/scraping-dashboard-720.webm",
+   "mp4": "/videos/scraping-dashboard/scraping-dashboard-720.mp4",
+   "poster": "/videos/scraping-dashboard/scraping-dashboard-poster.webp",
+   "w": 1280,
+   "h": 720,
+   "duration": 31.1,
+   "audio": true
+  },
+  "flutter-weather-app": {
+   "title": "Flutter 天気予報アプリ",
+   "webm": "/videos/flutter-weather-app/flutter-weather-app-720.webm",
+   "mp4": "/videos/flutter-weather-app/flutter-weather-app-720.mp4",
+   "poster": "/videos/flutter-weather-app/flutter-weather-app-poster.webp",
+   "w": 1280,
+   "h": 720,
+   "duration": 36.97,
+   "audio": true
+  },
+  "price-simulator": {
+   "title": "料金シミュレーター",
+   "webm": "/videos/price-simulator/price-simulator-720.webm",
+   "mp4": "/videos/price-simulator/price-simulator-720.mp4",
+   "poster": "/videos/price-simulator/price-simulator-poster.webp",
+   "w": 1280,
+   "h": 720,
+   "duration": 29.77,
+   "audio": true
+  },
+  "corporate-site-template": {
+   "title": "中小企業向けコーポレートサイト",
+   "webm": "/videos/corporate-site-template/corporate-site-template-720.webm",
+   "mp4": "/videos/corporate-site-template/corporate-site-template-720.mp4",
+   "poster": "/videos/corporate-site-template/corporate-site-template-poster.webp",
+   "w": 1280,
+   "h": 720,
+   "duration": 29.4,
+   "audio": true
+  }
+ }
+}

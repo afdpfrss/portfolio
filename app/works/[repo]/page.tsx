@@ -6,6 +6,8 @@ import { getDetail } from "@/lib/details";
 import SiteNav from "@/components/SiteNav";
 import Motion from "@/components/Motion";
 import Frame from "@/components/Frame";
+import VideoPlayer from "@/components/VideoPlayer";
+import { getVideo } from "@/lib/videos";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -69,6 +71,7 @@ export default async function WorkPage({ params }: Props) {
   const prev = works[(index - 1 + works.length) % works.length];
   const next = works[(index + 1) % works.length];
   const [main, ...rest] = d.shots;
+  const video = getVideo(repo);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -89,6 +92,19 @@ export default async function WorkPage({ params }: Props) {
         author: { "@type": "Person", name: site.name, url: site.url },
         sameAs: [work.github, ...(work.demo ? [work.demo] : [])],
         isPartOf: { "@type": "WebSite", name: "Suno12 Portfolio", url: site.url },
+        ...(video
+          ? {
+              video: {
+                "@type": "VideoObject",
+                name: `${work.title} の紹介動画`,
+                description: work.summary,
+                thumbnailUrl: `${site.url}${video.poster.slice(1)}`,
+                contentUrl: `${site.url}${video.mp4.slice(1)}`,
+                uploadDate: "2026-12-22",
+                duration: `PT${Math.round(video.duration)}S`,
+              },
+            }
+          : {}),
       },
       {
         "@type": "BreadcrumbList",
@@ -147,16 +163,22 @@ export default async function WorkPage({ params }: Props) {
           </div>
         </Sec>
 
-        {rest.length > 0 && (
+        {(rest.length > 0 || video) && (
           <Sec id="h-shots" label="画面" title="実際の画面" dark>
-            <div className="wd-gallery">
+            {video && (
+              <div className="wd-video" data-reveal>
+                <p className="wd-video-note">紹介動画(約 {Math.round(video.duration)} 秒・実際に動かした画面と字幕。再生すると BGM が流れます)</p>
+                <VideoPlayer video={video} label={`${work.title} の紹介動画`} />
+              </div>
+            )}
+            {rest.length > 0 && <div className="wd-gallery">
               {rest.map((s) => (
                 <figure key={s.src} data-reveal>
                   <Frame shot={s} label={work.repo} sizes="(max-width: 900px) 100vw, 520px" />
                   <figcaption>{s.alt}</figcaption>
                 </figure>
               ))}
-            </div>
+            </div>}
           </Sec>
         )}
 
@@ -230,6 +252,7 @@ export default async function WorkPage({ params }: Props) {
         <div className="wrap">
           <p>© {new Date().getFullYear()} {site.name} / 個人制作。設計・実装に Claude Code(AI)を活用しています。</p>
           <p><a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a> ・ 写真: Unsplash(クレジットは CREDITS.md)</p>
+          <p>動画の BGM: &quot;Inspired&quot; Kevin MacLeod (<a href="https://incompetech.com/" target="_blank" rel="noopener noreferrer">incompetech.com</a>) / Licensed under Creative Commons: By Attribution 4.0 / <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">https://creativecommons.org/licenses/by/4.0/</a></p>
         </div>
       </footer>
     </>

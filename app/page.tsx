@@ -4,6 +4,9 @@ import { getWorks } from "@/lib/works";
 import Motion from "@/components/Motion";
 import Services, { type Service } from "@/components/Services";
 import WorksGrid from "@/components/WorksGrid";
+import VideoPlayer from "@/components/VideoPlayer";
+import HeroLoop from "@/components/HeroLoop";
+import { loopReel, showreel } from "@/lib/videos";
 import SiteNav from "@/components/SiteNav";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -65,6 +68,7 @@ export default function Home() {
             <div className="hero-photo" data-parallax="0.18">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`${base}/photos/hero.webp`} srcSet={`${base}/photos/hero-800.webp 800w, ${base}/photos/hero.webp 1600w`} sizes="100vw" width={1600} height={1068} alt="" fetchPriority="high" decoding="async" />
+              {loopReel && <HeroLoop video={loopReel} />}
             </div>
             <div className="blob b1" /><div className="blob b2" />
             <div className="hero-shade" />
@@ -87,6 +91,21 @@ export default function Home() {
           </div>
           <a href="#services" className="scroll-cue" aria-label="下へスクロール"><span /></a>
         </section>
+
+        {showreel && (
+          <section id="reel" className="dark-sec pad" aria-labelledby="reel-h">
+            <div className="wrap">
+              <div className="head flat" data-reveal style={{ padding: 0, margin: "0 0 32px" }}>
+                <p className="eyebrow">動画</p>
+                <h2 id="reel-h">作品を動かした画面</h2>
+                <p className="note" style={{ marginTop: 18 }}>各作品を実際に動かして録画し、字幕をつけた約 {Math.round(showreel.duration)} 秒の動画です。再生すると BGM が流れます。作品ごとの動画は、それぞれの紹介ページにあります。</p>
+              </div>
+              <div className="reel" data-reveal>
+                <VideoPlayer video={showreel} label="作品をまとめた紹介動画" />
+              </div>
+            </div>
+          </section>
+        )}
 
         <section id="services" className="dark-sec">
           <div className="head" data-reveal>
@@ -210,6 +229,7 @@ export default function Home() {
         <div className="wrap">
           <p>© {new Date().getFullYear()} {site.name} / 個人制作。設計・実装に Claude Code(AI)を活用しています。</p>
           <p><a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a> ・ 写真: Unsplash(クレジットは CREDITS.md)</p>
+          <p>動画の BGM: &quot;Inspired&quot; Kevin MacLeod (<a href="https://incompetech.com/" target="_blank" rel="noopener noreferrer">incompetech.com</a>) / Licensed under Creative Commons: By Attribution 4.0 / <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">https://creativecommons.org/licenses/by/4.0/</a></p>
         </div>
       </footer>
     </>
