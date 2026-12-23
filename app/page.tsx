@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { contacts, site } from "@/lib/config";
 import { getWorks } from "@/lib/works";
 import Motion from "@/components/Motion";
-import Services, { type Service } from "@/components/Services";
 import WorksGrid from "@/components/WorksGrid";
 import VideoPlayer from "@/components/VideoPlayer";
 import { showreel } from "@/lib/videos";
@@ -37,12 +36,22 @@ const steps = [
   { n: "4", t: "納品", d: "動作確認と使い方の説明つきで納品。修正にも対応します。" },
 ];
 
-const services: Service[] = [
-  { pain: "問い合わせ・社内の質問が多くて手が回らない", title: "AI チャットボット・問い合わせ対応 AI", text: "社内文書に基づいて答えるチャットボットや、問い合わせを分類して返信案を作る AI。最終判断は人が行う形にします。", tags: ["生成 AI", "RAG", "AI エージェント", "TypeScript"], img: "svc-ai", w: 1200, h: 800, alt: "暗い背景に浮かぶワイヤーフレームの曲面", links: [{ repo: "rag-chatbot", label: "社内文書チャットボット" }, { repo: "document-agent", label: "社内ドキュメント検索" }, { repo: "ai-inquiry-agent", label: "問い合わせ対応 AI" }] },
-  { pain: "手作業(転記・集計・収集)が多くて時間がかかる", title: "業務の自動化(Python・Excel VBA・AI エージェント)", text: "転記・集計・CSV 取り込み・帳票作成・データ収集を、ボタン1つやコマンド1つの操作に。", tags: ["Python", "VBA", "Excel", "自動化"], img: "svc-python", w: 1200, h: 1200, alt: "コードが表示されたノート PC", links: [{ repo: "python-office-automation", label: "Python 事務自動化" }, { repo: "scraping-dashboard", label: "データ収集ダッシュボード" }, { repo: "ai-short-video", label: "動画の自動生成" }] },
-  { pain: "サイトが古い・予約や見積もりを Web で受けたい", title: "Web サイト・Web アプリ", text: "スマホ対応のサイト、見積もりの計算機、予約管理などの Web アプリ、Flutter のアプリ。", tags: ["React", "Next.js", "TypeScript", "Cloudflare"], img: "svc-web", w: 1200, h: 675, alt: "ネオンの光の中でコードを書く机", links: [{ repo: "corporate-site-template", label: "会社サイト" }, { repo: "price-simulator", label: "料金シミュレーター" }, { repo: "booking-saas", label: "予約管理" }, { repo: "flutter-weather-app", label: "Flutter アプリ" }] },
-  { pain: "AI を業務に取り入れたい", title: "Claude Code 導入・MCP・AI ツール", text: "Claude Code・MCP の導入支援や、議事録・ナレッジ検索など AI を使った業務ツールの開発。", tags: ["Claude Code", "MCP", "Agent SDK", "生成 AI"], img: "svc-vba", w: 1200, h: 1804, alt: "モニターとノート PC が置かれた机", links: [{ repo: "claude-code-starter", label: "Claude Code 導入" }, { repo: "remote-mcp-server", label: "MCP サーバー" }, { repo: "ai-minutes", label: "AI 議事録" }, { repo: "file-agent-mcp", label: "フォルダ検索 MCP" }] },
+// 「悩み → まず取りかかること」を1行で。関連する作品へのリンクつき。
+const needs: { pain: string; first: string; links: { repo: string; label: string }[] }[] = [
+  { pain: "Excel・CSV の転記や集計に毎日時間がかかる", first: "今の手順とファイルを伺い、VBA・Python でボタン1つの操作にします", links: [{ repo: "python-office-automation", label: "Python 事務自動化" }, { repo: "scraping-dashboard", label: "データ収集ダッシュボード" }] },
+  { pain: "見積もりや予約を Web で受けたい・小さな業務アプリがほしい", first: "必要な画面と項目を一緒に決め、小さな Web ツールから作ります", links: [{ repo: "price-simulator", label: "料金シミュレーター" }, { repo: "booking-saas", label: "予約管理" }, { repo: "corporate-site-template", label: "会社サイト" }] },
+  { pain: "AI(Claude Code)を業務や開発に取り入れたい", first: "使い方を伺い、CLAUDE.md と設定ファイルを用意して導入します", links: [{ repo: "claude-code-starter", label: "Claude Code 導入" }, { repo: "remote-mcp-server", label: "MCP サーバー" }, { repo: "file-agent-mcp", label: "フォルダ検索 MCP" }] },
+  { pain: "問い合わせ・社内の質問が多くて手が回らない", first: "社内文書をもとに答える AI を試作し、最終判断は人が行う形にします", links: [{ repo: "rag-chatbot", label: "社内文書チャットボット" }, { repo: "ai-inquiry-agent", label: "問い合わせ対応 AI" }, { repo: "ai-minutes", label: "AI 議事録" }] },
 ];
+
+// 料金の目安(各サイトの出品価格と同じ。これ以外の金額は書かない)
+const prices = [
+  { name: "Excel・CSV の自動化(VBA・Python)", price: "5,000円〜" },
+  { name: "Claude Code の導入・設定", price: "10,000円〜" },
+  { name: "小さな Web ツール・業務アプリ", price: "お見積り(作業量に応じて)" },
+];
+
+const contactNote = "お見積りまで無料・固定報酬です。ご依頼はクラウドワークス/ランサーズ/ココナラのメッセージから受け付け、1日以内を目安に返信します。";
 
 const flow = [
   { t: "AI が設計・実装", d: "要件をもとに、AI が設計案とコードを書く" },
@@ -63,31 +72,69 @@ export default function Home() {
 
       <main id="top">
         <section className="hero">
-          <div className="hero-bg" aria-hidden>
-            <div className="hero-photo" data-parallax="0.18">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${base}/photos/hero.webp`} srcSet={`${base}/photos/hero-800.webp 800w, ${base}/photos/hero.webp 1600w`} sizes="100vw" width={1600} height={1068} alt="" fetchPriority="high" decoding="async" />
-            </div>
-            <div className="blob b1" /><div className="blob b2" />
-            <div className="hero-shade" />
-          </div>
           <div className="hero-in">
-            <p className="eyebrow">Suno12 のポートフォリオ</p>
-            <h1><span>Web アプリと AI ツール、</span><br /><span>業務の自動化を</span><span>開発しています。</span></h1>
-            <p className="lead">
-              Suno12 です。IT 業界 約5年8か月(開発 約2年9か月)。Claude Code などの AI を使って設計・実装し、自動テストと人の確認を通してから納品します。下の作品は個人で作ったもので、実際に動かした画面を載せています。
-            </p>
-            <div className="cta">
-              <a className="btn big primary" href="#works">作品を見る</a>
-              <a className="btn big ghost" href="#contact">ご依頼について</a>
+            <div className="hero-text">
+              <p className="hero-band">Excel・CSV の手作業、小さな Web ツール、AI の導入をご相談ください</p>
+              <h1><span>Web アプリと AI ツール、</span><br /><span>業務の自動化を</span><span>開発しています。</span></h1>
+              <p className="lead">
+                Claude Code などの AI を使って設計・実装し、自動テストと人の確認を通してから納品します。下の作品は個人で作ったもので、実際に動かした画面を載せています。
+              </p>
+              <div className="cta">
+                <a className="btn big primary" href="#contact">無料で相談・お見積り</a>
+                <a className="btn big outline" href="#works">作品を見る</a>
+              </div>
+              <p className="cta-note">{contactNote}</p>
             </div>
-            <ul className="facts" aria-label="実績の数">
-              <li><b>{works.length}</b><span>公開作品</span></li>
-              <li><b>{demos}</b><span>動くデモ</span></li>
-              <li><b>{tests}</b><span>自動テスト(合計)</span></li>
+            <div className="hero-shots" aria-hidden>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="hs1" src={`${base}/works/price-simulator.webp`} width={1000} height={625} alt="" fetchPriority="high" decoding="async" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="hs2" src={`${base}/works/scraping-dashboard.webp`} width={1000} height={625} alt="" decoding="async" />
+            </div>
+          </div>
+        </section>
+
+        <section className="trust" aria-label="経歴と作品の要点">
+          <ul className="trust-in">
+            <li><b>Excel 表計算 1級</b><span>Excel 表計算処理技能認定試験</span></li>
+            <li><b>基幹システム開発に参加中</b><span>大手小売・約60名のチーム</span></li>
+            <li><b>作品 {works.length}件</b><span>うち動くデモ {demos}件</span></li>
+            <li><b>納品後2週間 無償修正</b><span>ご依頼の範囲の不具合</span></li>
+          </ul>
+        </section>
+
+        <section id="services" className="light-sec needs-sec" aria-labelledby="needs-h">
+          <div className="wrap">
+            <div className="head flat" data-reveal style={{ padding: 0 }}>
+              <p className="eyebrow dk">できること</p>
+              <h2 id="needs-h">こんなお困りごとに</h2>
+            </div>
+            <ul className="needs">
+              {needs.map((n) => (
+                <li key={n.pain} data-reveal>
+                  <p className="need-pain">{n.pain}</p>
+                  <p className="need-first"><span aria-hidden>→</span> {n.first}</p>
+                  <p className="need-links"><span>関連する作品</span>{n.links.map((l) => <a key={l.repo} href={`${base}/works/${l.repo}/`}>{l.label}</a>)}</p>
+                </li>
+              ))}
             </ul>
           </div>
-          <a href="#services" className="scroll-cue" aria-label="下へスクロール"><span /></a>
+        </section>
+
+        <section id="price" className="light-sec price-sec" aria-labelledby="price-h">
+          <div className="wrap">
+            <div className="head flat" data-reveal style={{ padding: 0 }}>
+              <p className="eyebrow dk">料金</p>
+              <h2 id="price-h">料金の目安</h2>
+            </div>
+            <dl className="prices" data-reveal>
+              {prices.map((p) => (
+                <div key={p.name}><dt>{p.name}</dt><dd>{p.price}</dd></div>
+              ))}
+            </dl>
+            <p className="note small">内容を伺い、範囲と金額を確定してから作業します。表示は各サイトでの価格です。</p>
+            <a className="btn big primary" href="#contact">無料で相談・お見積り</a>
+          </div>
         </section>
 
         {showreel && (
@@ -105,20 +152,12 @@ export default function Home() {
           </section>
         )}
 
-        <section id="services" className="dark-sec">
-          <div className="head" data-reveal>
-            <p className="eyebrow">できること</p>
-            <h2>こんなお困りごとに</h2>
-          </div>
-          <Services items={services} />
-        </section>
-
         <section id="works" className="light-sec">
           <div className="head wide" data-reveal>
             <p className="eyebrow dk">作品</p>
             <h2>作品</h2>
             <p className="note">
-              業務で作ったものは守秘義務のため公開できないため、同じ技術で作った個人制作の作品です。サンプルデータはすべて架空のものです。
+              業務で作ったものは守秘義務のため公開できないため、同じ技術で作った個人制作の作品です。サンプルデータはすべて架空のものです。各作品には自動テストを付けています(合計 {tests} 件。件数は各作品の README の記載)。
             </p>
           </div>
           <div className="wrapw">
@@ -155,6 +194,7 @@ export default function Home() {
             <div className="head" data-reveal>
               <p className="eyebrow dk">経歴</p>
               <h2>職務経歴の要約</h2>
+              <p className="career-sum">IT 業界 約5年8か月(開発 約2年9か月)</p>
               <p className="note">顧客名・社名は守秘義務のため伏せています。業務の成果物は公開できません。</p>
             </div>
             <ol className="timeline">
@@ -212,6 +252,7 @@ export default function Home() {
             <p className="eyebrow">ご依頼</p>
             <h2>ご依頼の窓口</h2>
             <p>ご依頼は、以下のサービス上の「Suno12」宛にメッセージをお送りください。</p>
+            <p>{contactNote}</p>
             <ul className="channels">
               {contacts.map((c) => (
                 <li key={c.name}>

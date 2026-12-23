@@ -1,7 +1,8 @@
 "use client";
 import { useEffect } from "react";
 
-// スクロールに合わせたフェードイン・視差(軽量)。prefers-reduced-motion のときは何もしない。
+// スクロールに合わせたフェードイン(軽量)。文字の読みやすさを損なわないよう、背景の拡大・視差・見出しが薄くなる動きは使わない。
+// prefers-reduced-motion のときは何もしない。
 export default function Motion() {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -15,30 +16,7 @@ export default function Motion() {
       { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
     );
     els.forEach((e) => io.observe(e));
-
-    const par = document.querySelectorAll<HTMLElement>("[data-parallax]");
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const y = window.scrollY;
-      par.forEach((p) => {
-        const r = p.parentElement!.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > window.innerHeight) return;
-        const k = Number(p.dataset.parallax) || 0.2;
-        p.style.transform = `translate3d(0,${(y * k).toFixed(1)}px,0)`;
-      });
-      const hero = document.querySelector<HTMLElement>(".hero-in");
-      if (hero) {
-        const t = Math.min(1, y / (window.innerHeight * 0.8));
-        hero.style.opacity = String(1 - t);
-        hero.style.transform = `translate3d(0,${(y * 0.25).toFixed(1)}px,0) scale(${(1 - t * 0.06).toFixed(3)})`;
-      }
-      document.querySelector(".nav")?.classList.toggle("solid", y > 40);
-    };
-    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { io.disconnect(); window.removeEventListener("scroll", onScroll); };
+    return () => io.disconnect();
   }, []);
   return null;
 }
