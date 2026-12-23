@@ -37,23 +37,24 @@ h3{margin:0 0 6px;font-size:1.1rem}
 .btn.disabled:hover{transform:none}
 
 /* hero: 明るい地に濃い文字。背景写真・光・動きは使わない(読みやすさ優先) */
-.hero{position:relative;background:linear-gradient(180deg,#fff 0,#f2f5fa 100%);color:#1d1d1f;padding:92px 0 40px}
+.hero{position:relative;background:linear-gradient(180deg,#fff 0,#f2f5fa 100%);color:#1d1d1f;padding:80px 0 22px}
 .hero-in{max-width:1240px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
-.hero-band{display:inline-block;margin:0 0 16px;padding:6px 16px;border-radius:999px;background:#e6efff;color:#0b3a82;font-weight:700;font-size:.95rem;line-height:1.6}
-.hero h1{font-size:clamp(2rem,3.9vw,3.05rem);line-height:1.2;text-wrap:balance;margin:0 0 20px;letter-spacing:-.02em;font-weight:800;color:#1d1d1f}
+.hero-band{display:inline-block;margin:0 0 12px;padding:6px 16px;border-radius:999px;background:#e6efff;color:#0b3a82;font-weight:700;font-size:.95rem;line-height:1.6}
+.hero h1{font-size:clamp(2rem,3.9vw,3.05rem);line-height:1.2;text-wrap:balance;margin:0 0 20px;letter-spacing:-.02em;font-weight:800;color:#1d1d1f;margin-bottom:16px}
 .hero h1 span{display:inline-block}
 .lead{max-width:40em;color:#d2d2d7;font-size:clamp(1rem,2.2vw,1.25rem);margin:0 0 34px}
-.hero .lead{max-width:38em;color:#2c2c30;font-size:1.125rem;line-height:1.8;margin:0 0 24px}
+.hero .lead{max-width:38em;color:#2c2c30;font-size:1.125rem;line-height:1.75;margin:0 0 20px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.cta-note{max-width:40em;margin:16px 0 0;font-size:.92rem;color:#3a3a3f;line-height:1.7}
-.hero-shots{position:relative;aspect-ratio:16/12}
-.hero-shots img{position:absolute;width:86%;height:auto;border-radius:14px;box-shadow:0 24px 60px rgba(16,32,64,.22),0 0 0 1px rgba(0,0,0,.06)}
-.hs1{left:0;top:0}
-.hs2{right:0;bottom:0}
+.cta-note{max-width:40em;margin:6px 0 0;font-size:.92rem;color:#3a3a3f;line-height:1.7}
+.cta-price{margin:14px 0 0;font-size:1.02rem;color:#1d1d1f;font-weight:600}
+.cta-price b{color:#0b3a82;font-size:1.12rem;margin-left:4px}
+.hero-shot{margin:0;background:#fff;border-radius:14px;padding:14px 14px 10px;box-shadow:0 24px 60px rgba(16,32,64,.16),0 0 0 1px rgba(0,0,0,.06)}
+.hero-shot img{display:block;width:100%;height:auto}
+.shot-tag{display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:999px;background:#1d1d1f;color:#fff;font-size:.82rem;font-weight:700;line-height:1.5}
 
 /* 信頼の帯 */
 .trust{background:#fff;border-top:1px solid #e3e6eb;border-bottom:1px solid #e3e6eb;color:#1d1d1f}
-.trust-in{list-style:none;margin:0 auto;max-width:1240px;padding:14px 22px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.trust-in{list-style:none;margin:0 auto;max-width:1240px;padding:10px 22px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .trust-in li{display:flex;flex-direction:column;padding:4px 16px;border-left:3px solid var(--accent2)}
 .trust-in b{font-size:1.02rem;line-height:1.5}
 .trust-in span{font-size:.84rem;color:#4a4a50;line-height:1.5}
@@ -161,7 +162,7 @@ h3{margin:0 0 6px;font-size:1.1rem}
 @media(max-width:900px){
  .hero{padding:84px 0 36px}
  .hero-in{grid-template-columns:1fr}
- .hero-shots{display:none}
+ .hero-shot{display:none}
  .needs{grid-template-columns:1fr}
  .trust-in{grid-template-columns:1fr 1fr}
  .works{grid-template-columns:1fr}
@@ -173,7 +174,13 @@ h3{margin:0 0 6px;font-size:1.1rem}
  .hero h1{font-size:1.72rem}
  .hero-band{font-size:.88rem;border-radius:14px}
  .cta .btn.big{width:100%;justify-content:center;padding:13px 20px}
- .trust-in{grid-template-columns:1fr 1fr}
+ .hero{padding:72px 0 18px}
+ .hero .lead{font-size:1.05rem;line-height:1.7;margin-bottom:18px}
+ .cta-price{margin-top:12px}
+ .trust-in{grid-template-columns:1fr;gap:0;padding:4px 18px}
+ .trust-in li{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:10px;padding:6px 0 6px 12px;border-bottom:1px solid #eef0f3}
+ .trust-in li:last-child{border-bottom:0}
+ .trust-in b{white-space:nowrap}
  .prices>div{flex-direction:column;gap:2px}
  .steps{grid-template-columns:1fr}
  .stack-row{grid-template-columns:1fr;gap:6px}

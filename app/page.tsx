@@ -83,22 +83,22 @@ export default function Home() {
                 <a className="btn big primary" href="#contact">無料で相談・お見積り</a>
                 <a className="btn big outline" href="#works">作品を見る</a>
               </div>
+              <p className="cta-price">Excel・CSV の自動化 <b>5,000円〜</b></p>
               <p className="cta-note">{contactNote}</p>
             </div>
-            <div className="hero-shots" aria-hidden>
+            <figure className="hero-shot">
+              <figcaption className="shot-tag">実際の出力(自作の見本・データは架空)</figcaption>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="hs1" src={`${base}/works/price-simulator.webp`} width={1000} height={625} alt="" fetchPriority="high" decoding="async" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="hs2" src={`${base}/works/scraping-dashboard.webp`} width={1000} height={625} alt="" decoding="async" />
-            </div>
+              <img src={`${base}/hero/excel-summary.webp`} width={849} height={355} alt="Excel の集計の見本: 店舗別の月別売上の表と、積み上げ棒グラフ・合計の推移の折れ線グラフ" fetchPriority="high" decoding="async" />
+            </figure>
           </div>
         </section>
 
         <section className="trust" aria-label="経歴と作品の要点">
           <ul className="trust-in">
             <li><b>Excel 表計算 1級</b><span>Excel 表計算処理技能認定試験</span></li>
-            <li><b>基幹システム開発に参加中</b><span>大手小売・約60名のチーム</span></li>
-            <li><b>作品 {works.length}件</b><span>うち動くデモ {demos}件</span></li>
+            <li><b>本業で基幹システム開発</b><span>大手小売・約60名のチームで設計〜テストを担当</span></li>
+            <li><b>個人制作 {works.length}件</b><span>うち動くデモ {demos}件</span></li>
             <li><b>納品後2週間 無償修正</b><span>ご依頼の範囲の不具合</span></li>
           </ul>
         </section>
@@ -132,7 +132,7 @@ export default function Home() {
                 <div key={p.name}><dt>{p.name}</dt><dd>{p.price}</dd></div>
               ))}
             </dl>
-            <p className="note small">内容を伺い、範囲と金額を確定してから作業します。表示は各サイトでの価格です。</p>
+            <p className="note small">内容を伺い、範囲と金額を確定してから作業します。各サイトでのご依頼時の価格です。</p>
             <a className="btn big primary" href="#contact">無料で相談・お見積り</a>
           </div>
         </section>
