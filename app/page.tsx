@@ -28,7 +28,7 @@ const career = [
   { period: "2025/01 〜 06", role: "木材オークションシステムの Web アプリ開発", tech: "C# / Razor Pages / SQL Server", note: "12画面と PDF 帳票6種を設計〜テスト、SQL チューニング(4名)" },
   { period: "2024/06 〜 12", role: "鉄鋼メーカー基幹システムのリプレイス", tech: "RPG(読解) / Java", note: "現行システム解析、要件整理、設計書作成(6名)" },
   { period: "2024/05", role: "CSV を Access に取り込む VBA ツール開発", tech: "VBA / Access", note: "詳細設計〜テスト・納品・マニュアルまで1人で担当" },
-  { period: "2021/04 〜 2024/03", role: "テスター(ネットワーク機器・半導体工場システムなど)", tech: "テスト自動化補助 / VB.NET", note: "回帰テスト、負荷試験、手順書作成。2024年3月から開発職" },
+  { period: "2021/04 〜 2023/10", role: "テスター(ネットワーク機器・半導体工場システムなど)", tech: "テスト自動化補助 / VB.NET", note: "回帰テスト、負荷試験、手順書作成。2024年3月から開発職" },
 ];
 
 const steps = [
@@ -39,21 +39,22 @@ const steps = [
 ];
 
 // 「悩み → まず取りかかること」を1行で。関連する作品へのリンクつき。
-const needs: { pain: string; first: string; proof?: string; links: { repo: string; label: string }[] }[] = [
-  { pain: "Excel・CSV の転記や集計に毎日時間がかかる", first: "今の手順とファイルを伺い、VBA・Python でボタン1つの操作にします", proof: "見本: 架空の売上ファイル3つ・766行の集計から Excel と PDF 帳票まで、コマンド1つ・約0.4秒(測定値)", links: [{ repo: "python-office-automation", label: "Python 事務自動化" }, { repo: "scraping-dashboard", label: "データ収集ダッシュボード" }] },
-  { pain: "動かなくなった Excel のマクロを直したい", first: "エラーの出る操作と画面を伺い、原因を調べて直します。直した所と理由の説明つきです", proof: "料金: 直すだけなら 5,000円〜(お届け 5日)", links: [] },
+const needs: { pain: string; first: string; proof?: string; work?: string; links: { repo: string; label: string }[] }[] = [
+  { pain: "Excel・CSV の転記や集計に毎日時間がかかる", first: "今の手順とファイルを伺い、VBA・Python でボタン1つの操作にします", proof: "見本: 架空の売上ファイル3つ・766行の集計から Excel と PDF 帳票まで、1回の操作で約0.4秒(測定値。見本は Python 版です)", work: "業務でも、CSV を Access に取り込む VBA ツールを1人で作り、マニュアルつきで納品しました(社名は守秘義務のため伏せます)。", links: [{ repo: "python-office-automation", label: "Python 事務自動化" }, { repo: "scraping-dashboard", label: "データ収集ダッシュボード" }] },
+  { pain: "前任者が作ったマクロが、急に動かなくなった(中身が分からない)", first: "エラーの出る操作と画面の写真を送ってください。直せそうか・金額の見込みを、1日以内のお返事でお伝えします。直した所と理由の説明つきです", proof: "料金: 直すだけなら 5,000円〜(お届け 5日)", links: [] },
   { pain: "見積もりや予約を Web で受けたい・小さな業務アプリがほしい", first: "必要な画面と項目を一緒に決め、小さな Web ツールから作ります", links: [{ repo: "price-simulator", label: "料金シミュレーター" }, { repo: "booking-saas", label: "予約管理" }, { repo: "corporate-site-template", label: "会社サイト" }] },
   { pain: "AI(Claude Code)を業務や開発に取り入れたい", first: "使い方を伺い、CLAUDE.md と設定ファイルを用意して導入します", links: [{ repo: "claude-code-starter", label: "Claude Code 導入" }, { repo: "remote-mcp-server", label: "MCP サーバー" }, { repo: "file-agent-mcp", label: "フォルダ検索 MCP" }] },
-  { pain: "問い合わせ・社内の質問が多くて手が回らない", first: "社内文書をもとに答える AI を試作し、最終判断は人が行う形にします", proof: "見本: 架空の問い合わせ20件の返信の下書きを、ローカルの AI で約2分34秒(測定値)", links: [{ repo: "rag-chatbot", label: "社内文書チャットボット" }, { repo: "ai-inquiry-agent", label: "問い合わせ対応 AI" }, { repo: "ai-minutes", label: "AI 議事録" }] },
+  { pain: "問い合わせ・社内の質問が多くて手が回らない", first: "まずは問い合わせの1種類だけで、社内文書をもとに返信の下書きを作る AI を試作します。送る前に必ず人が確認する形です", proof: "見本: 架空の問い合わせ20件の返信の下書きを、ローカルの AI で約2分34秒(測定値)", links: [{ repo: "rag-chatbot", label: "社内文書チャットボット" }, { repo: "ai-inquiry-agent", label: "問い合わせ対応 AI" }, { repo: "ai-minutes", label: "AI 議事録" }] },
 ];
 
 // 料金の目安(各サイトの出品価格と同じ。これ以外の金額は書かない)
-const prices: { group: string; items: { name: string; price: string; days?: string }[] }[] = [
+const prices: { group: string; items: { name: string; price: string; days?: string; sub?: string }[] }[] = [
   {
     group: "作る",
     items: [
       { name: "Excel・CSV の自動化(VBA・Python)", price: "5,000円〜" },
-      { name: "Claude Code の導入・設定", price: "10,000円〜" },
+      { name: "Claude Code の導入・設定", price: "10,000円〜", sub: "エンジニアの方が使う AI の開発ツールの設定です" },
+      { name: "問い合わせ・社内文書の AI(試作)", price: "お見積り(まず1種類の作業から)" },
       { name: "小さな Web ツール・業務アプリ", price: "お見積り(作業量に応じて)" },
     ],
   },
@@ -171,13 +172,13 @@ export default function Home() {
               </div>
               <p className="cta-price"><span>Excel・CSV の自動化 <b>5,000円〜</b></span><span>マクロのエラー修正 <b>5,000円〜</b></span></p>
               <p className="cta-note">{contactNote}</p>
-              <p className="cta-sub">AI(Claude Code)の導入や、小さな Web ツールのご相談もお受けしています。</p>
+              <p className="cta-sub">問い合わせの返信の下書きを作る AI の試作や、小さな Web ツール、AI 開発ツール(Claude Code)の導入のご相談もお受けしています。</p>
             </div>
             <figure className="hero-shot">
               <figcaption className="shot-tag">実際の出力(自作の見本・データは架空)</figcaption>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`${base}/hero/excel-summary.webp`} width={849} height={355} alt="Excel の集計の見本: 店舗別の月別売上の表と、積み上げ棒グラフ・合計の推移の折れ線グラフ" fetchPriority="high" decoding="async" />
-              <p className="shot-ba"><b>架空の売上ファイル3つ・766行</b> → 集計 Excel とグラフ・PDF 帳票まで <b>コマンド1つ・約0.4秒</b><span>(測定値。測り方は作品の紹介ページ)</span></p>
+              <p className="shot-ba"><b>架空の売上ファイル3つ・766行</b> → 集計 Excel とグラフ・PDF 帳票まで、<b>1回の操作で約0.4秒</b><span>(測定値。見本は Python 版です。ご依頼では Excel のボタンで動く形(VBA)でもお作りします)</span></p>
             </figure>
           </div>
         </section>
@@ -186,7 +187,7 @@ export default function Home() {
           <ul className="trust-in">
             <li><b>Excel 表計算 1級</b><span>Excel 表計算処理技能認定試験</span></li>
             <li><b>本業で基幹システム開発</b><span>大手小売・約60名のチームで設計〜テストを担当</span></li>
-            <li><b>個人制作 {works.length}件</b><span>うち動くデモ {demos}件</span></li>
+            <li><b>業務で VBA ツールを納品</b><span>CSV を Access に取り込むツールを、詳細設計〜納品・マニュアルまで1人で担当</span></li>
             <li><b>納品後2週間 無償修正</b><span>ご依頼の範囲の不具合</span></li>
           </ul>
         </section>
@@ -203,6 +204,7 @@ export default function Home() {
                   <p className="need-pain">{n.pain}</p>
                   <p className="need-first"><span aria-hidden>→</span> {n.first}</p>
                   {n.proof && <p className="need-proof">{n.proof}</p>}
+                  {n.work && <p className="need-work">{n.work}</p>}
                   {n.links.length > 0 && <p className="need-links"><span>関連する作品</span>{n.links.map((l) => <a key={l.repo} href={`${base}/works/${l.repo}/`}>{l.label}</a>)}</p>}
                 </li>
               ))}
@@ -257,7 +259,7 @@ export default function Home() {
                 <h3>{g.group}</h3>
                 <dl className="prices">
                   {g.items.map((p) => (
-                    <div key={p.name}><dt>{p.name}</dt><dd>{p.price}{p.days && <small>{p.days}</small>}</dd></div>
+                    <div key={p.name}><dt>{p.name}{p.sub && <small>{p.sub}</small>}</dt><dd>{p.price}{p.days && <small>{p.days}</small>}</dd></div>
                   ))}
                 </dl>
               </div>
@@ -312,7 +314,7 @@ export default function Home() {
             <p className="eyebrow dk">作品</p>
             <h2>AI・Web の作品</h2>
             <p className="note">
-              上の3件のほかに、AI のツールや Web アプリなど {others.length} 件があります。業務で作ったものは守秘義務のため公開できないため、同じ技術で作った個人制作の作品です。サンプルデータはすべて架空のものです。各作品には自動テストを付けています(全 {works.length} 件で合計 {tests} 件。件数は各作品の README の記載)。
+              個人制作 {works.length} 件(うち動くデモ {demos} 件)のうち、上の3件のほかに、AI のツールや Web アプリなど {others.length} 件があります。業務で作ったものは守秘義務のため公開できないため、同じ技術で作った個人制作の作品です。サンプルデータはすべて架空のものです。各作品には自動テストを付けています(全 {works.length} 件で合計 {tests} 件。件数は各作品の README の記載)。
             </p>
           </div>
           <div className="wrapw">
@@ -408,6 +410,7 @@ export default function Home() {
             <h2>ご依頼の窓口</h2>
             <p>ご依頼は、以下のサービス上の「Suno12」宛にメッセージをお送りください。</p>
             <p>{contactNote}</p>
+            <p>3つのうち、すでに登録しているサイトからどうぞ(どのサイトでも1日以内に返信します)。</p>
             <ul className="channels">
               {contacts.map((c) => (
                 <li key={c.name}>

@@ -7,7 +7,7 @@ export default function BeforeAfter({ m, compact = false }: { m: Measure; compac
     return (
       <div className="ba compact">
         <p className="ba-line">
-          <span className="ba-tag b">Before</span>手作業で {m.before.length} 工程
+          <span className="ba-tag b">Before</span>{m.beforeShort ?? `手作業で ${m.before.length} 工程`}
           <span className="ba-arrow" aria-hidden>→</span>
           <span className="ba-tag a">After</span>{m.after}
         </p>
@@ -26,6 +26,7 @@ export default function BeforeAfter({ m, compact = false }: { m: Measure; compac
         <div className="ba-col" data-reveal>
           <p className="ba-tag b">Before</p>
           <h3>手作業で行う {m.before.length} つの工程</h3>
+          <p className="ba-count">この作品が代わりに行う作業を、手で行う場合の手順に置き換えて1つずつ数えています。</p>
           <ol>{m.before.map((x) => <li key={x}>{x}</li>)}</ol>
         </div>
         <div className="ba-col after" data-reveal>

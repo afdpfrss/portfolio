@@ -329,6 +329,9 @@ h3{margin:0 0 6px;font-size:1.1rem}
 .ba-col ol{margin:0;padding-left:1.3em;color:#2c2c30;font-size:.95rem;line-height:1.8}
 .ba-col.after{border:2px solid #0b3a82}
 .ba-col.after .ba-figs b{font-size:1.5rem;min-width:5em}
+.need-work{margin:8px 0 0;font-size:.86rem;color:#3a3a3f;line-height:1.65}
+.ba-count{margin:-4px 0 10px;font-size:.82rem;color:#4a4a50;line-height:1.6}
+.prices dt small{display:block;font-size:.8rem;font-weight:500;color:#4a4a50;margin-top:2px}
 .ba-method{margin:18px 0 0;font-size:.86rem;color:#3a3a3f;line-height:1.75;max-width:60em}
 .ba-method b{display:inline-block;margin-right:8px;color:#1d1d1f}
 

@@ -5,7 +5,8 @@ import rawShots from "@/data/shots.json";
 // スクリーンショット(data/shots.json。scripts/sync-works.mjs が書き出す)。
 export type Shot = { src: string; w: number; h: number; small: { src: string; w: number; h: number } | null; alt: string; phone?: boolean };
 // 架空データで実際に動かして測った値(手作業の時間の推定は書かない)。
-export type Measure = { before: string[]; after: string; figures: { v: string; l: string }[]; method: string };
+// beforeShort はトップのカード用の短い説明(工程の数ではなく中身を書く)。
+export type Measure = { before: string[]; beforeShort?: string; after: string; figures: { v: string; l: string }[]; method: string };
 export type Detail = {
   lead: string;
   problems: string[];
