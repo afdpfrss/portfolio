@@ -7,6 +7,7 @@ import SiteNav from "@/components/SiteNav";
 import Motion from "@/components/Motion";
 import Frame from "@/components/Frame";
 import VideoPlayer from "@/components/VideoPlayer";
+import BeforeAfter from "@/components/BeforeAfter";
 import { getVideo } from "@/lib/videos";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -163,6 +164,12 @@ export default async function WorkPage({ params }: Props) {
           </div>
         </Sec>
 
+        {d.measure && (
+          <Sec id="h-ba" label="Before / After" title="動かして測った結果(架空のデータ)">
+            <BeforeAfter m={d.measure} />
+          </Sec>
+        )}
+
         {(rest.length > 0 || video) && (
           <Sec id="h-shots" label="画面" title="実際の画面" dark>
             {video && (
@@ -214,7 +221,7 @@ export default async function WorkPage({ params }: Props) {
               <ul className="wd-rec">
                 <li>個人制作(作者: {site.name})。設計・実装に Claude Code(AI)を使っています。</li>
                 <li>ライセンス: 閲覧のみ・無断利用禁止。ソースコードは制作実績として <a href={work.github} target="_blank" rel="noopener noreferrer">GitHub</a> で公開しています(複製・改変・業務での利用はできません)。</li>
-                <li>このページの内容は、作品の README の記載に基づきます。サンプルデータはすべて架空です。</li>
+                <li>このページの内容は、作品の README の記載に基づきます{d.measure ? "(「動かして測った結果」は、上の測り方で測った値です)" : ""}。サンプルデータはすべて架空です。</li>
               </ul>
             </div>
           </div>

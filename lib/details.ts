@@ -4,6 +4,8 @@ import rawShots from "@/data/shots.json";
 // 作品の紹介ページの文章(data/details.json。各作品の README から取った内容だけを書く)と、
 // スクリーンショット(data/shots.json。scripts/sync-works.mjs が書き出す)。
 export type Shot = { src: string; w: number; h: number; small: { src: string; w: number; h: number } | null; alt: string; phone?: boolean };
+// 架空データで実際に動かして測った値(手作業の時間の推定は書かない)。
+export type Measure = { before: string[]; after: string; figures: { v: string; l: string }[]; method: string };
 export type Detail = {
   lead: string;
   problems: string[];
@@ -11,6 +13,7 @@ export type Detail = {
   tech: { name: string; why: string }[];
   quality: string[];
   notes: string[];
+  measure?: Measure;
   og: string | null;
   shots: Shot[];
 };

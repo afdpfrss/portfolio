@@ -3,6 +3,7 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const items = [
   ["works", "作品"],
   ["price", "料金"],
+  ["faq", "よくある質問"],
   ["services", "できること"],
   ["career", "経歴"],
   ["stack", "技術・資格"],
