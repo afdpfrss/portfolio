@@ -7,7 +7,7 @@ import VideoPlayer from "@/components/VideoPlayer";
 import { showreel } from "@/lib/videos";
 import SiteNav from "@/components/SiteNav";
 import BeforeAfter from "@/components/BeforeAfter";
-import { getDetail } from "@/lib/details";
+import { getDetail, relatedDemo } from "@/lib/details";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -39,12 +39,12 @@ const steps = [
 ];
 
 // 「悩み → まず取りかかること」を1行で。関連する作品へのリンクつき。
-const needs: { id?: string; pain: string; first: string; proof?: string; work?: string; talk?: string; links: { repo: string; label: string }[] }[] = [
+const needs: { id?: string; pain: string; head?: string; first: string; proof?: string; work?: string; talk?: string; links: { repo: string; label: string }[] }[] = [
   { pain: "Excel・CSV の転記や集計に毎日時間がかかる", first: "今の手順とファイルを伺い、Excel ならボタン1つ、Google スプレッドシートならメニュー1回の操作にします", proof: "見本: 架空の売上ファイル3つ・766行の集計から Excel と PDF 帳票まで、1回の操作で約0.4秒(測定値。見本は Python 版です)", work: "業務でも、CSV を Access に取り込む VBA ツールを1人で作り、マニュアルつきで納品しました(社名は守秘義務のため伏せます)。", links: [{ repo: "python-office-automation", label: "Python 事務自動化" }, { repo: "gas-sheet-automation", label: "スプレッドシートの売上集計" }, { repo: "scraping-dashboard", label: "データ収集ダッシュボード" }] },
   { id: "macro", pain: "前任者が作ったマクロが、急に動かなくなった(中身が分からない)", first: "エラーの出る操作と画面の写真を送ってください。直せそうか・金額の見込みを、1日以内のお返事でお伝えします。直した所と理由の説明つきです", proof: "料金: 直すだけなら 5,000円〜(お届け 5日)", links: [] },
   { pain: "見積もりや予約を Web で受けたい・小さな業務アプリがほしい", first: "必要な画面と項目を一緒に決め、小さな Web ツールから作ります", links: [{ repo: "price-simulator", label: "料金シミュレーター" }, { repo: "booking-saas", label: "予約管理" }, { repo: "corporate-site-template", label: "会社サイト" }] },
   { pain: "AI(Claude Code)を業務や開発に取り入れたい", first: "使い方を伺い、CLAUDE.md と設定ファイルを用意して導入します", links: [{ repo: "claude-code-starter", label: "Claude Code 導入" }, { repo: "remote-mcp-server", label: "MCP サーバー" }, { repo: "file-agent-mcp", label: "フォルダ検索 MCP" }] },
-  { pain: "問い合わせ・社内の質問が多くて手が回らない", first: "まずは問い合わせの1種類だけで、社内文書をもとに返信の下書きを作る AI を試作します。送る前に必ず人が確認する形です", proof: "見本: 架空の問い合わせ20件の返信の下書きを、ローカルの AI で約2分34秒(測定値)", talk: "何から始めればよいか決まっていなくても大丈夫です。初回はメッセージで伺うほか、オンラインで30分ほどのお打ち合わせ(1回・無料)もできます。お打ち合わせは、各サイトのメッセージで日時をご相談のうえ、ビデオ通話で行います。", links: [{ repo: "rag-chatbot", label: "社内文書チャットボット" }, { repo: "ai-inquiry-agent", label: "問い合わせ対応 AI" }, { repo: "ai-minutes", label: "AI 議事録" }] },
+  { id: "ai", pain: "問い合わせ・社内の質問が多くて手が回らない", head: "何から始めればよいか決まっていなくても大丈夫です。初回のご相談は無料です。", first: "まずは問い合わせの1種類だけで、社内文書をもとに返信の下書きを作る AI を試作します。送る前に必ず人が確認する形です", proof: "見本: 架空の問い合わせ20件の返信の下書きを、ローカルの AI で約2分34秒(測定値)", talk: "ご相談は各サイトのメッセージで伺います。クラウドワークス・ランサーズの場合は、オンラインで30分ほどのお打ち合わせ(1回・無料)もできます。", links: [{ repo: "rag-chatbot", label: "社内文書チャットボット" }, { repo: "ai-inquiry-agent", label: "問い合わせ対応 AI" }, { repo: "ai-minutes", label: "AI 議事録" }] },
 ];
 
 // 料金の目安(各サイトの出品価格と同じ。これ以外の金額は書かない)
@@ -78,7 +78,7 @@ const faqs: { q: string; a: string }[] = [
   { q: "納品後に不具合が見つかったら?", a: "納品後2週間は、ご依頼の範囲で見つかった不具合を無償で直します。範囲の外の追加・変更は、内容を伺ってお見積りします。" },
   { q: "支払いはどうなりますか?", a: "クラウドワークス・ランサーズ・ココナラの決済(仮払い)を通します。各サイトの外での直接の取引やお支払いはお受けしていません。" },
   { q: "社内のデータを渡すのが心配です", a: "本番のデータは不要です。項目の並びが同じダミーのデータで作れます。お預かりした内容は、そのご依頼の作業にだけ使い、公開したり、ほかのご依頼に使ったりはしません。秘密保持契約(NDA)のご希望はご相談ください。" },
-  { q: "連絡や打ち合わせの時間は?", a: "メッセージは1日以内を目安に返信します。初回は、オンラインで30分ほどのお打ち合わせもできます(無料・1回。各サイトのメッセージで日時をご相談のうえ、ビデオ通話で行います。文字起こしを使わせていただきます。事前にお伝えします)。その後のやり取りは各サイトのメッセージで進めます。" },
+  { q: "連絡や打ち合わせの時間は?", a: "メッセージは1日以内を目安に返信します。クラウドワークス・ランサーズの場合は、初回にオンラインで30分ほどのお打ち合わせ(1回・無料)もできます。ココナラでは、メッセージで伺います。お打ち合わせで文字起こしを使ってよいかは、事前に伺います。その後のやり取りは各サイトのメッセージで進めます。" },
   { q: "納品物は何ですか?", a: "動くファイル(マクロ入りの Excel・プログラムなど)と、使い方の説明です。修正のご依頼では、直した所と理由もお伝えします。" },
   { q: "お受けしていない仕事はありますか?", a: "常駐・出社、定例の会議がある・ビデオ会議が2回以上必須のもの、決まった時間帯の稼働が必要なもの、長期の保守契約、デザインだけ・データ入力だけの作業、規約に触れるおそれのあるデータ収集、成人向け・ギャンブル・情報商材は、お受けしていません。" },
 ];
@@ -171,10 +171,10 @@ export default function Home() {
                 <a className="btn big primary" href="#contact">無料で相談・お見積り</a>
                 <a className="btn big outline" href="#works">作品を見る</a>
               </div>
-              <p className="cta-macro"><a href="#macro">マクロが動かない方はこちら <span aria-hidden>→</span></a></p>
+              <p className="cta-macro"><a href="#macro">マクロが動かない方はこちら <span aria-hidden>→</span></a><a href="#ai">AI を業務に入れたい社長さまはこちら <span aria-hidden>→</span></a></p>
               <p className="cta-price"><span>Excel・CSV の自動化 <b>5,000円〜</b></span><span>マクロのエラー修正 <b>5,000円〜</b><small>(直せるかどうかの見込みは無料・1日以内にお返事)</small></span></p>
               <p className="cta-note">{contactNote}</p>
-              <p className="cta-sub"><b>AI を業務に入れたい社長さまへ:</b> 問い合わせの返信の下書きを作る AI を、まず1種類の作業から試作します(初回のご相談は無料。各サイトのメッセージ、またはオンラインで30分ほど・1回)。小さな Web ツールや、AI 開発ツール(Claude Code)の導入のご相談もお受けしています。</p>
+              <p className="cta-sub"><b>AI を業務に入れたい社長さまへ:</b> 問い合わせの返信の下書きを作る AI を、まず1種類の作業から試作します(初回のご相談は無料。各サイトのメッセージで伺います。クラウドワークス・ランサーズの場合は、オンラインで30分ほどのお打ち合わせ(1回)もできます)。小さな Web ツールや、AI 開発ツール(Claude Code)の導入のご相談もお受けしています。</p>
             </div>
             <figure className="hero-shot">
               <figcaption className="shot-tag">実際の出力(自作の見本・データは架空)</figcaption>
@@ -204,6 +204,7 @@ export default function Home() {
               {needs.map((n) => (
                 <li key={n.pain} id={n.id} data-reveal>
                   <p className="need-pain">{n.pain}</p>
+                  {n.head && <p className="need-head">{n.head}</p>}
                   <p className="need-first"><span aria-hidden>→</span> {n.first}</p>
                   {n.proof && <p className="need-proof">{n.proof}</p>}
                   {n.work && <p className="need-work">{n.work}</p>}
@@ -226,6 +227,7 @@ export default function Home() {
               {top.map((w) => {
                 const m = getDetail(w.repo).measure;
                 const href = `${base}/works/${w.repo}/`;
+                const rel = relatedDemo[w.repo] ? works.find((x) => x.repo === relatedDemo[w.repo]) : undefined;
                 return (
                   <article className="work feat" key={w.repo}>
                     <div className="work-media">
@@ -243,6 +245,7 @@ export default function Home() {
                         {w.demo && <a className="btn demo" href={w.demo} target="_blank" rel="noopener noreferrer">デモを見る <span aria-hidden>↗</span></a>}
                         <a className="btn ghost" href={w.github} target="_blank" rel="noopener noreferrer">GitHub</a>
                       </div>
+                      {rel?.demo && <p className="demo-try">社内文書をもとに答える AI は、こちらで実際に触れます(架空の文書) <a href={rel.demo} target="_blank" rel="noopener noreferrer">デモを見る <span aria-hidden>↗</span></a></p>}
                     </div>
                   </article>
                 );

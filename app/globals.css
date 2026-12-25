@@ -368,3 +368,9 @@ h3{margin:0 0 6px;font-size:1.1rem}
 .cta-macro{margin:10px 0 0;font-size:.95rem}
 .cta-macro a{color:#0b3a82;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .cta-sub b{color:#1d1d1f}
+.cta-macro{display:flex;flex-wrap:wrap;gap:6px 22px}
+.need-head{margin:8px 0 0;font-weight:700;color:#1d1d1f;font-size:.95rem}
+.demo-try{margin:12px 0 0;font-size:.86rem;color:#3a3a3f;line-height:1.65}
+.demo-try a{color:#0058b0;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.wd-hero .demo-try{color:#d2d2d7;margin-top:18px}
+.wd-hero .demo-try a{color:#7cc0ff}

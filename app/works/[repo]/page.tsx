@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { contacts, site } from "@/lib/config";
 import { getWorks, type Work } from "@/lib/works";
-import { getDetail } from "@/lib/details";
+import { getDetail, relatedDemo } from "@/lib/details";
 import SiteNav from "@/components/SiteNav";
 import Motion from "@/components/Motion";
 import Frame from "@/components/Frame";
@@ -73,6 +73,7 @@ export default async function WorkPage({ params }: Props) {
   const next = works[(index + 1) % works.length];
   const [main, ...rest] = d.shots;
   const video = getVideo(repo);
+  const rel = relatedDemo[repo] ? works.find((x) => x.repo === relatedDemo[repo]) : undefined;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -142,6 +143,7 @@ export default async function WorkPage({ params }: Props) {
               {work.demo && <a className="btn big primary" href={work.demo} target="_blank" rel="noopener noreferrer">デモを見る <span aria-hidden>↗</span></a>}
               <a className="btn big ghost" href={work.github} target="_blank" rel="noopener noreferrer">GitHub でソースを見る <span aria-hidden>↗</span></a>
             </div>
+            {rel?.demo && <p className="demo-try">社内文書をもとに答える AI は、こちらで実際に触れます(架空の文書) <a href={rel.demo} target="_blank" rel="noopener noreferrer">デモを見る <span aria-hidden>↗</span></a></p>}
             <ul className="tags" aria-label="使っている技術">{work.tech.map((t) => <li key={t}>{t}</li>)}</ul>
           </div>
           {main && (

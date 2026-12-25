@@ -29,3 +29,6 @@ export function getDetail(repo: string): Detail {
   const s = shots[repo] ?? { og: null, shots: [] };
   return { ...d, og: s.og, shots: s.shots };
 }
+
+// デモの無い作品から、近い内容の動くデモへつなぐ(作品 → デモのある作品)。デモの URL は data/works.json のものを使う。
+export const relatedDemo: Record<string, string> = { "ai-inquiry-agent": "rag-chatbot" };
