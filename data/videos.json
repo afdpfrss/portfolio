@@ -185,7 +185,17 @@
    "poster": "/videos/python-office-automation/python-office-automation-poster.webp",
    "w": 1280,
    "h": 720,
-   "duration": 35,
+   "duration": 35.03,
+   "audio": true
+  },
+  "gas-sheet-automation": {
+   "title": "売上集計の自動化(Google スプレッドシート)",
+   "webm": "/videos/gas-sheet-automation/gas-sheet-automation-720.webm",
+   "mp4": "/videos/gas-sheet-automation/gas-sheet-automation-720.mp4",
+   "poster": "/videos/gas-sheet-automation/gas-sheet-automation-poster.webp",
+   "w": 1280,
+   "h": 720,
+   "duration": 34.1,
    "audio": true
   },
   "claude-code-starter": {
