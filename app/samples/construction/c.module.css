@@ -109,7 +109,11 @@
 .footNotice{margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2);font-size:.85rem}
 
 @media (max-width:860px){
-  .headTel{display:none}
+  .headTel{order:2;margin-left:auto;font-size:.72rem}
+  .headTel b{font-size:.98rem}
+  .nav{order:3}
+  .brand b{font-size:1.02rem}
+  .brand small{font-size:.66rem}
   .nav{margin-left:0;width:100%}
   .nav ul{flex-wrap:wrap;row-gap:4px}
   .head{position:static}
@@ -123,3 +127,4 @@
   .notice a{margin-left:0;margin-right:12px;display:inline-block}
 }
 @media (min-width:600px) and (max-width:860px){.cards,.works{grid-template-columns:1fr 1fr}}
+.nobr{display:inline-block}

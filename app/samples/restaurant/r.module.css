@@ -97,3 +97,8 @@
   .points,.picks{grid-template-columns:1fr}
   .notice a{margin-left:0;margin-right:12px;display:inline-block}
 }
+
+.callRow{margin:18px 0 0 !important;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.call{font:inherit;font-weight:700;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;border:2px solid var(--leaf);background:#fff;color:var(--leaf);cursor:pointer}
+.call:hover{background:#eef3ea}
+.callNote{font-size:.85rem;color:var(--sub)}

@@ -1,5 +1,6 @@
 import s from "./r.module.css";
 import { shop, menu, yen } from "./shop";
+import DemoCall from "@/components/samples/DemoCall";
 import { HeroBowl, IconRice, IconLeaf, IconClock, Dish } from "./Art";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -25,6 +26,7 @@ export default function RestaurantTop() {
               <a className={s.btn} href={`${r}/menu/`}>メニューを見る</a>
               <a className={`${s.btn} ${s.btnLine}`} href={`${r}/contact/`}>ご予約・お問い合わせ</a>
             </div>
+            <p className={s.callRow}><DemoCall tel={shop.tel} className={s.call} noteClassName={s.callNote} /></p>
           </div>
           <HeroBowl className={s.heroArt} />
         </div>

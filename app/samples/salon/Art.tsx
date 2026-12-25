@@ -56,7 +56,7 @@ export function MapSoft() {
       <rect x="170" y="16" width="120" height="54" rx="27" fill="#a9bba2" />
       <text x="230" y="49" textAnchor="middle" fill="#2f3a2d" fontSize="17">△△駅</text>
       <text x="300" y="104" fill="#4a3f45" fontSize="12">南口</text>
-      <path d="M230 98 V240" stroke="#8f4a5e" strokeWidth="4" strokeDasharray="8 8" strokeLinecap="round" />
+      <path d="M230 98 V250 H182" fill="none" stroke="#8f4a5e" strokeWidth="4" strokeDasharray="8 8" strokeLinecap="round" />
       <circle cx="160" cy="250" r="20" fill="#8f4a5e" />
       <text x="160" y="256" textAnchor="middle" fill="#fff" fontSize="14">ここ</text>
       <text x="60" y="292" fill="#4a3f45" fontSize="13">みほんテラス 2階</text>

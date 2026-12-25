@@ -48,7 +48,25 @@ export function CaseArt({ shape, label }: { shape: Case["shape"]; label: string 
       <rect y="150" width="320" height="30" fill="#b9c6da" />
       {shape === "house" && (<g><rect x="100" y="70" width="120" height="80" fill="#fff" /><path d="M88 74 L160 26 L232 74z" fill="#13315c" /><rect x="114" y="88" width="34" height="26" fill="#9cc0f0" /><rect x="172" y="88" width="34" height="26" fill="#9cc0f0" /><rect x="148" y="120" width="24" height="30" fill="#b3530a" /></g>)}
       {shape === "flat" && (<g><rect x="60" y="92" width="200" height="58" fill="#fff" /><path d="M50 96 L160 64 L270 96z" fill="#4a5566" /><rect x="80" y="106" width="60" height="26" fill="#9cc0f0" /><rect x="200" y="112" width="26" height="38" fill="#b3530a" /></g>)}
-      {shape === "kitchen" && (<g><rect x="50" y="80" width="220" height="70" fill="#fff" stroke="#13315c" strokeWidth="3" /><rect x="50" y="70" width="220" height="12" fill="#e5731b" /><circle cx="110" cy="62" r="8" fill="none" stroke="#13315c" strokeWidth="3" /><path d="M200 70 v-26 h20" fill="none" stroke="#13315c" strokeWidth="4" /><rect x="70" y="96" width="60" height="40" fill="#dfe8f4" /><rect x="150" y="96" width="100" height="40" fill="#dfe8f4" /></g>)}
+      {shape === "kitchen" && (<g>
+        <rect width="320" height="150" fill="#f3efe8" />
+        {/* 窓 */}
+        <rect x="128" y="22" width="64" height="44" fill="#cfe3f7" stroke="#8d99ab" strokeWidth="3" /><line x1="160" y1="22" x2="160" y2="66" stroke="#8d99ab" strokeWidth="3" />
+        {/* 吊り戸棚 */}
+        <rect x="30" y="20" width="88" height="40" fill="#c9a77c" stroke="#7a5a3a" strokeWidth="2" /><line x1="74" y1="20" x2="74" y2="60" stroke="#7a5a3a" strokeWidth="2" />
+        {/* レンジフード */}
+        <path d="M212 20 h70 v18 l14 22 h-98 l14 -22z" fill="#d6dbe2" stroke="#8d99ab" strokeWidth="2" />
+        {/* 調理台と下の戸棚 */}
+        <rect x="22" y="92" width="276" height="10" fill="#4a5566" />
+        <rect x="26" y="102" width="268" height="48" fill="#c9a77c" stroke="#7a5a3a" strokeWidth="2" />
+        {[26, 93, 160, 227].map((x) => <g key={x}><line x1={x + 67} y1="102" x2={x + 67} y2="150" stroke="#7a5a3a" strokeWidth="2" /><rect x={x + 28} y="112" width="12" height="4" rx="2" fill="#7a5a3a" /></g>)}
+        {/* シンクと水栓 */}
+        <rect x="132" y="90" width="56" height="6" rx="2" fill="#aab3bf" /><path d="M160 90 v-16 h12 v6" fill="none" stroke="#4a5566" strokeWidth="4" strokeLinecap="round" />
+        {/* コンロと鍋 */}
+        <rect x="222" y="88" width="64" height="5" fill="#16202e" /><rect x="236" y="72" width="30" height="16" rx="3" fill="#e5731b" /><rect x="230" y="74" width="6" height="3" fill="#e5731b" />
+        {/* まな板 */}
+        <rect x="52" y="86" width="40" height="6" rx="2" fill="#e8d3b0" />
+      </g>)}
       {shape === "shop" && (<g><rect x="70" y="60" width="180" height="90" fill="#fff" /><path d="M64 60 h192 v22 h-192z" fill="#e5731b" /><path d="M64 82 q12 12 24 0 q12 12 24 0 q12 12 24 0 q12 12 24 0 q12 12 24 0 q12 12 24 0 q12 12 24 0 q12 12 24 0" fill="#fff" stroke="#e5731b" strokeWidth="3" /><rect x="90" y="100" width="80" height="50" fill="#9cc0f0" /><rect x="190" y="100" width="40" height="50" fill="#13315c" /></g>)}
       {shape === "fence" && (<g><rect x="20" y="132" width="280" height="18" fill="#8d99ab" /><g fill="#4a5566">{Array.from({ length: 12 }, (_, i) => <rect key={i} x={30 + i * 23} y="70" width="14" height="80" />)}</g><rect x="20" y="84" width="280" height="8" fill="#13315c" /><path d="M60 150 h80 M180 150 h80" stroke="#fff" strokeWidth="4" strokeDasharray="12 10" /></g>)}
       {shape === "bridge" && (<g><rect y="120" width="320" height="60" fill="#7fb0e0" /><path d="M20 100 h280 v12 h-280z" fill="#4a5566" /><path d="M60 112 q100 70 200 0" fill="none" stroke="#4a5566" strokeWidth="10" /><g stroke="#e5731b" strokeWidth="4">{Array.from({ length: 13 }, (_, i) => <line key={i} x1={26 + i * 22} y1="100" x2={26 + i * 22} y2="80" />)}</g><line x1="20" y1="80" x2="300" y2="80" stroke="#e5731b" strokeWidth="5" /></g>)}

@@ -75,7 +75,7 @@ export default function ConstructionTop() {
       <section className={s.band} aria-labelledby="rec-h">
         <div className={`${s.wrap} ${s.bandIn}`}>
           <div>
-            <h2 id="rec-h">一緒に働く仲間を募集しています</h2>
+            <h2 id="rec-h"><span className={s.nobr}>一緒に働く仲間を</span><span className={s.nobr}>募集しています</span></h2>
             <p>施工管理・大工・現場スタッフ。未経験の方も、資格の取得を会社が支えます。</p>
           </div>
           <a className={s.btn} href={`${c}/recruit/`}>採用情報を見る</a>

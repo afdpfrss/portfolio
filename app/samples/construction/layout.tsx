@@ -31,7 +31,7 @@ export default function ConstructionLayout({ children }: { children: React.React
             <span><b>{co.name}</b><small>〇〇市の建設会社(架空の会社)</small></span>
           </a>
           <SampleNav items={items} className={s.nav} label="会社のページ" />
-          <p className={s.headTel}>お電話でのご相談<b>{co.tel}</b>架空の番号です</p>
+          <p className={s.headTel}>お電話でのご相談<b>{co.tel}</b><span>架空の番号です</span></p>
         </div>
       </header>
       <main>{children}</main>

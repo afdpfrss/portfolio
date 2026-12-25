@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import s from "../r.module.css";
 import { shop } from "../shop";
+import DemoCall from "@/components/samples/DemoCall";
 import DemoForm from "@/components/samples/DemoForm";
 
 export const metadata: Metadata = { title: "ご予約・お問い合わせ" };
@@ -12,6 +13,7 @@ export default function ContactPage() {
       <section className={s.sec}>
         <div className={s.wrap}>
           <p className={s.lead}>ご予約は、お電話({shop.tel}・架空の番号)か、下のフォームで承ります。当日のご予約はお電話でお願いします。</p>
+          <p className={s.callRow}><DemoCall tel={shop.tel} className={s.call} noteClassName={s.callNote} /></p>
           <DemoForm
             s={s}
             submitLabel="予約を申し込む(見本)"

@@ -14,7 +14,7 @@ const items = [
   { href: "/samples/restaurant/", label: "トップ" },
   { href: "/samples/restaurant/menu/", label: "メニュー" },
   { href: "/samples/restaurant/access/", label: "アクセス" },
-  { href: "/samples/restaurant/contact/", label: "ご予約・お問い合わせ" },
+  { href: "/samples/restaurant/contact/", label: "ご予約" },
 ];
 
 export default function RestaurantLayout({ children }: { children: React.ReactNode }) {

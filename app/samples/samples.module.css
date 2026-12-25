@@ -15,3 +15,4 @@
 .small{font-size:.85rem;color:#4a4a50;margin-top:28px}
 @media (max-width:860px){.grid{grid-template-columns:1fr}}
 .root a{color:#0066cc}
+.root .link{color:#1d1d1f}
