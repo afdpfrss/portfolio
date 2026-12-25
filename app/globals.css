@@ -70,6 +70,7 @@ h3{margin:0 0 6px;font-size:1.1rem}
 .need-links span{color:#4a4a50}
 .need-links a{color:#0058b0;text-decoration:none;padding:2px 12px;border-radius:999px;border:1px solid rgba(0,88,176,.35)}
 .need-links a:hover{background:#eef4ff}
+.need-offer-links{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0}
 
 /* 料金の目安 */
 .light-sec.price-sec{padding-top:clamp(40px,6vw,64px);padding-bottom:clamp(40px,6vw,64px)}

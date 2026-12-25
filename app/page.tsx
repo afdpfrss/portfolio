@@ -39,12 +39,12 @@ const steps = [
 ];
 
 // 「悩み → まず取りかかること」を1行で。関連する作品へのリンクつき。
-const needs: { id?: string; pain: string; head?: string; first: string; proof?: string; work?: string; talk?: string; links: { repo: string; label: string }[] }[] = [
+const needs: { id?: string; pain: string; head?: string; first: string; proof?: string; work?: string; talk?: string; offer?: { text: string; links: { name: string; url: string }[] }; links: { repo: string; label: string }[] }[] = [
   { pain: "Excel・CSV の転記や集計に毎日時間がかかる", first: "今の手順とファイルを伺い、Excel ならボタン1つ、Google スプレッドシートならメニュー1回の操作にします", proof: "見本: 架空の売上ファイル3つ・766行の集計から Excel と PDF 帳票まで、1回の操作で約0.4秒(測定値。見本は Python 版です)", work: "業務でも、CSV を Access に取り込む VBA ツールを1人で作り、マニュアルつきで納品しました(社名は守秘義務のため伏せます)。", links: [{ repo: "python-office-automation", label: "Python 事務自動化" }, { repo: "gas-sheet-automation", label: "スプレッドシートの売上集計" }, { repo: "scraping-dashboard", label: "データ収集ダッシュボード" }] },
   { id: "macro", pain: "前任者が作ったマクロが、急に動かなくなった(中身が分からない)", first: "エラーの出る操作と画面の写真を送ってください。直せそうか・金額の見込みを、1日以内のお返事でお伝えします。直した所と理由の説明つきです", proof: "料金: 直すだけなら 5,000円〜(お届け 5日)", links: [] },
   { pain: "見積もりや予約を Web で受けたい・小さな業務アプリがほしい", first: "必要な画面と項目を一緒に決め、小さな Web ツールから作ります", links: [{ repo: "price-simulator", label: "料金シミュレーター" }, { repo: "booking-saas", label: "予約管理" }, { repo: "corporate-site-template", label: "会社サイト" }] },
   { pain: "AI(Claude Code)を業務や開発に取り入れたい", first: "使い方を伺い、CLAUDE.md と設定ファイルを用意して導入します", links: [{ repo: "claude-code-starter", label: "Claude Code 導入" }, { repo: "remote-mcp-server", label: "MCP サーバー" }, { repo: "file-agent-mcp", label: "フォルダ検索 MCP" }] },
-  { id: "ai", pain: "問い合わせ・社内の質問が多くて手が回らない", head: "何から始めればよいか決まっていなくても大丈夫です。初回のご相談は無料です。", first: "まずは問い合わせの1種類だけで、社内文書をもとに返信の下書きを作る AI を試作します。送る前に必ず人が確認する形です", proof: "見本: 架空の問い合わせ20件の返信の下書きを、ローカルの AI で約2分34秒(測定値)", talk: "ご相談は各サイトのメッセージで伺います。ランサーズではサイトのビデオ通話で、クラウドワークスでは事務局の承認を受けたうえで、オンラインで30分ほどのお打ち合わせ(1回・無料)もできます。", links: [{ repo: "rag-chatbot", label: "社内文書チャットボット" }, { repo: "ai-inquiry-agent", label: "問い合わせ対応 AI" }, { repo: "ai-minutes", label: "AI 議事録" }] },
+  { id: "ai", pain: "問い合わせ・社内の質問が多くて手が回らない", head: "何から始めればよいか決まっていなくても大丈夫です。初回のご相談は無料です。", first: "まずは問い合わせの1種類だけで、社内文書をもとに返信の下書きを作る AI を試作します。送る前に必ず人が確認する形です", proof: "見本: 架空の問い合わせ20件の返信の下書きを、ローカルの AI で約2分34秒(測定値)", talk: "ご相談は各サイトのメッセージで伺います。ランサーズではサイトのビデオ通話で、クラウドワークスでは事務局の承認を受けたうえで、オンラインで30分ほどのお打ち合わせ(1回・無料)もできます。", offer: { text: "料金: 問い合わせ返信の下書き AI の試作 30,000円〜(お届け 7日)。送る前に人が確認する形です。お客様のパソコンで動き、API キーはお預かりしません。", links: [{ name: "ランサーズの出品", url: "https://www.lancers.jp/menu/detail/1365328" }, { name: "ココナラの出品", url: "https://coconala.com/services/4614521" }] }, links: [{ repo: "rag-chatbot", label: "社内文書チャットボット" }, { repo: "ai-inquiry-agent", label: "問い合わせ対応 AI" }, { repo: "ai-minutes", label: "AI 議事録" }] },
 ];
 
 // 料金の目安(各サイトの出品価格と同じ。これ以外の金額は書かない)
@@ -54,7 +54,7 @@ const prices: { group: string; items: { name: string; price: string; days?: stri
     items: [
       { name: "Excel・CSV の自動化(VBA・Python)", price: "5,000円〜" },
       { name: "Claude Code の導入・設定", price: "10,000円〜", sub: "エンジニアの方が使う AI の開発ツールの設定です" },
-      { name: "問い合わせ・社内文書の AI(試作)", price: "お見積り(まず1種類の作業から)" },
+      { name: "問い合わせ返信の下書き AI(試作・まず1種類から)", price: "30,000円〜", days: "お届け 7日" },
       { name: "Google スプレッドシートの自動化(GAS)", price: "お見積り(作業量に応じて)" },
       { name: "小さな Web ツール・業務アプリ", price: "お見積り(作業量に応じて)" },
     ],
@@ -209,6 +209,7 @@ export default function Home() {
                   {n.proof && <p className="need-proof">{n.proof}</p>}
                   {n.work && <p className="need-work">{n.work}</p>}
                   {n.talk && <p className="need-work">{n.talk}</p>}
+                  {n.offer && <div className="need-offer"><p className="need-proof">{n.offer.text}</p><p className="need-offer-links">{n.offer.links.map((o) => <a key={o.url} className="btn big primary" href={o.url} target="_blank" rel="noopener noreferrer">{o.name}</a>)}</p></div>}
                   {n.links.length > 0 && <p className="need-links"><span>関連する作品</span>{n.links.map((l) => <a key={l.repo} href={`${base}/works/${l.repo}/`}>{l.label}</a>)}</p>}
                 </li>
               ))}
