@@ -19,6 +19,7 @@ export type Work = {
 
 const catMap: Record<string, Category[]> = {
   "python-office-automation": ["自動化"],
+  "gas-sheet-automation": ["自動化"],
   "claude-code-starter": ["AI"],
   "price-simulator": ["Web"],
   "corporate-site-template": ["Web"],

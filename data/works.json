@@ -2,7 +2,7 @@
   {
     "repo": "python-office-automation",
     "title": "Python 事務作業の自動化ツール",
-    "summary": "フォルダ整理・Excel/CSV の集計・PDF 帳票の作成をコマンド1つで",
+    "summary": "Excel・CSV のファイルをまとめて、集計 Excel と PDF 帳票に(フォルダ整理も)",
     "tech": [
       "Python",
       "pandas",
@@ -14,6 +14,25 @@
     "build": {
       "agentMinutes": 4,
       "tests": 17
+    }
+  },
+  {
+    "repo": "gas-sheet-automation",
+    "title": "売上集計の自動化(Google スプレッドシート)",
+    "summary": "Google スプレッドシートで、毎月の集計・グラフ・PDF をメニュー1回に(毎月1日に自動実行も)",
+    "tech": [
+      "Google Apps Script",
+      "JavaScript",
+      "Google スプレッドシート",
+      "Node.js テスト"
+    ],
+    "demo": null,
+    "kind": "portfolio",
+    "cats": [
+      "自動化"
+    ],
+    "build": {
+      "tests": 5
     }
   },
   {

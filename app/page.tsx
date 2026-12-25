@@ -40,7 +40,7 @@ const steps = [
 
 // 「悩み → まず取りかかること」を1行で。関連する作品へのリンクつき。
 const needs: { pain: string; first: string; proof?: string; work?: string; links: { repo: string; label: string }[] }[] = [
-  { pain: "Excel・CSV の転記や集計に毎日時間がかかる", first: "今の手順とファイルを伺い、VBA・Python でボタン1つの操作にします", proof: "見本: 架空の売上ファイル3つ・766行の集計から Excel と PDF 帳票まで、1回の操作で約0.4秒(測定値。見本は Python 版です)", work: "業務でも、CSV を Access に取り込む VBA ツールを1人で作り、マニュアルつきで納品しました(社名は守秘義務のため伏せます)。", links: [{ repo: "python-office-automation", label: "Python 事務自動化" }, { repo: "scraping-dashboard", label: "データ収集ダッシュボード" }] },
+  { pain: "Excel・CSV の転記や集計に毎日時間がかかる", first: "今の手順とファイルを伺い、VBA・Python でボタン1つの操作にします", proof: "見本: 架空の売上ファイル3つ・766行の集計から Excel と PDF 帳票まで、1回の操作で約0.4秒(測定値。見本は Python 版です)", work: "業務でも、CSV を Access に取り込む VBA ツールを1人で作り、マニュアルつきで納品しました(社名は守秘義務のため伏せます)。", links: [{ repo: "python-office-automation", label: "Python 事務自動化" }, { repo: "gas-sheet-automation", label: "スプレッドシートの売上集計" }, { repo: "scraping-dashboard", label: "データ収集ダッシュボード" }] },
   { pain: "前任者が作ったマクロが、急に動かなくなった(中身が分からない)", first: "エラーの出る操作と画面の写真を送ってください。直せそうか・金額の見込みを、1日以内のお返事でお伝えします。直した所と理由の説明つきです", proof: "料金: 直すだけなら 5,000円〜(お届け 5日)", links: [] },
   { pain: "見積もりや予約を Web で受けたい・小さな業務アプリがほしい", first: "必要な画面と項目を一緒に決め、小さな Web ツールから作ります", links: [{ repo: "price-simulator", label: "料金シミュレーター" }, { repo: "booking-saas", label: "予約管理" }, { repo: "corporate-site-template", label: "会社サイト" }] },
   { pain: "AI(Claude Code)を業務や開発に取り入れたい", first: "使い方を伺い、CLAUDE.md と設定ファイルを用意して導入します", links: [{ repo: "claude-code-starter", label: "Claude Code 導入" }, { repo: "remote-mcp-server", label: "MCP サーバー" }, { repo: "file-agent-mcp", label: "フォルダ検索 MCP" }] },
@@ -69,7 +69,7 @@ const prices: { group: string; items: { name: string; price: string; days?: stri
 ];
 
 // 最初に見てほしい3件(Excel・自動化のご依頼向け)。架空データで動かして測った値つき。
-const featured = ["python-office-automation", "scraping-dashboard", "ai-inquiry-agent"];
+const featured = ["python-office-automation", "gas-sheet-automation", "ai-inquiry-agent"];
 
 // よくある質問(profile と運用の決まりにある事実だけ)
 const faqs: { q: string; a: string }[] = [
@@ -217,7 +217,7 @@ export default function Home() {
             <div className="head flat" data-reveal style={{ padding: 0 }}>
               <p className="eyebrow dk">作品</p>
               <h2 id="featured-h">最初に見てほしい3件</h2>
-              <p className="note">Excel・CSV の集計、データの収集、問い合わせの対応を自動にした個人制作の作品です。架空のデータで実際に動かし、件数と時間を測りました。</p>
+              <p className="note">Excel・CSV の集計、Google スプレッドシートの月次集計、問い合わせの対応を自動にした個人制作の作品です。架空のデータで実際に動かし、件数と時間を測りました。</p>
             </div>
             <div className="featured">
               {top.map((w) => {

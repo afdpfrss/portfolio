@@ -928,5 +928,46 @@
         "phone": false
       }
     ]
+  },
+  "gas-sheet-automation": {
+    "og": "works/gas-sheet-automation/og.jpg",
+    "shots": [
+      {
+        "src": "works/gas-sheet-automation/1.webp",
+        "w": 1400,
+        "h": 875,
+        "small": {
+          "src": "works/gas-sheet-automation/1-700.webp",
+          "w": 700,
+          "h": 438
+        },
+        "alt": "PDF に書き出した集計レポート(集計表・担当者別の棒グラフ・商品別のドーナツグラフ)",
+        "phone": false
+      },
+      {
+        "src": "works/gas-sheet-automation/2.webp",
+        "w": 1400,
+        "h": 875,
+        "small": {
+          "src": "works/gas-sheet-automation/2-700.webp",
+          "w": 700,
+          "h": 438
+        },
+        "alt": "スプレッドシートの集計シート(表とグラフ)",
+        "phone": false
+      },
+      {
+        "src": "works/gas-sheet-automation/3.webp",
+        "w": 1400,
+        "h": 875,
+        "small": {
+          "src": "works/gas-sheet-automation/3-700.webp",
+          "w": 700,
+          "h": 438
+        },
+        "alt": "スプレッドシートの独自メニュー「売上集計」",
+        "phone": false
+      }
+    ]
   }
 }
