@@ -23,7 +23,7 @@ export function BgmCredit() {
     <figcaption className="vp-credit">
       <span>BGM: &quot;{bgm.title}&quot; {bgm.artist} (<a href={bgm.source} target="_blank" rel="noopener noreferrer">incompetech.com</a>)</span>
       <span>Licensed under Creative Commons: By Attribution 4.0</span>
-      <span><a href={bgm.license_url} target="_blank" rel="noopener noreferrer">{bgm.license_url}</a></span>
+      <span><a href={bgm.license_url} target="_blank" rel="noopener noreferrer">CC BY 4.0</a></span>
     </figcaption>
   );
 }
