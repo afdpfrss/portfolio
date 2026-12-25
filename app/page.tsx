@@ -174,7 +174,7 @@ export default function Home() {
               <p className="cta-macro"><a href="#macro">マクロが動かない方はこちら <span aria-hidden>→</span></a><a href="#ai">AI を業務に入れたい社長さまはこちら <span aria-hidden>→</span></a></p>
               <p className="cta-price"><span>Excel・CSV の自動化 <b>5,000円〜</b></span><span>マクロのエラー修正 <b>5,000円〜</b><small>(直せるかどうかの見込みは無料・1日以内にお返事)</small></span></p>
               <p className="cta-note">{contactNote}</p>
-              <p className="cta-sub"><b>AI を業務に入れたい社長さまへ:</b> 問い合わせの返信の下書きを作る AI を、まず1種類の作業から 30,000円〜・7日で試作します。送る前に人が確認する形で、納品後2週間は無償で直します。初回のご相談は無料です。</p>
+              <p className="cta-sub"><b>AI を業務に入れたい社長さまへ:</b> 問い合わせの返信の下書きを作る AI を、まず1種類の作業から 30,000円〜・7日で試作します。送る前に人が確認する形で、納品後2週間は無償で直します。初回のご相談は無料です。問い合わせ以外の作業でも、何から試すかをご相談で一緒に決めます(金額はお見積り)。</p>
             </div>
             <figure className="hero-shot">
               <figcaption className="shot-tag">実際の出力(自作の見本・データは架空)</figcaption>
