@@ -29,6 +29,7 @@ Suno12 のポートフォリオサイト(Next.js App Router + TypeScript、静�
 - `scripts/sync-videos.mjs` `../videos/` から 720p の MP4 / WebM とポスターを `public/videos/` にコピーし、`data/videos.json` を作る(1080p は載せない)
 - `scripts/sync-works.mjs` `../works.json` と `../<repo>/docs/images/` の画像を取り込み、16:10 の WebP に変換
 - `.github/workflows/deploy.yml` GitHub Pages へのデプロイ
+- `app/samples/` ホームページ制作の見本3件(飲食店 `restaurant`・建設会社 `construction`・ピラティススタジオ `salon`)と一覧。すべて架空の店舗・会社で、どのページにも上部の黄色い帯で「制作の見本・架空・実在の依頼者の実績ではない」と出す(`components/samples/SampleNotice.tsx`)。写真・人物は使わず図形のイラストだけ。フォームは送信しない見た目だけのもの。検索エンジンには載せない(noindex)。一覧とトップのカードの画像は `public/samples/<slug>.webp`(画面の撮影から作る)
 
 ## 作品の増やし方
 1. `works.json`(または `data/works.json`)に `{"repo","title","summary","tech":[],"demo":null,"cats":["AI"],"build":{"tests":10}}` を追加(`cats` は AI / Web / 自動化 / クラウド / モバイル)。

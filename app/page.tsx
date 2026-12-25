@@ -8,6 +8,7 @@ import { showreel } from "@/lib/videos";
 import SiteNav from "@/components/SiteNav";
 import BeforeAfter from "@/components/BeforeAfter";
 import { getDetail, relatedDemo } from "@/lib/details";
+import { samples } from "@/app/samples/list";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -251,6 +252,32 @@ export default function Home() {
                   </article>
                 );
               })}
+            </div>
+          </div>
+        </section>
+
+        <section id="hp-samples" className="light-sec featured-sec" aria-labelledby="hp-samples-h">
+          <div className="wrap">
+            <div className="head flat" data-reveal style={{ padding: 0 }}>
+              <p className="eyebrow dk">ホームページ制作</p>
+              <h2 id="hp-samples-h">ホームページ制作の見本</h2>
+              <p className="note">業種ごとに雰囲気を変えて作った見本です(スマホ対応)。架空の店舗・会社で、実在の依頼者の実績ではありません。<a href={`${base}/samples/`}>見本の一覧</a></p>
+            </div>
+            <div className="featured">
+              {samples.map((x) => (
+                <article className="work feat" key={x.slug}>
+                  <div className="work-media">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`${base}/samples/${x.slug}.webp`} width={1000} height={625} alt="" loading="lazy" decoding="async" />
+                  </div>
+                  <div className="work-body">
+                    <h3><a className="work-link" href={`${base}/samples/${x.slug}/`}>{x.title}</a></h3>
+                    <p>{x.name}(架空)。{x.mood}。</p>
+                    <p>ページ: {x.pages.join("・")}</p>
+                    <div className="links"><span className="btn more">見本を開く <span aria-hidden>→</span></span></div>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>

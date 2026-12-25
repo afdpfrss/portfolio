@@ -1,0 +1,125 @@
+/* みほん建設(架空)— 制作の見本。全体の globals.css(黒地)をこの中だけ上書きする */
+.root{--bg:#f4f6f9;--paper:#fff;--ink:#16202e;--sub:#4a5566;--navy:#13315c;--navy-dk:#0b2140;--orange:#e5731b;--orange-dk:#b3530a;--line:#d8dee8;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.85;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif}
+.root a{color:var(--navy)}
+.root h1,.root h2,.root h3{color:var(--ink);letter-spacing:.01em}
+.root h2{font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.4;margin:0 0 20px;font-weight:800}
+.root h3{font-size:1.12rem;margin:0 0 6px;font-weight:700}
+.root p{margin:0 0 12px}
+
+.notice{background:#ffe066;color:#1d1d1f;border-bottom:2px solid #1d1d1f;font-size:.9rem;line-height:1.6}
+.notice p{max-width:1160px;margin:0 auto;padding:10px 20px}
+.notice strong{font-weight:800}
+.notice a{margin-left:12px;color:#1d1d1f !important;font-weight:700;white-space:nowrap}
+.noticeLink{color:#1d1d1f}
+
+.head{background:var(--paper);border-bottom:3px solid var(--navy);position:sticky;top:0;z-index:10}
+.headIn{max-width:1160px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink) !important;line-height:1.25}
+.brand b{display:block;font-size:1.2rem;font-weight:800;letter-spacing:.04em}
+.brand small{display:block;font-size:.72rem;color:var(--sub)}
+.nav{margin-left:auto}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:2px}
+.nav a{display:block;padding:8px 12px;color:var(--ink) !important;text-decoration:none;font-weight:700;font-size:.92rem;border-bottom:3px solid transparent}
+.nav a:hover{color:var(--navy) !important;border-bottom-color:#b9c6da}
+.nav a[aria-current="page"]{color:var(--navy) !important;border-bottom-color:var(--orange)}
+.headTel{font-size:.85rem;color:var(--sub);line-height:1.3;text-align:right}
+.headTel b{display:block;font-size:1.05rem;color:var(--navy)}
+
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.sec{padding:clamp(48px,8vw,88px) 0}
+.secWhite{background:var(--paper)}
+.eyebrow{display:inline-block;font-size:.82rem;color:var(--orange-dk);font-weight:800;letter-spacing:.14em;margin:0 0 6px;padding-left:14px;border-left:4px solid var(--orange)}
+.lead{color:var(--sub);max-width:44em}
+
+.hero{background:linear-gradient(120deg,var(--navy-dk),var(--navy) 60%,#1f4b85);color:#fff;padding:clamp(40px,7vw,84px) 0}
+.heroIn{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.root .hero h1{color:#fff;font-size:clamp(1.8rem,4.4vw,2.9rem);line-height:1.35;margin:0 0 16px;font-weight:800}
+.hero h1 span{display:inline-block}
+.hero p{color:#e3eaf5}
+.heroArt{width:100%;height:auto;display:block}
+.figures{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.figures li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:10px 16px;font-size:.85rem;color:#e3eaf5}
+.figures b{display:block;font-size:1.35rem;color:#fff}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;padding:12px 26px;border-radius:6px;background:var(--orange-dk);color:#fff !important;text-decoration:none;font-weight:800;border:2px solid var(--orange-dk)}
+.btn:hover{background:#934307;border-color:#934307}
+.btnLine{background:transparent;color:#fff !important;border-color:#fff}
+.btnLine:hover{background:rgba(255,255,255,.12)}
+.btnNavy{background:var(--navy);border-color:var(--navy)}
+
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column}
+.card svg{display:block;margin-bottom:12px}
+.cardLink{margin-top:auto;font-weight:700}
+.num{display:inline-block;font-weight:800;color:var(--orange-dk);font-size:1.6rem;line-height:1;margin-bottom:8px}
+
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.work{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.work svg{display:block;width:100%;height:auto}
+.workBody{padding:16px 18px}
+.chip{display:inline-block;font-size:.75rem;font-weight:700;background:#e5ecf6;color:var(--navy);border-radius:4px;padding:2px 8px;margin-right:6px}
+.meta{font-size:.85rem;color:var(--sub);margin:0}
+
+.table{width:100%;border-collapse:collapse;background:var(--paper)}
+.table th,.table td{border:1px solid var(--line);padding:12px 16px;text-align:left;vertical-align:top}
+.table th{width:11em;background:#eef2f8;font-weight:700}
+
+.greet{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:start}
+.greet svg{width:100%;height:auto;border-radius:10px}
+.sign{text-align:right;font-weight:700}
+
+.timeline{list-style:none;margin:0;padding:0;border-left:3px solid var(--navy)}
+.timeline li{position:relative;padding:0 0 18px 24px}
+.timeline li::before{content:"";position:absolute;left:-9px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--orange);border:3px solid var(--paper)}
+.timeline b{display:inline-block;min-width:7em;color:var(--navy)}
+
+.svcBlock{display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:start;padding:32px 0;border-bottom:1px solid var(--line)}
+.svcBlock svg{width:100%;height:auto;border-radius:10px;background:#e5ecf6}
+.svcList{margin:8px 0 0;padding-left:1.2em}
+
+.steps{list-style:none;counter-reset:st;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.steps li{counter-increment:st;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px}
+.steps li::before{content:counter(st);display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;margin-bottom:8px}
+
+.band{background:var(--orange-dk);color:#fff;padding:40px 0}
+.root .band h2{color:#fff;margin-bottom:8px}
+.band p{color:#fff4ea}
+.bandIn{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.band .btn{background:#fff;color:var(--orange-dk) !important;border-color:#fff}
+
+.form{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:24px;max-width:680px}
+.formNote{background:#fff7d6;border:1px solid #e6c84f;border-radius:6px;padding:10px 12px;font-size:.88rem}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.field label{font-weight:700}
+.field input,.field select,.field textarea{font:inherit;padding:10px 12px;border:1px solid #9aa7ba;border-radius:6px;background:#fff;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid #9cc0f0;border-color:var(--navy)}
+.req{margin-left:8px;font-size:.72rem;background:var(--orange-dk);color:#fff;border-radius:4px;padding:1px 6px}
+.submit{font:inherit;font-weight:800;padding:12px 32px;border-radius:6px;border:0;background:var(--navy);color:#fff;cursor:pointer}
+.submit:hover{background:var(--navy-dk)}
+.formResult{min-height:1.5em;margin-top:12px;color:var(--navy);font-weight:700}
+
+.pageHead{background:linear-gradient(120deg,var(--navy-dk),var(--navy));padding:40px 0 34px}
+.root .pageHead h1{color:#fff;font-size:clamp(1.6rem,4vw,2.3rem);margin:0}
+.pageHead .eyebrow{color:#ffc58f;border-left-color:var(--orange)}
+.small{font-size:.85rem;color:var(--sub)}
+
+.foot{background:var(--navy-dk);color:#d5deeb;padding:40px 0 28px;font-size:.9rem}
+.foot a{color:#fff !important}
+.footGrid{display:flex;flex-wrap:wrap;gap:24px 56px}
+.footNotice{margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2);font-size:.85rem}
+
+@media (max-width:860px){
+  .headTel{display:none}
+  .nav{margin-left:0;width:100%}
+  .nav ul{flex-wrap:wrap;row-gap:4px}
+  .head{position:static}
+  .nav a{padding:6px 10px;font-size:.88rem;white-space:nowrap}
+  .heroIn,.greet,.svcBlock{grid-template-columns:1fr}
+  .heroArt{max-width:400px;margin:0 auto}
+  .cards,.works{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .greet svg{max-width:180px}
+  .svcBlock svg{max-width:320px}
+  .notice a{margin-left:0;margin-right:12px;display:inline-block}
+}
+@media (min-width:600px) and (max-width:860px){.cards,.works{grid-template-columns:1fr 1fr}}

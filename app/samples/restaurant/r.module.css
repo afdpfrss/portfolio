@@ -1,0 +1,99 @@
+/* みほん食堂(架空)— 制作の見本。全体の globals.css(黒地)をこの中だけ上書きする */
+.root{--cream:#fbf6ee;--paper:#fff;--ink:#2b211b;--sub:#5e5047;--accent:#a4441f;--accent-dk:#7f3216;--leaf:#4d6b3c;--line:#e6dccd;background:var(--cream);color:var(--ink);min-height:100vh;line-height:1.85;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif}
+.root a{color:var(--accent-dk)}
+.root h1,.root h2,.root h3{color:var(--ink);letter-spacing:.02em;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+.root h2{font-size:clamp(1.5rem,3.6vw,2.1rem);line-height:1.4;margin:0 0 20px;font-weight:700}
+.root h3{font-size:1.15rem;margin:0 0 6px}
+.root p{margin:0 0 12px}
+
+.notice{background:#ffe066;color:#1d1d1f;border-bottom:2px solid #1d1d1f;font-size:.9rem;line-height:1.6}
+.notice p{max-width:1080px;margin:0 auto;padding:10px 20px}
+.notice strong{font-weight:800}
+.notice a{margin-left:12px;color:#1d1d1f;font-weight:700;white-space:nowrap}
+.noticeLink{color:#1d1d1f}
+
+.head{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.headIn{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;text-decoration:none;color:var(--ink) !important;line-height:1.3}
+.brand b{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:1.45rem;letter-spacing:.08em}
+.brand small{font-size:.72rem;color:var(--sub)}
+.nav{margin-left:auto}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:6px}
+.nav a{display:block;padding:8px 14px;border-radius:999px;color:var(--ink) !important;text-decoration:none;font-weight:600;font-size:.95rem}
+.nav a:hover{background:#f3e9dc}
+.nav a[aria-current="page"]{background:var(--accent);color:#fff !important}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.sec{padding:clamp(48px,8vw,88px) 0}
+.secAlt{background:var(--paper)}
+.eyebrow{display:block;font-size:.82rem;color:var(--leaf);font-weight:700;letter-spacing:.2em;margin:0 0 6px}
+.lead{color:var(--sub);max-width:40em}
+
+.hero{background:linear-gradient(180deg,#f7ecdc,var(--cream));padding:clamp(40px,7vw,80px) 0}
+.heroIn{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.35;margin:0 0 16px}
+.hero h1 span{display:inline-block}
+.heroArt{width:100%;height:auto;display:block}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;padding:12px 26px;border-radius:999px;background:var(--accent);color:#fff !important;text-decoration:none;font-weight:700;border:2px solid var(--accent)}
+.btn:hover{background:var(--accent-dk);border-color:var(--accent-dk)}
+.btnLine{background:transparent;color:var(--accent-dk) !important}
+.btnLine:hover{background:#f3e9dc}
+
+.points{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.points li{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px}
+.points svg{display:block;margin-bottom:10px}
+
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pick{background:var(--cream);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.pick svg{display:block;width:100%;height:auto;background:#f1e3cf}
+.pickBody{padding:16px 18px}
+.price{font-weight:800;color:var(--accent-dk)}
+
+.hours{width:100%;max-width:560px;border-collapse:collapse;background:var(--paper)}
+.hours th,.hours td{border-bottom:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
+.hours th{width:9em;color:var(--sub);font-weight:600}
+
+.menuCat{margin-bottom:40px}
+.menuList{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.menuList li{display:flex;gap:16px;align-items:baseline;padding:14px 4px;border-bottom:1px dashed var(--line)}
+.menuList .mName{font-weight:700}
+.menuList .mDesc{display:block;font-weight:400;font-size:.9rem;color:var(--sub)}
+.menuList .mPrice{margin-left:auto;font-weight:800;white-space:nowrap}
+.tag{display:inline-block;margin-left:8px;font-size:.72rem;background:var(--leaf);color:#fff;border-radius:4px;padding:1px 6px;vertical-align:middle}
+
+.accessGrid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.map{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line);background:#efe7da}
+.small{font-size:.85rem;color:var(--sub)}
+
+.form{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;max-width:640px}
+.formNote{background:#fff7d6;border:1px solid #e6c84f;border-radius:8px;padding:10px 12px;font-size:.88rem}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.field label{font-weight:700}
+.field input,.field select,.field textarea{font:inherit;padding:10px 12px;border:1px solid #bfae98;border-radius:8px;background:#fff;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid #f1b59a;border-color:var(--accent)}
+.req{margin-left:8px;font-size:.72rem;background:var(--accent);color:#fff;border-radius:4px;padding:1px 6px;font-weight:700}
+.submit{font:inherit;font-weight:700;padding:12px 32px;border-radius:999px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+.submit:hover{background:var(--accent-dk)}
+.formResult{min-height:1.5em;margin-top:12px;color:var(--accent-dk);font-weight:600}
+
+.foot{background:var(--ink);color:#efe6da;padding:36px 0 28px;font-size:.9rem}
+.foot a{color:#ffd9c2 !important}
+.footGrid{display:flex;flex-wrap:wrap;gap:24px 48px}
+.footNotice{margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2);font-size:.85rem}
+
+.pageHead{background:#f3e7d6;padding:36px 0 30px}
+.pageHead h1{font-size:clamp(1.6rem,4vw,2.3rem);margin:0}
+
+@media (max-width:760px){
+  .headIn{gap:8px}
+  .nav{margin-left:0;width:100%}
+  .nav ul{flex-wrap:wrap;row-gap:4px}
+  .head{position:static}
+  .nav ul{gap:4px}
+  .nav a{padding:6px 12px;font-size:.9rem;white-space:nowrap}
+  .heroIn,.accessGrid{grid-template-columns:1fr}
+  .heroArt{max-width:340px;margin:0 auto}
+  .points,.picks{grid-template-columns:1fr}
+  .notice a{margin-left:0;margin-right:12px;display:inline-block}
+}
